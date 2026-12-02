@@ -9,6 +9,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Native PHP](https://img.shields.io/badge/framework-none-9B51D0)](https://www.php.net/)
 [![Status](https://img.shields.io/badge/status-production--ready-22C55E)]()
+[![CI](https://github.com/anurr23/concert-buddy/actions/workflows/ci.yml/badge.svg)](https://github.com/anurr23/concert-buddy/actions/workflows/ci.yml)
 
 ![Landing page](docs/screenshots/01-landing.jpg)
 
