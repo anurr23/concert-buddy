@@ -258,6 +258,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Auto-submit | `assets/js/app.js` | Submit filter saat change |
 | Password toggle | `assets/js/app.js` | Tampilkan password |
 | Flatpickr | `assets/js/app.js` | Datepicker Indonesia + tema |
+| Select2 | `assets/js/app.js` | Semua `select.input` menjadi dropdown bertema + locale Indonesia |
 | QR | `assets/js/app.js` | Generate QR via qrcodejs |
 | Barcode | `assets/js/app.js` | JsBarcode CODE128 |
 | Countdown | `assets/js/app.js` | Hitung mundur pembayaran |

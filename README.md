@@ -49,6 +49,7 @@ Lihat semua screenshot di **[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)**.
 | QR | qrcodejs, html5-qrcode |
 | Barcode | JsBarcode |
 | Datepicker | Flatpickr + locale Indonesia |
+| Select | Select2 + jQuery (vendor lokal) |
 | Live/chat | HTTP polling (tanpa WebSocket) |
 
 ## 🚀 Quick start

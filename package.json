@@ -14,8 +14,10 @@
     "chart.js": "^4.4.7",
     "flatpickr": "^4.6.13",
     "html5-qrcode": "^2.3.8",
+    "jquery": "^3.7.1",
     "jsbarcode": "^3.11.6",
     "qrcode": "^1.5.4",
-    "qrcodejs": "^1.0.0"
+    "qrcodejs": "^1.0.0",
+    "select2": "^4.0.13"
   }
 }

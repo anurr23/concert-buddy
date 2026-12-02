@@ -38,6 +38,9 @@ $active = $active ?? '';
     </nav>
 <?php endif; ?>
 
+<script src="<?= e(asset('vendor/jquery.min.js')) ?>"></script>
+<script src="<?= e(asset('vendor/select2.min.js')) ?>"></script>
+<script src="<?= e(asset('vendor/select2.id.js')) ?>"></script>
 <script src="<?= e(asset('vendor/qrcode.min.js')) ?>"></script>
 <script src="<?= e(asset('vendor/JsBarcode.all.min.js')) ?>"></script>
 <script src="<?= e(asset('vendor/flatpickr.min.js')) ?>"></script>

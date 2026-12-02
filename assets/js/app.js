@@ -131,8 +131,99 @@
     });
   });
 
+  // Themed select dropdowns (Select2)
+  const initSelects = () => {
+    if (!window.jQuery || !window.jQuery.fn.select2) return;
+    const $ = window.jQuery;
+    const validatedSelectForms = new WeakSet();
+
+    $('select.input').each(function () {
+      const select = this;
+
+      if ($(select).data('select2')) return;
+
+      const config = {
+        width: '100%',
+        dropdownCssClass: 'select2-app-dropdown',
+        containerCssClass: 'select2-app',
+        minimumResultsForSearch: select.options.length > 8 ? 0 : Infinity,
+        language: 'id',
+      };
+
+      if (select.dataset.placeholder) {
+        config.placeholder = select.dataset.placeholder;
+      }
+
+      if (select.dataset.allowClear === '1') {
+        config.allowClear = true;
+      }
+
+      if (select.multiple) {
+        config.closeOnSelect = false;
+      }
+
+      $(select).select2(config);
+
+      if (select.id) {
+        const label = document.querySelector(`label[for="${select.id}"]`);
+        if (label) {
+          label.addEventListener('click', (event) => {
+            event.preventDefault();
+            $(select).select2('open');
+          });
+        }
+      }
+
+      if (select.required) {
+        select.required = false;
+        select.dataset.select2Required = '1';
+
+        if (select.form && !validatedSelectForms.has(select.form)) {
+          validatedSelectForms.add(select.form);
+
+          select.form.addEventListener('submit', (event) => {
+            const invalid = Array.from(select.form.querySelectorAll('select[data-select2-required="1"]'))
+              .find((field) => !field.value);
+
+            if (!invalid) return;
+
+            event.preventDefault();
+            $(invalid).next('.select2-container')
+              .find('.select2-selection')
+              .addClass('select2-invalid');
+            $(invalid).select2('open');
+          });
+        }
+      }
+
+      $(select).on('select2:select select2:unselect', () => {
+        $(select).next('.select2-container')
+          .find('.select2-selection')
+          .removeClass('select2-invalid');
+
+        if (typeof select.onchange === 'function') {
+          select.onchange.call(select);
+        }
+      });
+    });
+  };
+
+  initSelects();
+
   // Auto-submit filters
   $$('[data-auto-submit]').forEach((input) => {
+    if (input.tagName === 'SELECT' && window.jQuery?.fn.select2) {
+      window.jQuery(input).on('select2:select select2:unselect', () => {
+        if (!input.form) return;
+        if (typeof input.form.requestSubmit === 'function') {
+          input.form.requestSubmit();
+        } else {
+          input.form.submit();
+        }
+      });
+      return;
+    }
+
     input.addEventListener('change', () => input.form?.submit());
   });
 

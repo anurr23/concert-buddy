@@ -168,6 +168,7 @@ create_order(channel=pos) → pay_order_pos()
   - html5-qrcode
   - JsBarcode
   - Flatpickr + locale Indonesia
+  - jQuery + Select2 + locale Indonesia
 - `asset()` menambahkan `?v=filemtime` untuk cache busting.
 - URL aset root-relative agar kompatibel dengan localhost dan tunnel.
 
