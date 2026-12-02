@@ -1,0 +1,122 @@
+# Testing
+
+## 1. Automated checks
+
+```bash
+# PHP syntax
+Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+
+# JavaScript syntax
+node --check assets/js/app.js
+
+# Tailwind build
+npm run build
+
+# Migrations + seed
+php database/migrate.php
+php database/seed.php --force
+```
+
+## 2. Smoke test per role
+
+### Admin
+
+- [x] Login, dashboard, seluruh menu sidebar.
+- [x] Master event: list, create, edit, delete.
+- [x] Detail event: lineup, zona, setlist, staff.
+- [x] Master artis, venue, kategori, harga, promo, metode pembayaran, vendor, pengunjung, user.
+- [x] CRUD create/update/delete pada data uji.
+- [x] POS tunai → order paid + tiket terbit.
+- [x] Verifikasi pembayaran online → tiket terbit.
+- [x] Refund request → approve → tiket refunded + stok kembali.
+- [x] Scan valid → check-in; scan ulang → duplicate.
+- [x] Live control: update lagu, volume, vibe, glowstick, pesan.
+- [x] Semua halaman laporan.
+- [x] Pengaturan umum + matrix role/permission.
+- [x] Export CSV transaksi dan tiket belum dipakai.
+
+### Kasir
+
+- [x] Login diarahkan ke POS.
+- [x] POS menampilkan event aktif + tipe tiket.
+- [x] Transaksi tunai berhasil.
+- [x] Riwayat penjualan + pesanan.
+- [x] Akses halaman di luar izin → 403.
+
+### Petugas Gate
+
+- [x] Login diarahkan ke scan.
+- [x] Scan kode tiket valid.
+- [x] Scan ulang ditolak sebagai duplicate.
+- [x] Riwayat check-in.
+- [x] Akses tiket/order/master → 403.
+
+### Operator Event
+
+- [x] Hanya melihat event yang ditugaskan.
+- [x] Detail event lain → 403.
+- [x] Live control event sendiri berhasil.
+- [x] Laporan penjualan/check-in hanya event sendiri.
+- [x] Laporan finansial admin → 403.
+
+### User
+
+- [x] Login, home, search, detail event.
+- [x] Tambah tiket ke cart, checkout, order pending.
+- [x] Upload bukti pembayaran.
+- [x] Tampilan e-ticket + QR + barcode.
+- [x] Refund request.
+- [x] Bagikan tiket ke teman lewat chat.
+- [x] Chat kirim pesan.
+- [x] Komunitas: gabung, kirim diskusi.
+- [x] Friend request: terima.
+- [x] Live concert: lihat state + request encore.
+- [x] Venue map, favorit, notifikasi, profil.
+
+## 3. Business rule tests
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| Beli melebihi stok | Ditolak |
+| Beli melebihi `max_per_order` | Ditolak |
+| Promo tidak valid/kedaluwarsa | Ditolak |
+| Promo event lain | Ditolak |
+| Reserved seat tidak cukup | Ditolak saat checkout |
+| Scan tiket event lain | `wrong_event` |
+| Scan order belum lunas | `unpaid` |
+| Scan event selesai | `cancelled` |
+| Scan tiket used | `duplicate` |
+| Refund tiket used | Ditolak |
+| Refund ganda | Ditolak |
+| Order kedaluwarsa | Stok kembali |
+| Cancel order pending | Stok kembali |
+| Verifikasi bayar ganda | Ditolak |
+
+## 4. UI tests
+
+- [x] Responsive layout Tailwind.
+- [x] Dropdown profil tidak menghilangkan tombol.
+- [x] Heading pada card gelap berwarna putih.
+- [x] Input teks/select/date memakai tema ungu.
+- [x] Flatpickr Indonesia untuk tanggal & datetime.
+- [x] QR tampil di e-ticket.
+- [x] Barcode tampil.
+- [x] Modal QR tiket admin.
+- [x] Export CSV terbaca.
+- [x] Akses via host berbeda (simulasi tunnel) tetap memuat CSS/JS.
+
+## 5. Catatan trial
+
+Pengujian manual terakhir dilakukan pada:
+
+- Admin: seluruh halaman admin dan 31 link sidebar.
+- Kasir: POS + riwayat.
+- Gate: scan valid/duplikat.
+- Operator: scoping event.
+- User: pembelian online, upload bukti, verifikasi admin, refund, share, chat, komunitas, live.
+
+Database demo dikembalikan ke kondisi bersih setelah trial:
+
+```text
+users=7  events=4  orders=7  tickets=9  migrations=8
+```

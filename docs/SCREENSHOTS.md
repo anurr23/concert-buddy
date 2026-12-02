@@ -1,0 +1,59 @@
+# Screenshot Aplikasi
+
+Screenshot diambil dari data demo bawaan (`seed.php --force`).
+
+## Landing page
+
+![Landing page](screenshots/01-landing.jpg)
+
+## User
+
+### Home
+
+![User home](screenshots/02-user-home.jpg)
+
+### Detail event
+
+![Detail event](screenshots/03-event-detail.jpg)
+
+### Live concert
+
+![Live concert](screenshots/04-live-concert.jpg)
+
+### E-ticket
+
+![E-ticket](screenshots/12-eticket.jpg)
+
+### Chat
+
+![Chat](screenshots/13-chat.jpg)
+
+## Admin
+
+### Dashboard
+
+![Admin dashboard](screenshots/05-admin-dashboard.jpg)
+
+### POS
+
+![POS](screenshots/06-pos.jpg)
+
+### Live control
+
+![Live control](screenshots/07-live-control.jpg)
+
+### Verifikasi pembayaran
+
+![Pembayaran](screenshots/08-payments.jpg)
+
+### Laporan penjualan
+
+![Laporan penjualan](screenshots/09-reports.jpg)
+
+### Role & permission
+
+![Role permission](screenshots/10-settings-permissions.jpg)
+
+### Gate scan
+
+![Gate scan](screenshots/11-gate-scan.jpg)

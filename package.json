@@ -1,0 +1,21 @@
+{
+  "name": "concert-buddy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Concert Buddy - native PHP + MySQL concert ticketing platform",
+  "scripts": {
+    "dev": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --watch",
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/app.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "flatpickr": "^4.6.13",
+    "html5-qrcode": "^2.3.8",
+    "jsbarcode": "^3.11.6",
+    "qrcode": "^1.5.4",
+    "qrcodejs": "^1.0.0"
+  }
+}
