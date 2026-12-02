@@ -157,19 +157,7 @@ $stmt = db()->prepare('SELECT COUNT(*) FROM community_members WHERE user_id = ?'
 $stmt->execute([$userId]);
 $communityCount = (int) $stmt->fetchColumn();
 
-$stmt = db()->prepare(
-    'SELECT e.*, v.name AS venue_name, v.city, MIN(ett.price) AS min_price, COALESCE(SUM(ett.sold_count), 0) AS sold_count,
-            COALESCE(SUM(ett.quota), 0) AS quota, GROUP_CONCAT(DISTINCT a.name SEPARATOR ", ") AS artists
-     FROM favorites f
-     JOIN events e ON e.id = f.event_id
-     JOIN venues v ON v.id = e.venue_id
-     LEFT JOIN event_ticket_types ett ON ett.event_id = e.id
-     LEFT JOIN event_artists ea ON ea.event_id = e.id
-     LEFT JOIN artists a ON a.id = ea.artist_id
-     WHERE f.user_id = ? GROUP BY e.id ORDER BY MAX(f.created_at) DESC LIMIT 6'
-);
-$stmt->execute([$userId]);
-$favorites = $stmt->fetchAll();
+$favorites = (new EventModel())->favoriteEvents($userId);
 
 $pageTitle = 'Profil Saya';
 $active = 'profile';

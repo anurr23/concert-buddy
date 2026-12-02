@@ -15,13 +15,7 @@ function current_user(): ?array
         return $cache;
     }
 
-    $stmt = db()->prepare(
-        'SELECT u.*, r.name AS role, r.label AS role_label
-         FROM users u JOIN roles r ON r.id = u.role_id
-         WHERE u.id = ? AND u.status = "active" LIMIT 1'
-    );
-    $stmt->execute([$id]);
-    $user = $stmt->fetch();
+    $user = (new UserModel())->findActive($id);
 
     if (!$user) {
         unset($_SESSION['user_id']);

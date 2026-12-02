@@ -48,7 +48,7 @@ if (!empty($_SESSION['cart_promo'])) {
 }
 
 $total = max(0, $subtotal - $discount);
-$methods = db()->query("SELECT * FROM payment_methods WHERE status = 'active' AND method_type <> 'cash' ORDER BY FIELD(method_type,'transfer','ewallet','qris'), id")->fetchAll();
+$methods = (new PaymentMethodModel())->activeNonCash();
 
 if (is_post()) {
     csrf_verify();

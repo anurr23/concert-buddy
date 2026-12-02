@@ -8,6 +8,14 @@ define('APP_NAME', 'Concert Buddy');
 define('APP_VERSION', '2.0.0');
 define('APP_ROOT', dirname(__DIR__));
 
+spl_autoload_register(static function (string $class): void {
+    $file = APP_ROOT . '/models/' . $class . '.php';
+
+    if (is_file($file)) {
+        require_once $file;
+    }
+});
+
 $appUrl = env_required('APP_URL');
 
 if (!str_ends_with($appUrl, '/')) {

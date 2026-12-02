@@ -375,53 +375,17 @@ function create_order(array $payload): array
 
 function order_find(int $orderId): ?array
 {
-    $stmt = db()->prepare(
-        'SELECT o.*, v.name AS visitor_name, v.email AS visitor_email, v.phone AS visitor_phone,
-                p.code AS promo_code, u.name AS cashier_name
-         FROM orders o
-         JOIN visitors v ON v.id = o.visitor_id
-         LEFT JOIN promos p ON p.id = o.promo_id
-         LEFT JOIN users u ON u.id = o.created_by
-         WHERE o.id = ? LIMIT 1'
-    );
-    $stmt->execute([$orderId]);
-
-    return $stmt->fetch() ?: null;
+    return (new OrderModel())->find($orderId);
 }
 
 function order_items(int $orderId): array
 {
-    $stmt = db()->prepare(
-        'SELECT oi.*, ett.name, ett.seating_mode, e.title AS event_title, e.start_at, e.slug AS event_slug,
-                v.name AS venue_name, v.city, tc.name AS category_name, tc.color
-         FROM order_items oi
-         JOIN event_ticket_types ett ON ett.id = oi.event_ticket_type_id
-         JOIN events e ON e.id = ett.event_id
-         JOIN venues v ON v.id = e.venue_id
-         JOIN ticket_categories tc ON tc.id = ett.ticket_category_id
-         WHERE oi.order_id = ? ORDER BY oi.id'
-    );
-    $stmt->execute([$orderId]);
-
-    return $stmt->fetchAll();
+    return (new OrderModel())->items($orderId);
 }
 
 function order_tickets(int $orderId): array
 {
-    $stmt = db()->prepare(
-        'SELECT t.*, ett.name AS type_name, e.title AS event_title, e.start_at, v.name AS venue_name, v.city,
-                s.row_label, s.seat_number, z.name AS zone_name
-         FROM tickets t
-         JOIN event_ticket_types ett ON ett.id = t.event_ticket_type_id
-         JOIN events e ON e.id = t.event_id
-         JOIN venues v ON v.id = e.venue_id
-         LEFT JOIN event_seats s ON s.id = t.seat_id
-         LEFT JOIN event_map_zones z ON z.id = s.zone_id
-         WHERE t.order_id = ? ORDER BY t.id'
-    );
-    $stmt->execute([$orderId]);
-
-    return $stmt->fetchAll();
+    return (new OrderModel())->tickets($orderId);
 }
 
 function assign_seat(int $eventId, int $ticketTypeId): ?int
@@ -955,13 +919,7 @@ function friendship_status(int $viewerId, int $targetId): ?array
 
 function friend_ids(int $userId): array
 {
-    $stmt = db()->prepare(
-        "SELECT CASE WHEN requester_id = ? THEN addressee_id ELSE requester_id END AS friend_id
-         FROM friendships WHERE status = 'accepted' AND (requester_id = ? OR addressee_id = ?)"
-    );
-    $stmt->execute([$userId, $userId, $userId]);
-
-    return array_map('intval', array_column($stmt->fetchAll(), 'friend_id'));
+    return (new UserModel())->friendIds($userId);
 }
 
 function event_progress(array $type): float
@@ -974,20 +932,7 @@ function event_progress(array $type): float
 
 function event_ticket_types(int $eventId, bool $onlyActive = true): array
 {
-    $sql = 'SELECT ett.*, tc.name AS category_name, tc.color
-            FROM event_ticket_types ett
-            JOIN ticket_categories tc ON tc.id = ett.ticket_category_id
-            WHERE ett.event_id = ?';
-
-    if ($onlyActive) {
-        $sql .= ' AND ett.status = "active"';
-    }
-
-    $sql .= ' ORDER BY ett.price ASC';
-    $stmt = db()->prepare($sql);
-    $stmt->execute([$eventId]);
-
-    return $stmt->fetchAll();
+    return (new EventModel())->ticketTypes($eventId, $onlyActive);
 }
 
 function events_query(string $where = '', array $params = [], string $order = 'e.start_at ASC', int $limit = 50): array

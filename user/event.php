@@ -6,16 +6,9 @@ require_login();
 $user = current_user();
 $userId = (int) $user['id'];
 $slug = trim((string) ($_GET['slug'] ?? ''));
+$eventModel = new EventModel();
 
-$stmt = db()->prepare(
-    'SELECT e.*, v.name AS venue_name, v.city, v.address, v.capacity, v.map_url, vd.name AS vendor_name
-     FROM events e
-     JOIN venues v ON v.id = e.venue_id
-     LEFT JOIN vendors vd ON vd.id = e.vendor_id
-     WHERE e.slug = ? LIMIT 1'
-);
-$stmt->execute([$slug]);
-$event = $stmt->fetch();
+$event = $eventModel->findBySlug($slug);
 
 if (!$event) {
     abort(404, 'Event tidak ditemukan.');
@@ -30,17 +23,8 @@ if (is_post()) {
     $action = (string) ($_POST['_action'] ?? '');
 
     if ($action === 'favorite') {
-        $stmt = db()->prepare('SELECT id FROM favorites WHERE user_id = ? AND event_id = ?');
-        $stmt->execute([$userId, (int) $event['id']]);
-        $favoriteId = $stmt->fetchColumn();
-
-        if ($favoriteId) {
-            db()->prepare('DELETE FROM favorites WHERE id = ?')->execute([(int) $favoriteId]);
-            flash_success('Event dihapus dari favorit.');
-        } else {
-            db()->prepare('INSERT INTO favorites (user_id, event_id) VALUES (?, ?)')->execute([$userId, (int) $event['id']]);
-            flash_success('Event ditambahkan ke favorit.');
-        }
+        $added = $eventModel->toggleFavorite($userId, (int) $event['id']);
+        flash_success($added ? 'Event ditambahkan ke favorit.' : 'Event dihapus dari favorit.');
 
         redirect('user/event.php?slug=' . urlencode($event['slug']));
     }
@@ -49,9 +33,7 @@ if (is_post()) {
         $typeId = (int) ($_POST['type_id'] ?? 0);
         $qty = max(1, (int) ($_POST['quantity'] ?? 1));
 
-        $stmt = db()->prepare('SELECT * FROM event_ticket_types WHERE id = ? AND event_id = ? AND status = "active"');
-        $stmt->execute([$typeId, (int) $event['id']]);
-        $type = $stmt->fetch();
+        $type = $eventModel->activeTicketType($typeId, (int) $event['id']);
 
         if (!$type) {
             flash_error('Jenis tiket tidak tersedia.');
@@ -75,30 +57,11 @@ if (is_post()) {
     }
 }
 
-$artists = db()->prepare(
-    'SELECT a.*, ea.is_headliner, ea.performance_order, ea.performance_at
-     FROM event_artists ea JOIN artists a ON a.id = ea.artist_id
-     WHERE ea.event_id = ? ORDER BY ea.is_headliner DESC, ea.performance_order ASC'
-);
-$artists->execute([(int) $event['id']]);
-$artists = $artists->fetchAll();
-
+$artists = $eventModel->lineup((int) $event['id']);
 $types = event_ticket_types((int) $event['id']);
-$zones = db()->prepare('SELECT * FROM event_map_zones WHERE event_id = ? ORDER BY FIELD(zone_type, "stage","seating","gate","meetup","facility","merch","food","medical"), id');
-$zones->execute([(int) $event['id']]);
-$zones = $zones->fetchAll();
-
-$stmt = db()->prepare('SELECT id FROM favorites WHERE user_id = ? AND event_id = ?');
-$stmt->execute([$userId, (int) $event['id']]);
-$isFavorite = (bool) $stmt->fetchColumn();
-
-$liveStmt = db()->prepare(
-    'SELECT ls.*, s.title AS current_song, s.artist AS current_artist
-     FROM event_live_state ls LEFT JOIN event_setlist_items s ON s.id = ls.current_setlist_id
-     WHERE ls.event_id = ? LIMIT 1'
-);
-$liveStmt->execute([(int) $event['id']]);
-$live = $liveStmt->fetch();
+$zones = $eventModel->zones((int) $event['id']);
+$isFavorite = $eventModel->isFavorite($userId, (int) $event['id']);
+$live = $eventModel->liveState((int) $event['id']);
 
 $poster = poster_url($event);
 $pageTitle = $event['title'];

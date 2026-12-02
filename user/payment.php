@@ -88,7 +88,7 @@ foreach ($payments as $payment) {
 }
 
 $items = order_items($orderId);
-$methods = db()->query("SELECT * FROM payment_methods WHERE status = 'active' AND method_type <> 'cash' ORDER BY FIELD(method_type,'transfer','ewallet','qris'), id")->fetchAll();
+$methods = (new PaymentMethodModel())->activeNonCash();
 $selectedMethodId = (int) ($_SESSION['_checkout_method_' . $orderId] ?? ($methods[0]['id'] ?? 0));
 $pageTitle = 'Pembayaran';
 $active = 'tickets';

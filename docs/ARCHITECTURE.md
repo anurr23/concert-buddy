@@ -44,6 +44,7 @@ MySQL (PDO, prepared statements, transactions)
 | Bootstrap | `config/` | Env, timezone, session, database, autoload include |
 | HTTP/UI | `index.php`, `auth/`, `user/`, `admin/` | Render halaman, form, filter, validasi input ringan |
 | Domain services | `includes/services.php` | Order, stok, pembayaran, tiket, refund, scan, notifikasi, sosial |
+| Model | `models/` | Query baca per entity: event, order, ticket, user, payment method |
 | Helpers | `includes/helpers.php` | Escape, URL, format, upload, pagination, JSON, error |
 | Auth/RBAC | `includes/auth.php` | User aktif, role, permission, scoping operator |
 | CRUD engine | `includes/crud.php` | Master data berbasis konfigurasi |

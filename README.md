@@ -189,6 +189,7 @@ config/                env, database, bootstrap
 database/              migrate.php, seed.php, migrations/
 docs/                  dokumentasi + screenshot
 includes/              helper, auth, services, crud, layout, partial
+models/                model layer: EventModel, OrderModel, TicketModel, UserModel, PaymentMethodModel
 user/                  aplikasi pengunjung
 uploads/               poster, avatar, bukti pembayaran
 ```

@@ -37,7 +37,7 @@ if ($eventId > 0) {
     }
 }
 
-$cashMethods = db()->query("SELECT * FROM payment_methods WHERE status = 'active' AND method_type = 'cash' ORDER BY name")->fetchAll();
+$cashMethods = (new PaymentMethodModel())->activeCash();
 
 if (is_post()) {
     csrf_verify();

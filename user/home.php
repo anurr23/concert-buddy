@@ -11,10 +11,7 @@ $firstName = explode(' ', $user['name'])[0];
 
 expire_pending_orders();
 
-$favoriteIds = [];
-$stmt = db()->prepare('SELECT event_id FROM favorites WHERE user_id = ?');
-$stmt->execute([$userId]);
-$favoriteIds = array_map('intval', array_column($stmt->fetchAll(), 'event_id'));
+$favoriteIds = (new EventModel())->favoriteIds($userId);
 
 $trending = events_query(
     "e.status IN ('published','on_sale','ongoing') AND e.start_at >= NOW()",
@@ -29,32 +26,12 @@ $upcoming = events_query(
     4
 );
 
-$liveEvent = db()->query(
-    "SELECT e.*, v.name AS venue_name, v.city, ls.current_setlist_id, ls.message AS live_message, ls.glowstick_mode,
-            s.title AS current_song, s.artist AS current_artist
-     FROM event_live_state ls
-     JOIN events e ON e.id = ls.event_id
-     JOIN venues v ON v.id = e.venue_id
-     LEFT JOIN event_setlist_items s ON s.id = ls.current_setlist_id
-     WHERE ls.is_live = 1 LIMIT 1"
-)->fetch();
+$liveEvent = (new EventModel())->liveEvent();
 
-$nextTicket = null;
-$stmt = db()->prepare(
-    "SELECT t.*, e.title AS event_title, e.start_at, e.slug AS event_slug, v.name AS venue_name, v.city, ett.name AS type_name
-     FROM tickets t
-     JOIN orders o ON o.id = t.order_id
-     JOIN events e ON e.id = t.event_id
-     JOIN venues v ON v.id = e.venue_id
-     JOIN event_ticket_types ett ON ett.id = t.event_ticket_type_id
-     WHERE o.user_id = ? AND t.status = 'valid' AND e.start_at >= NOW()
-     ORDER BY e.start_at ASC LIMIT 1"
-);
-$stmt->execute([$userId]);
-$nextTicket = $stmt->fetch();
+$nextTicket = (new TicketModel())->nextForUser($userId);
 
 $friendCount = count(friend_ids($userId));
-$communityCount = (int) db()->query('SELECT COUNT(*) FROM community_members WHERE user_id = ' . $userId)->fetchColumn();
+$communityCount = (new UserModel())->communityCount($userId);
 
 $pageTitle = 'Home';
 $active = 'home';

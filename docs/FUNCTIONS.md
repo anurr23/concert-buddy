@@ -181,20 +181,37 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `events_query(string $where = '', array $params = [], string $order = 'e.start_at ASC', int $limit = 50): array` | Query event + venue + harga min/max + sold/quota + lineup. |
 | `admin_nav(): array` | Menu admin sesuai role. |
 
-## 8. `includes/crud.php`
+## 8. `models/`
+
+| Class | Method | Keterangan |
+| --- | --- | --- |
+| `Model` | `one(string $sql, array $params): ?array` | Ambil satu row. |
+| `Model` | `all(string $sql, array $params): array` | Ambil banyak row. |
+| `Model` | `scalar(string $sql, array $params): mixed` | Ambil satu nilai. |
+| `EventModel` | `findBySlug`, `find` | Detail event + venue + vendor. |
+| `EventModel` | `lineup`, `zones`, `seatRows` | Lineup, zona peta, kursi. |
+| `EventModel` | `isFavorite`, `toggleFavorite`, `favoriteIds`, `favoriteEvents` | Favorit user. |
+| `EventModel` | `liveState`, `liveEvent` | State live per event / live aktif. |
+| `EventModel` | `ticketTypes`, `activeTicketType` | Tipe tiket aktif. |
+| `OrderModel` | `find`, `items`, `tickets` | Order + item + tiket. |
+| `TicketModel` | `findByCode`, `forUser`, `nextForUser` | E-ticket dan daftar tiket user. |
+| `UserModel` | `findActive`, `friendIds`, `friends`, `communityCount` | User aktif + sosial. |
+| `PaymentMethodModel` | `active`, `activeCash`, `activeNonCash` | Metode pembayaran. |
+
+## 9. `includes/crud.php`
 
 | Function | Keterangan |
 | --- | --- |
 | `crud_run(array $config): void` | Renderer CRUD generik: permission, search, pagination, create/edit, upload, delete, audit. Konfigurasi mendukung `fields`, `list_columns`, `list_query`, `count_query`, `before_save`, `after_save`, `row_actions`, `no_delete`, `upload_dir`. |
 
-## 9. `includes/icons.php`
+## 10. `includes/icons.php`
 
 | Function | Keterangan |
 | --- | --- |
 | `icon(string $name, string $class = 'h-5 w-5', float $stroke = 1.8): string` | Inline SVG Lucide-style. Fallback ke `info`. |
 | `logo(bool $compact = false): string` | Logo Concert Buddy. |
 
-## 10. Entry point penting
+## 11. Entry point penting
 
 | File | Tanggung jawab |
 | --- | --- |
@@ -228,7 +245,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `admin/reports/*.php` | Laporan |
 | `admin/settings.php` | Setting + role matrix |
 
-## 11. JavaScript utama
+## 12. JavaScript utama
 
 | Komponen | Lokasi | Fungsi |
 | --- | --- | --- |

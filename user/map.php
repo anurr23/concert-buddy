@@ -4,31 +4,16 @@ require_once dirname(__DIR__) . '/config/config.php';
 require_login();
 
 $eventId = (int) ($_GET['event'] ?? 0);
+$eventModel = new EventModel();
 
-$stmt = db()->prepare(
-    'SELECT e.*, v.name AS venue_name, v.city, v.address, v.capacity, v.map_url
-     FROM events e JOIN venues v ON v.id = e.venue_id WHERE e.id = ? LIMIT 1'
-);
-$stmt->execute([$eventId]);
-$event = $stmt->fetch();
+$event = $eventModel->find($eventId);
 
 if (!$event) {
     abort(404, 'Event tidak ditemukan.');
 }
 
-$stmt = db()->prepare('SELECT * FROM event_map_zones WHERE event_id = ? ORDER BY FIELD(zone_type, "stage","seating","gate","meetup","facility","merch","food","medical"), id');
-$stmt->execute([$eventId]);
-$zones = $stmt->fetchAll();
-
-$stmt = db()->prepare(
-    'SELECT s.*, z.name AS zone_name, z.color, ett.name AS type_name
-     FROM event_seats s
-     JOIN event_map_zones z ON z.id = s.zone_id
-     LEFT JOIN event_ticket_types ett ON ett.id = s.event_ticket_type_id
-     WHERE s.event_id = ? ORDER BY z.name, s.row_label, CAST(s.seat_number AS UNSIGNED)'
-);
-$stmt->execute([$eventId]);
-$seatRows = $stmt->fetchAll();
+$zones = $eventModel->zones($eventId);
+$seatRows = $eventModel->seatRows($eventId);
 
 $seatsByZone = [];
 foreach ($seatRows as $seat) {

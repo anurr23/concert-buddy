@@ -8,38 +8,7 @@ $userId = (int) $user['id'];
 $filter = (string) ($_GET['filter'] ?? 'active');
 $orderFilter = (int) ($_GET['order'] ?? 0);
 
-$where = 'o.user_id = ?';
-$params = [$userId];
-
-if ($orderFilter > 0) {
-    $where .= ' AND t.order_id = ?';
-    $params[] = $orderFilter;
-}
-
-if ($filter === 'used') {
-    $where .= " AND t.status = 'used'";
-} elseif ($filter === 'all') {
-    $where .= " AND t.status IN ('valid','used','refunded','void')";
-} else {
-    $where .= " AND t.status = 'valid'";
-}
-
-$orderBy = $filter === 'active' ? 'e.start_at ASC' : 'e.start_at DESC';
-$stmt = db()->prepare(
-    "SELECT t.*, e.title AS event_title, e.slug AS event_slug, e.start_at, e.poster, v.name AS venue_name, v.city,
-            ett.name AS type_name, tc.color, s.row_label, s.seat_number, z.name AS zone_name
-     FROM tickets t
-     JOIN orders o ON o.id = t.order_id
-     JOIN events e ON e.id = t.event_id
-     JOIN venues v ON v.id = e.venue_id
-     JOIN event_ticket_types ett ON ett.id = t.event_ticket_type_id
-     JOIN ticket_categories tc ON tc.id = ett.ticket_category_id
-     LEFT JOIN event_seats s ON s.id = t.seat_id
-     LEFT JOIN event_map_zones z ON z.id = s.zone_id
-     WHERE $where ORDER BY $orderBy LIMIT 100"
-);
-$stmt->execute($params);
-$tickets = $stmt->fetchAll();
+$tickets = (new TicketModel())->forUser($userId, $filter, $orderFilter);
 
 $orderCode = null;
 if ($orderFilter > 0) {

@@ -7,29 +7,7 @@ $user = current_user();
 $userId = (int) $user['id'];
 $code = trim((string) ($_GET['code'] ?? ''));
 
-$stmt = db()->prepare(
-    'SELECT t.*, o.order_code, o.user_id AS owner_id, o.status AS order_status,
-            e.title AS event_title, e.slug AS event_slug, e.start_at, e.end_at, e.status AS event_status,
-            e.description AS event_description, e.poster,
-            v.name AS venue_name, v.city, v.address,
-            ett.name AS type_name, ett.seating_mode, tc.color, tc.name AS category_name,
-            s.row_label, s.seat_number, z.name AS zone_name,
-            vis.name AS visitor_name, vis.email AS visitor_email, vis.phone AS visitor_phone,
-            ck.checked_in_at, ck.gate_name AS checkin_gate
-     FROM tickets t
-     JOIN orders o ON o.id = t.order_id
-     JOIN events e ON e.id = t.event_id
-     JOIN venues v ON v.id = e.venue_id
-     JOIN event_ticket_types ett ON ett.id = t.event_ticket_type_id
-     JOIN ticket_categories tc ON tc.id = ett.ticket_category_id
-     JOIN visitors vis ON vis.id = t.visitor_id
-     LEFT JOIN event_seats s ON s.id = t.seat_id
-     LEFT JOIN event_map_zones z ON z.id = s.zone_id
-     LEFT JOIN checkins ck ON ck.ticket_id = t.id
-     WHERE t.ticket_code = ? OR t.qr_token = ? LIMIT 1'
-);
-$stmt->execute([$code, $code]);
-$ticket = $stmt->fetch();
+$ticket = (new TicketModel())->findByCode($code);
 
 if (!$ticket) {
     abort(404, 'Tiket tidak ditemukan.');
@@ -52,16 +30,7 @@ if (!$isOwner) {
     }
 }
 
-$friends = [];
-$stmt = db()->prepare(
-    "SELECT u.id, u.name, u.username, u.avatar
-     FROM friendships f
-     JOIN users u ON u.id = CASE WHEN f.requester_id = ? THEN f.addressee_id ELSE f.requester_id END
-     WHERE f.status = 'accepted' AND (f.requester_id = ? OR f.addressee_id = ?)
-     ORDER BY u.name"
-);
-$stmt->execute([$userId, $userId, $userId]);
-$friends = $stmt->fetchAll();
+$friends = (new UserModel())->friends($userId);
 
 if (is_post()) {
     csrf_verify();
