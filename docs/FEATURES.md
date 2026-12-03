@@ -172,7 +172,7 @@ Operator hanya dapat membuka event yang ditugaskan.
 
 - Hanya role dengan sidebar admin (`admin`, `kasir`, `petugas_gate`, `operator_event`) yang dapat membuka `admin/appearance.php`.
 - Grup menu sidebar bisa **collapse/expand**. Grup yang berisi menu aktif otomatis terbuka.
-- Header grup tampil sebagai baris tombol dengan chevron; grup aktif memakai highlight dan titik pink saat ditutup manual.
+- Header grup tampil sebagai baris tombol dengan chevron; grup aktif memakai aksen pink di sisi kiri, sedangkan menu aktif memakai pill penuh agar level hierarki jelas.
 - Status grup buka/tutup manual hanya berlaku di halaman aktif; reload mengembalikan sidebar ke kondisi hanya grup aktif yang terbuka.
 - Grup aktif yang ditutup manual akan terbuka lagi saat halaman dimuat ulang; saat ditutup, titik pink pada header grup menandai lokasi menu aktif.
 - Di mobile, drawer sidebar memakai perilaku collapse yang sama.
@@ -189,7 +189,7 @@ Operator hanya dapat membuka event yang ditugaskan.
 
 - Semua layout utama (publik, auth, user, admin) merender `includes/layouts/app_loader.php` tepat setelah `<body>`.
 - Loader menampilkan ikon aplikasi, nama situs, animasi titik, dan teks “Menyiapkan panggung...”.
-- Loader hilang otomatis setelah `DOMContentLoaded` dengan durasi minimal 700 ms; ada fallback CSS 6 detik bila JavaScript gagal.
+- Loader hilang otomatis setelah `DOMContentLoaded` dengan durasi minimal 1500 ms; ada fallback CSS 6 detik bila JavaScript gagal.
 - Ikon aplikasi diambil dari setting `app_icon`. Jika kosong, fallback ke `assets/img/app-icon.svg`.
 - Admin dapat upload ikon baru dan reset ke default dari `admin/settings.php?tab=general`.
 - File ikon disimpan di `uploads/branding/`; file lama dihapus saat diganti atau di-reset.

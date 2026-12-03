@@ -228,5 +228,5 @@ create_order(channel=pos) → pay_order_pos()
 - Ikon dipakai untuk favicon, `apple-touch-icon`, `logo()`, sidebar staf, dan app loader.
 - Admin upload/reset ikon dari `admin/settings.php?tab=general`; file lama dihapus saat diganti.
 - Loader `includes/layouts/app_loader.php` dirender tepat setelah `<body>` di layout publik, auth, user, dan admin.
-- Loader memakai CSS `app-loader` dan script inline; hilang setelah `DOMContentLoaded` (minimal 700 ms, fallback CSS 6 detik).
+- Loader memakai CSS `app-loader` dan script inline; hilang setelah `DOMContentLoaded` (minimal 1500 ms, fallback CSS 6 detik).
 - Loader hanya untuk navigasi halaman penuh; AJAX tetap memakai loading bar di `body.ajax-loading`.

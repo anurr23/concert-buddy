@@ -236,29 +236,34 @@
   }
 
   .sidebar-group-toggle {
-    @apply mt-2 flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left text-[11px] font-bold uppercase tracking-[0.14em] transition;
-    border-color: var(--sidebar-border, rgba(255, 255, 255, .10));
-    background-color: var(--sidebar-surface, rgba(255, 255, 255, .10));
-    color: var(--sidebar-fg, #ffffff);
+    @apply mt-3 flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[10px] font-bold uppercase tracking-[0.18em] transition;
+    color: var(--sidebar-muted, rgba(255, 255, 255, .45));
   }
 
   .sidebar-group-toggle:hover {
-    background-color: var(--sidebar-hover, rgba(255, 255, 255, .15));
-  }
-
-  .sidebar-group[data-active="true"] .sidebar-group-toggle {
-    border-color: var(--sidebar-border, rgba(255, 255, 255, .18));
-    background-color: var(--sidebar-active, rgba(255, 255, 255, .15));
-  }
-
-  .sidebar-group-chevron-wrap {
-    @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition;
     background-color: var(--sidebar-hover, rgba(255, 255, 255, .10));
     color: var(--sidebar-fg, #ffffff);
   }
 
-  .sidebar-group-toggle:hover .sidebar-group-chevron-wrap {
-    background-color: var(--sidebar-active, rgba(255, 255, 255, .18));
+  .sidebar-group[data-active="true"] .sidebar-group-toggle {
+    color: var(--sidebar-fg, #ffffff);
+    box-shadow: inset 2px 0 0 rgba(228, 91, 175, .85);
+  }
+
+  .sidebar-group[data-open="true"] .sidebar-group-toggle {
+    color: var(--sidebar-fg, #ffffff);
+  }
+
+  .sidebar-group-chevron-wrap {
+    @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition;
+    border-color: var(--sidebar-border, rgba(255, 255, 255, .10));
+    color: var(--sidebar-muted, rgba(255, 255, 255, .45));
+  }
+
+  .sidebar-group-toggle:hover .sidebar-group-chevron-wrap,
+  .sidebar-group[data-open="true"] .sidebar-group-chevron-wrap {
+    background-color: var(--sidebar-surface, rgba(255, 255, 255, .10));
+    color: var(--sidebar-fg, #ffffff);
   }
 
   .sidebar-group-chevron {
