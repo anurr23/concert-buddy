@@ -168,7 +168,16 @@ create_order(channel=pos) → pay_order_pos()
 - Fallback ke navigasi penuh bila path berubah, request gagal, atau form multipart.
 - Detail: `docs/AJAX.md`.
 
-## 12. Asset pipeline
+## 12. Tema sidebar
+
+- Preferensi per user di `users.sidebar_style`, `sidebar_color_start`, `sidebar_color_end`.
+- `sidebar_theme()` menghasilkan CSS variables (`--sidebar-bg`, `--sidebar-fg`, `--sidebar-link`, `--sidebar-hover`, `--sidebar-active`, `--sidebar-border`, `--sidebar-surface`).
+- Solid: satu warna. Gradasi: dua warna 160°.
+- Kontras teks otomatis: luminansi rata-rata > 0.48 memakai teks gelap `#2E1F4A`; selain itu putih.
+- Halaman `admin/appearance.php` khusus staf; role `user` ditolak/redirect.
+- Tersedia preset termasuk `#713BB0` + `#DC5576`.
+
+## 13. Asset pipeline
 
 - Tailwind CLI membaca `assets/css/input.css`, menulis `assets/css/app.css`.
 - Vendor JS/CSS disimpan lokal di `assets/vendor/`:
@@ -181,7 +190,7 @@ create_order(channel=pos) → pay_order_pos()
 - `asset()` menambahkan `?v=filemtime` untuk cache busting.
 - URL aset root-relative agar kompatibel dengan localhost dan tunnel.
 
-## 13. Keamanan
+## 14. Keamanan
 
 - PDO prepared statements; tidak ada query dari input mentah.
 - CSRF token di semua form POST.
@@ -192,14 +201,14 @@ create_order(channel=pos) → pay_order_pos()
 - Role/permission dicek di server, bukan hanya menyembunyikan menu.
 - Error browser disembunyikan saat `APP_ENV=production`.
 
-## 14. Timezone
+## 15. Timezone
 
 - `date_default_timezone_set(APP_TIMEZONE)`.
 - PDO menjalankan `SET time_zone = '+07:00'` (offset dari `APP_TIMEZONE`).
 - Seed dan migration runner melakukan hal yang sama.
 - Format tanggal Indonesia dipusatkan di helper.
 
-## 15. Catatan deployment
+## 16. Catatan deployment
 
 - Document root harus mengarah ke folder aplikasi.
 - `uploads/` harus writable.

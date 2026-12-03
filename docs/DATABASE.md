@@ -11,7 +11,7 @@ Database: `concert_buddy` · Engine: InnoDB · Charset: `utf8mb4_unicode_ci`.
 | `roles` | `id`, `name`, `label`, `description` | 5 role: admin, kasir, petugas_gate, operator_event, user |
 | `permissions` | `id`, `name`, `module`, `label` | Daftar izin granular |
 | `role_permissions` | `role_id`, `permission_id` | Matrix izin per role |
-| `users` | `role_id`, `name`, `username`, `email`, `phone`, `password`, `avatar`, `city`, `province`, `status`, `last_login_at`, `must_change_password` | Akun staf & pengunjung |
+| `users` | `role_id`, `name`, `username`, `email`, `phone`, `password`, `avatar`, `city`, `province`, `bio`, `sidebar_style`, `sidebar_color_start`, `sidebar_color_end`, `status`, `last_login_at`, `must_change_password` | Akun staf & pengunjung |
 
 ### Master event
 
@@ -141,5 +141,6 @@ File migrasi berada di `database/migrations/` dan dijalankan berurutan:
 6. `006_social_chat.sql`
 7. `007_live_concert.sql`
 8. `008_activity_logs.sql`
+9. `009_user_sidebar_theme.sql`
 
 Jangan mengedit migrasi yang sudah diterapkan. Tambahkan file baru bernomor urut.

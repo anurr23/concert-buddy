@@ -54,6 +54,10 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![Role permission](screenshots/10-settings-permissions.jpg)
 
+### Tampilan sidebar
+
+![Tampilan sidebar](screenshots/14-sidebar-theme.jpg)
+
 ### Gate scan
 
 ![Gate scan](screenshots/11-gate-scan.jpg)

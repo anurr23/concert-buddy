@@ -164,3 +164,13 @@ Operator hanya dapat membuka event yang ditugaskan.
 - Halaman diganti tanpa reload penuh; URL, back/forward, Select2, Flatpickr, QR, chart, dan modal disinkronkan.
 - Upload file, checkout, POS submit, scan kamera, auth, dan export tetap navigasi biasa.
 - Detail: `docs/AJAX.md`.
+
+## 12. Tema sidebar per akun
+
+- Hanya role dengan sidebar admin (`admin`, `kasir`, `petugas_gate`, `operator_event`) yang dapat membuka `admin/appearance.php`.
+- Mode: **solid** atau **gradasi**.
+- Dua warna hex dapat dipilih bebas; tersedia preset cepat termasuk `#713BB0` → `#DC5576` (violet-pink), solid `#713BB0`, dan solid `#DC5576`.
+- Warna teks, ikon, hover, active, border, dan surface dihitung otomatis dari luminansi warna.
+- Preferensi disimpan per user di kolom `sidebar_style`, `sidebar_color_start`, `sidebar_color_end`.
+- Perubahan hanya berlaku untuk akun tersebut, bukan global.
+- User biasa diarahkan keluar dari halaman ini.

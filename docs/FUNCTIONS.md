@@ -43,6 +43,10 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `status_label(string $status): string` | Label Indonesia untuk status. |
 | `status_badge(string $status): string` | HTML badge berwarna sesuai status. |
 | `role_label(string $role): string` | Label role. |
+| `sidebar_hex_color(string $value, string $fallback): string` | Validasi warna hex 6 digit. |
+| `sidebar_hex_luminance(string $hex): float` | Hitung luminansi warna untuk kontras teks. |
+| `sidebar_preferences(?array $user = null): array` | Preferensi sidebar user + default. |
+| `sidebar_theme(array $prefs): array` | CSS variables, background, dan mode kontras sidebar. |
 | `initials(string $name): string` | Inisial maksimal dua huruf untuk avatar fallback. |
 | `event_date_short(?string $value): string` | Format `20 DES` untuk card. |
 | `truncate_text(string $text, int $limit = 120): string` | Potong teks dengan elipsis. |
@@ -196,6 +200,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `OrderModel` | `find`, `items`, `tickets` | Order + item + tiket. |
 | `TicketModel` | `findByCode`, `forUser`, `nextForUser` | E-ticket dan daftar tiket user. |
 | `UserModel` | `findActive`, `friendIds`, `friends`, `communityCount` | User aktif + sosial. |
+| `UserModel` | `updateSidebarTheme` | Simpan mode + dua warna sidebar user. |
 | `PaymentMethodModel` | `active`, `activeCash`, `activeNonCash` | Metode pembayaran. |
 
 ## 9. `includes/crud.php`
@@ -244,6 +249,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `admin/transactions/*.php` | POS, order, payment, refund, tiket, scan, check-in, history, live |
 | `admin/reports/*.php` | Laporan |
 | `admin/settings.php` | Setting + role matrix |
+| `admin/appearance.php` | Tema sidebar per akun staf |
 
 ## 12. JavaScript utama
 

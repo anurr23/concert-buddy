@@ -200,6 +200,76 @@ function role_label(string $role): string
     ][$role] ?? ucfirst($role);
 }
 
+function sidebar_hex_color(string $value, string $fallback): string
+{
+    return preg_match('/^#[0-9A-Fa-f]{6}$/', $value) === 1 ? strtoupper($value) : $fallback;
+}
+
+function sidebar_hex_luminance(string $hex): float
+{
+    $hex = ltrim($hex, '#');
+    $channels = [];
+
+    foreach (str_split($hex, 2) as $channel) {
+        $value = hexdec($channel) / 255;
+        $channels[] = $value <= 0.03928
+            ? $value / 12.92
+            : (($value + 0.055) / 1.055) ** 2.4;
+    }
+
+    return 0.2126 * ($channels[0] ?? 0) + 0.7152 * ($channels[1] ?? 0) + 0.0722 * ($channels[2] ?? 0);
+}
+
+function sidebar_preferences(?array $user = null): array
+{
+    $style = (string) ($user['sidebar_style'] ?? 'gradient');
+
+    return [
+        'style' => in_array($style, ['solid', 'gradient'], true) ? $style : 'gradient',
+        'start' => sidebar_hex_color((string) ($user['sidebar_color_start'] ?? ''), '#5B2A8C'),
+        'end' => sidebar_hex_color((string) ($user['sidebar_color_end'] ?? ''), '#2E1F4A'),
+    ];
+}
+
+function sidebar_theme(array $prefs): array
+{
+    $start = sidebar_hex_color((string) ($prefs['start'] ?? ''), '#5B2A8C');
+    $end = sidebar_hex_color((string) ($prefs['end'] ?? ''), '#2E1F4A');
+    $style = ($prefs['style'] ?? 'gradient') === 'solid' ? 'solid' : 'gradient';
+    $average = (sidebar_hex_luminance($start) + sidebar_hex_luminance($end)) / 2;
+    $light = $average > 0.48;
+
+    $background = $style === 'solid'
+        ? $start
+        : "linear-gradient(160deg, {$start} 0%, {$end} 100%)";
+
+    $variables = [
+        '--sidebar-bg' => $background,
+        '--sidebar-fg' => $light ? '#2E1F4A' : '#FFFFFF',
+        '--sidebar-link' => $light ? 'rgba(46,31,74,.68)' : 'rgba(255,255,255,.68)',
+        '--sidebar-muted' => $light ? 'rgba(46,31,74,.50)' : 'rgba(255,255,255,.45)',
+        '--sidebar-surface' => $light ? 'rgba(46,31,74,.06)' : 'rgba(255,255,255,.10)',
+        '--sidebar-hover' => $light ? 'rgba(46,31,74,.08)' : 'rgba(255,255,255,.10)',
+        '--sidebar-active' => $light ? 'rgba(46,31,74,.14)' : 'rgba(255,255,255,.15)',
+        '--sidebar-border' => $light ? 'rgba(46,31,74,.12)' : 'rgba(255,255,255,.10)',
+    ];
+
+    $css = '';
+
+    foreach ($variables as $name => $value) {
+        $css .= $name . ':' . $value . ';';
+    }
+
+    return [
+        'style' => $css . 'background:var(--sidebar-bg);color:var(--sidebar-fg);',
+        'background' => $background,
+        'light' => $light,
+        'start' => $start,
+        'end' => $end,
+        'mode' => $style,
+    ];
+}
+
 function initials(string $name): string
 {
     $parts = preg_split('/\s+/', trim($name)) ?: [];

@@ -8,6 +8,7 @@ $currentPath = $_SERVER['SCRIPT_NAME'] ?? '';
 $notifCount = unread_notification_count((int) $user['id']);
 $role = $user['role'];
 $homeUrl = home_for_role($role);
+$sidebar = sidebar_theme(sidebar_preferences($user));
 ?>
 <!doctype html>
 <html lang="id">
@@ -27,7 +28,7 @@ $homeUrl = home_for_role($role);
 <body class="min-h-screen bg-[#F7F4FB]">
 <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-ink/50 backdrop-blur-sm lg:hidden"></div>
 
-<aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 flex w-[264px] -translate-x-full flex-col bg-brand-deep text-white transition-transform duration-300 lg:translate-x-0">
+<aside id="adminSidebar" class="sidebar-shell fixed inset-y-0 left-0 z-50 flex w-[264px] -translate-x-full flex-col transition-transform duration-300 lg:translate-x-0" style="<?= e($sidebar['style']) ?>">
     <div class="flex h-[72px] shrink-0 items-center gap-2.5 border-b border-white/10 px-5">
         <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/20"><?= icon('music', 'h-5 w-5', 2) ?></span>
         <span class="leading-tight">
@@ -100,6 +101,7 @@ $homeUrl = home_for_role($role);
                         <div class="my-1 border-t border-line"></div>
                         <a href="<?= e(url('user/profile.php')) ?>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-brand-50"><?= icon('user', 'h-4 w-4 text-brand-600') ?> Profil</a>
                         <a href="<?= e(url($homeUrl)) ?>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-brand-50"><?= icon('grid', 'h-4 w-4 text-brand-600') ?> Panel Saya</a>
+                        <a href="<?= e(url('admin/appearance.php')) ?>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-brand-50"><?= icon('palette', 'h-4 w-4 text-brand-600') ?> Tampilan Sidebar</a>
                         <div class="my-1 border-t border-line"></div>
                         <a href="<?= e(url('auth/logout.php')) ?>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-rose-600 hover:bg-rose-50"><?= icon('log-out', 'h-4 w-4') ?> Keluar</a>
                     </div>

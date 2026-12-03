@@ -967,6 +967,7 @@ function admin_nav(): array
                 ['label' => 'POS Penjualan', 'href' => 'admin/transactions/pos.php', 'icon' => 'shopping-cart', 'match' => 'transactions/pos'],
                 ['label' => 'Riwayat Penjualan', 'href' => 'admin/transactions/history.php', 'icon' => 'history', 'match' => 'transactions/history'],
                 ['label' => 'Pesanan', 'href' => 'admin/transactions/orders.php', 'icon' => 'receipt', 'match' => 'transactions/orders'],
+                ['label' => 'Tampilan Sidebar', 'href' => 'admin/appearance.php', 'icon' => 'palette', 'match' => 'admin/appearance'],
             ]],
         ];
     }
@@ -976,6 +977,7 @@ function admin_nav(): array
             ['label' => 'Gate', 'items' => [
                 ['label' => 'Scan Tiket', 'href' => 'admin/transactions/scan.php', 'icon' => 'scan', 'match' => 'transactions/scan'],
                 ['label' => 'Check-in', 'href' => 'admin/transactions/checkins.php', 'icon' => 'user-check', 'match' => 'transactions/checkins'],
+                ['label' => 'Tampilan Sidebar', 'href' => 'admin/appearance.php', 'icon' => 'palette', 'match' => 'admin/appearance'],
             ]],
         ];
     }
@@ -987,6 +989,7 @@ function admin_nav(): array
                 ['label' => 'Event & Jadwal', 'href' => 'admin/master/events.php', 'icon' => 'calendar', 'match' => 'master/events'],
                 ['label' => 'Harga Tiket', 'href' => 'admin/master/prices.php', 'icon' => 'tag', 'match' => 'master/prices'],
                 ['label' => 'Live Concert', 'href' => 'admin/transactions/live.php', 'icon' => 'radio', 'match' => 'transactions/live'],
+                ['label' => 'Tampilan Sidebar', 'href' => 'admin/appearance.php', 'icon' => 'palette', 'match' => 'admin/appearance'],
             ]],
             ['label' => 'Laporan', 'items' => [
                 ['label' => 'Penjualan Event', 'href' => 'admin/reports/sales.php', 'icon' => 'bar-chart', 'match' => 'reports/sales'],
@@ -1035,6 +1038,7 @@ function admin_nav(): array
         ]],
         ['label' => 'Sistem', 'items' => [
             ['label' => 'Pengaturan', 'href' => 'admin/settings.php', 'icon' => 'settings', 'match' => 'admin/settings'],
+            ['label' => 'Tampilan Sidebar', 'href' => 'admin/appearance.php', 'icon' => 'palette', 'match' => 'admin/appearance'],
         ]],
     ];
 }

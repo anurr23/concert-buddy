@@ -126,7 +126,22 @@ php database/seed.php --force
 - [x] Fallback redirect beda path.
 - [x] Loading bar.
 
-## 6. Catatan trial
+## 6. Sidebar theme tests
+
+- [x] Admin membuka `admin/appearance.php`.
+- [x] Kasir/operator/gate dapat membuka halaman.
+- [x] User biasa tidak bisa akses.
+- [x] Mode solid menyimpan satu warna.
+- [x] Mode gradasi menyimpan dua warna.
+- [x] Preset `#713BB0` → `#DC5576`.
+- [x] Solid `#713BB0` dan `#DC5576`.
+- [x] Warna custom via color picker + input hex.
+- [x] Text otomatis gelap pada sidebar terang.
+- [x] Text otomatis putih pada sidebar gelap.
+- [x] Preferensi hanya mengubah akun sendiri.
+- [x] Tema tetap aktif setelah navigasi/AJAX.
+
+## 7. Catatan trial
 
 Pengujian manual terakhir dilakukan pada:
 
