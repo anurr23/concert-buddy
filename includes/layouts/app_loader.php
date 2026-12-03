@@ -21,7 +21,7 @@ $loaderName = (string) setting('site_name', APP_NAME);
     if (hiding) return;
     hiding = true;
 
-    var wait = Math.max(0, 350 - (Date.now() - started));
+    var wait = Math.max(0, 700 - (Date.now() - started));
     window.setTimeout(function () {
       document.documentElement.classList.add('app-ready');
       window.setTimeout(function () {

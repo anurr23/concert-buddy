@@ -188,7 +188,7 @@ Operator hanya dapat membuka event yang ditugaskan.
 
 - Semua layout utama (publik, auth, user, admin) merender `includes/layouts/app_loader.php` tepat setelah `<body>`.
 - Loader menampilkan ikon aplikasi, nama situs, animasi titik, dan teks “Menyiapkan panggung...”.
-- Loader hilang otomatis setelah `DOMContentLoaded` dengan durasi minimal 350 ms; ada fallback CSS 6 detik bila JavaScript gagal.
+- Loader hilang otomatis setelah `DOMContentLoaded` dengan durasi minimal 700 ms; ada fallback CSS 6 detik bila JavaScript gagal.
 - Ikon aplikasi diambil dari setting `app_icon`. Jika kosong, fallback ke `assets/img/app-icon.svg`.
 - Admin dapat upload ikon baru dan reset ke default dari `admin/settings.php?tab=general`.
 - File ikon disimpan di `uploads/branding/`; file lama dihapus saat diganti atau di-reset.
