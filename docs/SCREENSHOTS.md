@@ -44,6 +44,10 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![Detail komunitas](screenshots/17-community-cover.jpg)
 
+### Detail komunitas mobile
+
+![Detail komunitas mobile](screenshots/20-community-mobile.jpg)
+
 ## Admin
 
 ### Dashboard

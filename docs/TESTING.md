@@ -71,6 +71,8 @@ php database/seed.php --force
 - [x] Chat kirim pesan.
 - [x] Komunitas: gabung, kirim diskusi.
 - [x] Komunitas: buat dengan cover, preview gambar, cover tampil di kartu dan hero.
+- [x] Komunitas mobile: tab sticky Diskusi/Info, panel diskusi default, auto-scroll pesan terbaru.
+- [x] Komunitas desktop: panel diskusi dan info tampil bersamaan.
 - [x] Komunitas: owner ganti cover, hapus cover, fallback gradient.
 - [x] Komunitas tanpa cover tetap tampil rapi (fallback).
 - [x] Mobile 360px/440px: kartu dan hero cover tidak overflow.

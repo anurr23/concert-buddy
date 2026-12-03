@@ -158,6 +158,7 @@ create_order(channel=pos) → pay_order_pos()
 - `notifications` menyimpan notifikasi per user.
 - Polling chat memakai `api/chat.php` setiap 4 detik.
 - Komunitas: `communities`, `community_members`, `community_messages`.
+- Detail komunitas mobile memakai tab client-side `data-community-tab` (`diskusi`/`info`); desktop menampilkan kedua panel tanpa tab.
 
 ## 11. AJAX sync
 
