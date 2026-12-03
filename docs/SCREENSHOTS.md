@@ -32,6 +32,14 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![Chat](screenshots/13-chat.jpg)
 
+### Komunitas
+
+![Komunitas](screenshots/16-communities-cover.jpg)
+
+### Detail komunitas
+
+![Detail komunitas](screenshots/17-community-cover.jpg)
+
 ## Admin
 
 ### Dashboard

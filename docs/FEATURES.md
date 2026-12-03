@@ -39,8 +39,8 @@ Admin selalu lolos `user_can()` tanpa membaca tabel permission. Operator dibatas
 | E-ticket | `user/ticket.php` | QR, barcode, detail event, bagikan tiket, ubah nama pemegang |
 | Profil | `user/profile.php` | Avatar, data diri, password, konser favorit |
 | Teman | `user/friends.php` | Cari user, kirim/terima/tolak permintaan, hapus teman |
-| Komunitas | `user/communities.php` | Cari/filter komunitas, buat komunitas, gabung |
-| Detail komunitas | `user/community.php` | Diskusi, anggota, event terkait, keluar komunitas |
+| Komunitas | `user/communities.php` | Cari/filter komunitas, buat komunitas dengan cover, gabung |
+| Detail komunitas | `user/community.php` | Cover, diskusi, anggota, event terkait, kelola cover owner, keluar komunitas |
 | Chat | `user/chat.php` | Percakapan dengan teman, polling 4 detik, kirim tiket |
 | Live concert | `user/live.php` | Lagu aktif, progress, setlist, request encore/glowstick/lagu, glowstick sync |
 | Venue map | `user/map.php` | Zona venue, stage, gate, meetup point, ketersediaan kursi |
@@ -146,6 +146,7 @@ Operator hanya dapat membuka event yang ditugaskan.
 - Chat hanya dengan teman; pesan maksimal 2000 karakter.
 - Tiket dapat dibagikan ke teman lewat chat. Penerima dapat membuka e-ticket jika ada pesan dengan `ticket_id`.
 - Komunitas memiliki owner/moderator/member, pesan diskusi, dan event terkait.
+- Setiap komunitas dapat memiliki cover (`uploads/communities/`). Cover diunggah saat membuat komunitas atau oleh owner dari halaman detail. Format JPG/PNG/WebP, maksimal 2 MB. Komunitas tanpa cover memakai fallback gradient.
 - Favorit event disimpan per user.
 - Notifikasi dibuat untuk pembayaran, tiket, refund, chat, dan sistem.
 

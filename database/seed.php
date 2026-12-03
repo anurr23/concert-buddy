@@ -418,14 +418,14 @@ try {
     $staffStmt->execute([$eventIds['soundwave-surabaya'], $userIds['operator']]);
 
     $commStmt = $pdo->prepare(
-        'INSERT INTO communities (name, slug, description, city, event_id, created_by, member_count, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, NOW())'
+        'INSERT INTO communities (name, slug, description, cover, city, event_id, created_by, member_count, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())'
     );
-    $commStmt->execute(['Jakarta Concert Lovers', 'jakarta-concert-lovers', 'Komunitas pecinta konser Jakarta. Share info lineup, meetup, dan tiket.', 'Jakarta', $eventIds['neon-bloom-fest-2026'], $userIds['budi'], 3]);
+    $commStmt->execute(['Jakarta Concert Lovers', 'jakarta-concert-lovers', 'Komunitas pecinta konser Jakarta. Share info lineup, meetup, dan tiket.', 'uploads/communities/jakarta-concert-lovers.svg', 'Jakarta', $eventIds['neon-bloom-fest-2026'], $userIds['budi'], 3]);
     $commJakarta = (int) $pdo->lastInsertId();
-    $commStmt->execute(['Hindia Nation', 'hindia-nation', 'Ruang diskusi dan meetup untuk penggemar Hindia.', 'Bandung', $eventIds['neon-bloom-fest-2026'], $userIds['sinta'], 3]);
+    $commStmt->execute(['Hindia Nation', 'hindia-nation', 'Ruang diskusi dan meetup untuk penggemar Hindia.', 'uploads/communities/hindia-nation.svg', 'Bandung', $eventIds['neon-bloom-fest-2026'], $userIds['sinta'], 3]);
     $commHindia = (int) $pdo->lastInsertId();
-    $commStmt->execute(['Surabaya Music Scene', 'surabaya-music-scene', 'Dari Soundwave sampai gig kecil di Surabaya. Semua ada di sini.', 'Surabaya', $eventIds['soundwave-surabaya'], $userIds['dimas'], 2]);
+    $commStmt->execute(['Surabaya Music Scene', 'surabaya-music-scene', 'Dari Soundwave sampai gig kecil di Surabaya. Semua ada di sini.', 'uploads/communities/surabaya-music-scene.svg', 'Surabaya', $eventIds['soundwave-surabaya'], $userIds['dimas'], 2]);
     $commSurabaya = (int) $pdo->lastInsertId();
 
     $cmStmt = $pdo->prepare('INSERT INTO community_members (community_id, user_id, member_role) VALUES (?, ?, ?)');

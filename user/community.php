@@ -85,6 +85,42 @@ if (is_post()) {
         }
         redirect('user/community.php?slug=' . urlencode($slug) . '#messages');
     }
+
+    if ($action === 'update_cover') {
+        if ($membership !== 'owner') {
+            flash_error('Hanya owner yang dapat mengganti cover komunitas.');
+        } else {
+            $newCover = null;
+            try {
+                $newCover = upload_file('cover', 'communities');
+
+                if (!$newCover) {
+                    flash_error('Pilih gambar cover terlebih dahulu.');
+                } else {
+                    db()->prepare('UPDATE communities SET cover = ? WHERE id = ?')->execute([$newCover, $communityId]);
+                    delete_upload($community['cover']);
+                    log_activity('communities', 'update', 'Mengganti cover komunitas #' . $communityId, 'community', $communityId);
+                    flash_success('Cover komunitas berhasil diperbarui.');
+                }
+            } catch (Throwable $e) {
+                delete_upload($newCover);
+                flash_error('Gagal mengunggah cover: ' . $e->getMessage());
+            }
+        }
+        redirect('user/community.php?slug=' . urlencode($slug));
+    }
+
+    if ($action === 'remove_cover') {
+        if ($membership !== 'owner') {
+            flash_error('Hanya owner yang dapat menghapus cover komunitas.');
+        } else {
+            db()->prepare('UPDATE communities SET cover = NULL WHERE id = ?')->execute([$communityId]);
+            delete_upload($community['cover']);
+            log_activity('communities', 'update', 'Menghapus cover komunitas #' . $communityId, 'community', $communityId);
+            flash_success('Cover komunitas dihapus.');
+        }
+        redirect('user/community.php?slug=' . urlencode($slug));
+    }
 }
 
 $stmt = db()->prepare(
@@ -105,6 +141,7 @@ $messages = $stmt->fetchAll();
 
 $pageTitle = $community['name'];
 $active = 'communities';
+$cover = media($community['cover']);
 require APP_ROOT . '/includes/layouts/user_header.php';
 ?>
 <div class="flex items-center gap-2 text-xs text-muted">
@@ -113,10 +150,18 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <span class="truncate text-ink"><?= e($community['name']) ?></span>
 </div>
 
-<section class="relative mt-4 overflow-hidden rounded-3xl bg-brand-deep p-6 text-white shadow-lift sm:p-8">
-    <div class="absolute inset-0 bg-grid opacity-30"></div>
-    <div class="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-pink/25 blur-3xl"></div>
-    <div class="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+<section class="mt-4 overflow-hidden rounded-3xl bg-brand-deep text-white shadow-lift">
+    <div class="relative h-40 sm:h-56">
+        <?php if ($cover): ?>
+            <img src="<?= e($cover) ?>" alt="Cover <?= e($community['name']) ?>" class="h-full w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/15 to-transparent"></div>
+        <?php else: ?>
+            <div class="absolute inset-0 bg-grid opacity-30"></div>
+            <div class="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-pink/25 blur-3xl"></div>
+            <div class="absolute bottom-4 left-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15"><?= icon('globe', 'h-6 w-6') ?></div>
+        <?php endif; ?>
+    </div>
+    <div class="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
         <div class="max-w-2xl">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70 ring-1 ring-white/15"><?= icon('globe', 'h-3.5 w-3.5') ?> Komunitas</span>
             <h1 class="mt-3 text-2xl font-bold leading-tight sm:text-3xl"><?= e($community['name']) ?></h1>
@@ -205,6 +250,34 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 </div>
                 <div class="flex items-center justify-between p-3 text-xs font-bold text-brand-700"><span>Lihat tiket</span><?= icon('arrow-right', 'h-4 w-4') ?></div>
             </a>
+        <?php endif; ?>
+
+        <?php if ($membership === 'owner'): ?>
+            <div class="card card-pad">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold">Cover komunitas</h2>
+                    <span class="text-[10px] font-semibold text-muted">Owner</span>
+                </div>
+                <?php if ($cover): ?>
+                    <img src="<?= e($cover) ?>" alt="Cover <?= e($community['name']) ?>" class="mt-3 h-28 w-full rounded-xl object-cover ring-1 ring-line">
+                <?php else: ?>
+                    <div class="mt-3 flex h-28 items-center justify-center rounded-xl bg-brand-50 text-brand-400 ring-1 ring-line"><?= icon('image', 'h-7 w-7') ?></div>
+                <?php endif; ?>
+                <form method="post" enctype="multipart/form-data" class="mt-3 space-y-2">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="_action" value="update_cover">
+                    <input type="file" name="cover" accept="image/jpeg,image/png,image/webp" class="input file:mr-3 file:rounded-lg file:border-0 file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-700" required>
+                    <p class="hint">JPG, PNG, atau WebP. Maksimal 2 MB.</p>
+                    <button type="submit" class="btn-primary btn-sm w-full"><?= icon('save', 'h-4 w-4') ?> Simpan cover</button>
+                </form>
+                <?php if ($cover): ?>
+                    <form method="post" class="mt-2">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="_action" value="remove_cover">
+                        <button type="submit" class="btn-ghost btn-sm w-full text-rose-600" data-confirm="Hapus cover komunitas ini?"><?= icon('trash', 'h-4 w-4') ?> Hapus cover</button>
+                    </form>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
 
         <div class="card card-pad">

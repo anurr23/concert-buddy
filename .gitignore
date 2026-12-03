@@ -29,6 +29,10 @@ uploads/avatars/*.jpeg
 uploads/avatars/*.png
 uploads/avatars/*.webp
 !uploads/avatars/avatar_1_51ad1eec1193.jpg
+uploads/communities/*
+!uploads/communities/jakarta-concert-lovers.svg
+!uploads/communities/hindia-nation.svg
+!uploads/communities/surabaya-music-scene.svg
 
 # Design references (optional, large source mockups)
 UIUX/

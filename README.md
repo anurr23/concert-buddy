@@ -23,7 +23,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 - **Refund** — pengajuan user, persetujuan admin, stok & kursi kembali.
 - **Venue map** — zona stage/gate/meetup/fasilitas + reserved seat.
 - **Live concert** — setlist aktif, volume, vibe, glowstick, pesan operator, request penonton.
-- **Sosial** — teman, komunitas, chat polling, notifikasi, favorit.
+- **Sosial** — teman, komunitas dengan cover, chat polling, notifikasi, favorit.
 - **Laporan lengkap** — penjualan, pendapatan, kategori, event, pembayaran, refund, check-in, tiket belum dipakai, audit aktivitas.
 - **Pengaturan** — identitas situs, aturan transaksi, matrix role & permission.
 - **Tema sidebar per akun** — solid atau gradasi, warna bebas, kontras otomatis, disimpan di localStorage + tombol reset.

@@ -69,6 +69,10 @@ php database/seed.php --force
 - [x] Bagikan tiket ke teman lewat chat.
 - [x] Chat kirim pesan.
 - [x] Komunitas: gabung, kirim diskusi.
+- [x] Komunitas: buat dengan cover, preview gambar, cover tampil di kartu dan hero.
+- [x] Komunitas: owner ganti cover, hapus cover, fallback gradient.
+- [x] Komunitas tanpa cover tetap tampil rapi (fallback).
+- [x] Mobile 360px/440px: kartu dan hero cover tidak overflow.
 - [x] Friend request: terima.
 - [x] Live concert: lihat state + request encore.
 - [x] Venue map, favorit, notifikasi, profil.

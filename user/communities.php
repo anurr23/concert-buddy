@@ -105,15 +105,25 @@ if (is_post()) {
             }
         }
 
+        $cover = null;
+
+        if (!$errors) {
+            try {
+                $cover = upload_file('cover', 'communities');
+            } catch (Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
+        }
+
         if (!$errors) {
             $pdo = db();
             $pdo->beginTransaction();
             try {
                 $stmt = $pdo->prepare(
-                    "INSERT INTO communities (name, slug, description, city, event_id, created_by, member_count, status, created_at)
-                     VALUES (?, ?, ?, ?, ?, ?, 1, 'active', NOW())"
+                    "INSERT INTO communities (name, slug, description, cover, city, event_id, created_by, member_count, status, created_at)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, 1, 'active', NOW())"
                 );
-                $stmt->execute([$name, $slug, $description, $communityCity ?: null, $eventId, $userId]);
+                $stmt->execute([$name, $slug, $description, $cover, $communityCity ?: null, $eventId, $userId]);
                 $communityId = (int) $pdo->lastInsertId();
                 $pdo->prepare('INSERT INTO community_members (community_id, user_id, member_role, joined_at) VALUES (?, ?, "owner", NOW())')->execute([$communityId, $userId]);
                 $pdo->commit();
@@ -122,6 +132,7 @@ if (is_post()) {
                 redirect('user/community.php?slug=' . urlencode($slug));
             } catch (Throwable $e) {
                 $pdo->rollBack();
+                delete_upload($cover);
                 flash_error('Gagal membuat komunitas: ' . $e->getMessage());
             }
         }
@@ -204,13 +215,23 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 
 <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     <?php foreach ($communities as $community): ?>
-        <div class="card card-hover overflow-hidden">
+        <?php $cover = media($community['cover']); ?>
+        <div class="card card-hover group overflow-hidden">
             <a href="<?= e(url('user/community.php?slug=' . urlencode($community['slug']))) ?>" class="block">
-                <div class="relative h-24 bg-brand-deep">
-                    <div class="absolute inset-0 bg-grid opacity-30"></div>
-                    <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-pink/25 blur-2xl"></div>
+                <div class="relative h-32 overflow-hidden bg-brand-deep">
+                    <?php if ($cover): ?>
+                        <img src="<?= e($cover) ?>" alt="Cover <?= e($community['name']) ?>" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/25 to-transparent"></div>
+                    <?php else: ?>
+                        <div class="absolute inset-0 bg-grid opacity-30"></div>
+                        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-pink/25 blur-2xl"></div>
+                    <?php endif; ?>
                     <div class="absolute inset-x-4 bottom-3 flex items-center justify-between">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/20"><?= icon('globe', 'h-5 w-5') ?></span>
+                        <?php if ($cover): ?>
+                            <span></span>
+                        <?php else: ?>
+                            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/20 backdrop-blur"><?= icon('globe', 'h-5 w-5') ?></span>
+                        <?php endif; ?>
                         <?php if ((int) $community['is_member'] > 0): ?><span class="badge bg-white/90 text-brand-800">Anggota</span><?php endif; ?>
                     </div>
                 </div>
@@ -255,7 +276,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
             <div><h2 class="text-lg font-bold">Buat komunitas</h2><p class="mt-1 text-xs text-muted">Kumpulkan penggemar dengan minat yang sama.</p></div>
             <button type="button" class="rounded-lg p-2 text-muted hover:bg-brand-50" data-modal-close><?= icon('x', 'h-5 w-5') ?></button>
         </div>
-        <form method="post" class="mt-4 space-y-3">
+        <form method="post" enctype="multipart/form-data" class="mt-4 space-y-3">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="create">
             <div>
@@ -265,6 +286,14 @@ require APP_ROOT . '/includes/layouts/user_header.php';
             <div>
                 <label class="label" for="community-description">Deskripsi</label>
                 <textarea id="community-description" name="description" rows="3" class="input" placeholder="Tentang komunitas ini..." required minlength="10"></textarea>
+            </div>
+            <div>
+                <label class="label" for="community-cover">Cover komunitas</label>
+                <input type="file" id="community-cover" name="cover" accept="image/jpeg,image/png,image/webp" class="input file:mr-3 file:rounded-lg file:border-0 file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-700" data-cover-input>
+                <p class="hint">JPG, PNG, atau WebP. Maksimal 2 MB. Rekomendasi rasio 16:6.</p>
+                <div class="mt-2 hidden overflow-hidden rounded-xl border border-line" data-cover-preview-wrap>
+                    <img src="" alt="Preview cover" class="h-28 w-full object-cover" data-cover-preview>
+                </div>
             </div>
             <div class="grid gap-3 sm:grid-cols-2">
                 <div>
@@ -286,4 +315,32 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </form>
     </div>
 </div>
-<?php require APP_ROOT . '/includes/layouts/user_footer.php'; ?>
+<?php
+$extraScripts = <<<'HTML'
+<script>
+(function () {
+  const input = document.querySelector('[data-cover-input]');
+  const wrap = document.querySelector('[data-cover-preview-wrap]');
+  const image = document.querySelector('[data-cover-preview]');
+  if (!input || !wrap || !image) return;
+
+  input.addEventListener('change', () => {
+    const file = input.files && input.files[0];
+    if (!file) {
+      wrap.classList.add('hidden');
+      image.removeAttribute('src');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      image.src = String(event.target.result || '');
+      wrap.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  });
+})();
+</script>
+HTML;
+require APP_ROOT . '/includes/layouts/user_footer.php';
+?>
