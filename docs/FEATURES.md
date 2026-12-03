@@ -168,13 +168,17 @@ Operator hanya dapat membuka event yang ditugaskan.
 - Upload file, checkout, POS submit, scan kamera, auth, dan export tetap navigasi biasa.
 - Detail: `docs/AJAX.md`.
 
-## 12. Tema sidebar per akun
+## 12. Tema & grup sidebar
 
 - Hanya role dengan sidebar admin (`admin`, `kasir`, `petugas_gate`, `operator_event`) yang dapat membuka `admin/appearance.php`.
+- Grup menu sidebar bisa **collapse/expand**. Grup yang berisi menu aktif otomatis terbuka.
+- Status grup yang dibuka manual disimpan di localStorage `cb_sidebar_groups_v1_<userId>`, terpisah dari tema.
+- Grup aktif yang ditutup manual akan terbuka lagi saat halaman dimuat ulang; saat ditutup, titik pink pada header grup menandai lokasi menu aktif.
+- Di mobile, drawer sidebar memakai perilaku collapse yang sama.
 - Mode: **solid** atau **gradasi**.
 - Dua warna hex dapat dipilih bebas; tersedia preset cepat termasuk `#713BB0` → `#DC5576` (violet-pink), solid `#713BB0`, dan solid `#DC5576`.
 - Warna teks, ikon, hover, active, border, dan surface dihitung otomatis dari luminansi warna.
-- Preferensi disimpan **hanya di localStorage** browser (`cb_sidebar_theme_v1_<userId>`), bukan database.
+- Preferensi tema disimpan **hanya di localStorage** browser (`cb_sidebar_theme_v1_<userId>`), bukan database.
 - Tombol **Reset default** menghapus preferensi dan mengembalikan gradient default.
 - Clear cache/localStorage juga mengembalikan tema default.
 - Perubahan hanya berlaku untuk akun tersebut, bukan global.

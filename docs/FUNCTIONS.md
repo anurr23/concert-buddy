@@ -266,6 +266,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Flatpickr | `assets/js/app.js` | Datepicker Indonesia + tema |
 | Select2 | `assets/js/app.js` | Semua `select.input` menjadi dropdown bertema + locale Indonesia |
 | Sidebar theme | `assets/js/app.js` | `window.cbSidebarTheme`: baca/simpan/reset localStorage, kontras otomatis |
+| Sidebar groups | `assets/js/app.js` | `window.cbSidebarGroups`: collapse/expand grup, grup aktif auto-open, state di localStorage |
 | QR | `assets/js/app.js` | Generate QR via qrcodejs |
 | Barcode | `assets/js/app.js` | JsBarcode CODE128 |
 | Countdown | `assets/js/app.js` | Hitung mundur pembayaran |

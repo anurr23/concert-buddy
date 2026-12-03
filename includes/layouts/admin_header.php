@@ -67,18 +67,40 @@ $homeUrl = home_for_role($role);
         </span>
     </div>
 
-    <nav class="no-scrollbar flex-1 overflow-y-auto px-3 pb-4">
-        <?php foreach ($navGroups as $group): ?>
-            <p class="sidebar-label"><?= e($group['label']) ?></p>
-            <div class="space-y-0.5">
-                <?php foreach ($group['items'] as $item): ?>
-                    <?php $isActive = $active !== '' ? $active === $item['match'] : str_contains($currentPath, $item['match']); ?>
-                    <a href="<?= e(url($item['href'])) ?>" class="sidebar-link <?= $isActive ? 'sidebar-link-active' : '' ?>">
-                        <?= icon($item['icon'], 'h-[18px] w-[18px] shrink-0') ?>
-                        <span class="truncate"><?= e($item['label']) ?></span>
-                        <?php if ($isActive): ?><span class="ml-auto h-1.5 w-1.5 rounded-full bg-pink"></span><?php endif; ?>
-                    </a>
-                <?php endforeach; ?>
+    <nav class="no-scrollbar flex-1 overflow-y-auto px-3 pb-4" data-sidebar-groups data-user-id="<?= (int) $user['id'] ?>">
+        <?php foreach ($navGroups as $groupIndex => $group): ?>
+            <?php
+            $groupKey = str_slug($group['label']) ?: 'group-' . $groupIndex;
+            $groupActive = false;
+
+            foreach ($group['items'] as $groupItem) {
+                $groupItemActive = ($active !== '' && $active === $groupItem['match']) || str_contains($currentPath, $groupItem['match']);
+                if ($groupItemActive) {
+                    $groupActive = true;
+                    break;
+                }
+            }
+
+            $panelId = 'sidebar-group-' . $groupIndex;
+            ?>
+            <div class="sidebar-group" data-sidebar-group data-group-key="<?= e($groupKey) ?>" data-active="<?= $groupActive ? 'true' : 'false' ?>" data-open="<?= $groupActive ? 'true' : 'false' ?>">
+                <button type="button" class="sidebar-group-toggle focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30" data-sidebar-group-toggle aria-expanded="<?= $groupActive ? 'true' : 'false' ?>" aria-controls="<?= e($panelId) ?>">
+                    <span><?= e($group['label']) ?></span>
+                    <span class="flex items-center gap-2">
+                        <span class="sidebar-group-active-dot" aria-hidden="true"></span>
+                        <?= icon('chevron-down', 'sidebar-group-chevron h-3.5 w-3.5 shrink-0') ?>
+                    </span>
+                </button>
+                <div id="<?= e($panelId) ?>" class="sidebar-group-panel space-y-0.5 <?= $groupActive ? '' : 'hidden' ?>" data-sidebar-group-panel>
+                    <?php foreach ($group['items'] as $item): ?>
+                        <?php $isActive = ($active !== '' && $active === $item['match']) || str_contains($currentPath, $item['match']); ?>
+                        <a href="<?= e(url($item['href'])) ?>" class="sidebar-link <?= $isActive ? 'sidebar-link-active' : '' ?>">
+                            <?= icon($item['icon'], 'h-[18px] w-[18px] shrink-0') ?>
+                            <span class="truncate"><?= e($item['label']) ?></span>
+                            <?php if ($isActive): ?><span class="ml-auto h-1.5 w-1.5 rounded-full bg-pink"></span><?php endif; ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
             </div>
         <?php endforeach; ?>
     </nav>

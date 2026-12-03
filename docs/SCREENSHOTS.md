@@ -82,6 +82,14 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![Tampilan sidebar](screenshots/14-sidebar-theme.jpg)
 
+### Grup sidebar
+
+![Grup sidebar](screenshots/21-sidebar-groups.jpg)
+
+### Grup sidebar mobile
+
+![Grup sidebar mobile](screenshots/22-sidebar-mobile.jpg)
+
 ### Gate scan
 
 ![Gate scan](screenshots/11-gate-scan.jpg)

@@ -169,7 +169,7 @@ create_order(channel=pos) → pay_order_pos()
 - Fallback ke navigasi penuh bila path berubah, request gagal, atau form multipart.
 - Detail: `docs/AJAX.md`.
 
-## 12. Tema sidebar
+## 12. Tema & grup sidebar
 
 - Tema **tidak disimpan di database**. Preferensi disimpan di `localStorage` key `cb_sidebar_theme_v1_<userId>`.
 - `sidebar_theme()` hanya menyediakan default server-side (`#5B2A8C → #2E1F4A`).
@@ -180,6 +180,8 @@ create_order(channel=pos) → pay_order_pos()
 - Halaman `admin/appearance.php` khusus staf; role `user` ditolak/redirect.
 - Tombol **Reset default** menghapus localStorage.
 - Preset termasuk `#713BB0` + `#DC5576`.
+- Grup sidebar collapse/expand; state grup manual disimpan di localStorage `cb_sidebar_groups_v1_<userId>`.
+- Grup yang memuat menu aktif selalu dibuka saat halaman dimuat; state ini tidak masuk database.
 
 ## 13. Asset pipeline
 
