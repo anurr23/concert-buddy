@@ -33,6 +33,7 @@ php database/seed.php --force
 - [x] Live control: update lagu, volume, vibe, glowstick, pesan.
 - [x] Semua halaman laporan.
 - [x] Pengaturan umum + matrix role/permission.
+- [x] Pengaturan ikon aplikasi: upload PNG/JPG/WebP, favicon/logo/sidebar/loader berubah, reset default.
 - [x] Export CSV transaksi dan tiket belum dipakai.
 
 ### Kasir
@@ -111,6 +112,10 @@ php database/seed.php --force
 - [x] Akses via host berbeda (simulasi tunnel) tetap memuat CSS/JS.
 - [x] Mobile 360px & 440px: tidak ada horizontal overflow.
 - [x] Home mobile: header, hero, live card, trending, jadwal, bottom nav rapi.
+- [x] App loader tampil dengan ikon aplikasi sebelum konten, lalu hilang otomatis.
+- [x] Loader tidak muncul saat swap AJAX; loading bar AJAX tetap bekerja.
+- [x] Ikon aplikasi tampil di favicon, logo, sidebar staf, dan loader.
+- [x] Ikon custom di-reset ke default dan file lama terhapus.
 
 ## 5. AJAX tests
 

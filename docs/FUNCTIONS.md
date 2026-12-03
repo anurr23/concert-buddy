@@ -56,6 +56,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Function | Keterangan |
 | --- | --- |
 | `media(?string $path): ?string` | Kembalikan URL hanya jika file ada. |
+| `app_icon_url(): string` | URL ikon aplikasi dari setting `app_icon`, fallback `assets/img/app-icon.svg`. |
 | `avatar(?array $user, string $class = 'h-10 w-10'): string` | Render foto avatar atau inisial. |
 | `poster_url(?array $event): ?string` | URL poster event. |
 | `upload_file(string $field, string $relativeDirectory, array $allowedMimeTypes, int $maxBytes): ?string` | Validasi error, ukuran, MIME via `finfo`, folder writable, nama random, pindahkan file. |

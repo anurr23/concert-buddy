@@ -108,8 +108,7 @@ function icon(string $name, string $class = 'h-5 w-5', float $stroke = 1.8): str
 
 function logo(bool $compact = false): string
 {
-    $mark = '<span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#B25FE0] to-[#8A3FC4] text-white shadow-lg shadow-purple-500/30">'
-        . icon('music', 'h-5 w-5', 2) . '</span>';
+    $mark = '<img src="' . e(app_icon_url()) . '" alt="' . e((string) setting('site_name', APP_NAME)) . '" class="h-10 w-10 rounded-2xl object-cover shadow-lg shadow-purple-500/30">';
 
     if ($compact) {
         return $mark;

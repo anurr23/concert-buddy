@@ -12,9 +12,12 @@ $authSubtitle = $authSubtitle ?? '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="<?= e(app_icon_url()) ?>">
+    <link rel="apple-touch-icon" href="<?= e(app_icon_url()) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body class="min-h-screen bg-surface">
+<?php require APP_ROOT . '/includes/layouts/app_loader.php'; ?>
 <div class="grid min-h-screen lg:grid-cols-[1.02fr_1fr]">
     <aside class="relative hidden overflow-hidden bg-brand-deep p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <div class="absolute inset-0 bg-grid opacity-40"></div>
@@ -22,7 +25,7 @@ $authSubtitle = $authSubtitle ?? '';
         <div class="absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-pink/20 blur-3xl"></div>
 
         <a href="<?= e(url('index.php')) ?>" class="relative flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20"><?= icon('music', 'h-5 w-5', 2) ?></span>
+            <span class="flex h-11 w-11 shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/20"><img src="<?= e(app_icon_url()) ?>" alt="" class="h-11 w-11 object-cover"></span>
             <span>
                 <span class="block text-base font-bold">Concert Buddy</span>
                 <span class="block text-[10px] uppercase tracking-[0.2em] text-white/50">Live the moment</span>

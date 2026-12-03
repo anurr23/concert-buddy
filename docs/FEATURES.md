@@ -127,6 +127,7 @@ Operator hanya dapat membuka event yang ditugaskan.
 ### Pengaturan
 
 - Identitas situs, kontak, sosial.
+- Ikon aplikasi: upload PNG/JPG/WebP maksimal 1 MB; dipakai favicon, logo, sidebar staf, dan app loader. Tersedia reset ke ikon default.
 - Batas bayar, maksimal tiket per order, jendela refund.
 - Matrix role-permission. Role admin terkunci.
 - Informasi sistem: PHP, database, migrasi terakhir, jumlah tabel.
@@ -177,3 +178,14 @@ Operator hanya dapat membuka event yang ditugaskan.
 - Clear cache/localStorage juga mengembalikan tema default.
 - Perubahan hanya berlaku untuk akun tersebut, bukan global.
 - User biasa diarahkan keluar dari halaman ini.
+
+## 13. App loader & ikon aplikasi
+
+- Semua layout utama (publik, auth, user, admin) merender `includes/layouts/app_loader.php` tepat setelah `<body>`.
+- Loader menampilkan ikon aplikasi, nama situs, animasi titik, dan teks “Menyiapkan panggung...”.
+- Loader hilang otomatis setelah `DOMContentLoaded` dengan durasi minimal 350 ms; ada fallback CSS 6 detik bila JavaScript gagal.
+- Ikon aplikasi diambil dari setting `app_icon`. Jika kosong, fallback ke `assets/img/app-icon.svg`.
+- Admin dapat upload ikon baru dan reset ke default dari `admin/settings.php?tab=general`.
+- File ikon disimpan di `uploads/branding/`; file lama dihapus saat diganti atau di-reset.
+- Ikon yang sama dipakai untuk `<link rel="icon">`, `apple-touch-icon`, `logo()`, sidebar staf, dan loader.
+- Loader hanya muncul pada pemuatan halaman penuh, bukan swap AJAX (AJAX memakai loading bar yang sudah ada).

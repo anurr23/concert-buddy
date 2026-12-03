@@ -25,7 +25,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 - **Live concert** — setlist aktif, volume, vibe, glowstick, pesan operator, request penonton.
 - **Sosial** — teman, komunitas dengan cover, chat polling, notifikasi, favorit.
 - **Laporan lengkap** — penjualan, pendapatan, kategori, event, pembayaran, refund, check-in, tiket belum dipakai, audit aktivitas.
-- **Pengaturan** — identitas situs, aturan transaksi, matrix role & permission.
+- **Pengaturan** — identitas situs, ikon aplikasi (favicon/logo/loader), aturan transaksi, matrix role & permission.
 - **Tema sidebar per akun** — solid atau gradasi, warna bebas, kontras otomatis, disimpan di localStorage + tombol reset.
 - **AJAX sync** — filter dan aksi utama tanpa reload penuh, dengan fallback aman.
 

@@ -19,6 +19,8 @@ $homeUrl = home_for_role($role);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="<?= e(app_icon_url()) ?>">
+    <link rel="apple-touch-icon" href="<?= e(app_icon_url()) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/flatpickr.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/select2.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
@@ -53,11 +55,12 @@ $homeUrl = home_for_role($role);
     <?= $extraHead ?? '' ?>
 </head>
 <body class="min-h-screen bg-[#F7F4FB]">
+<?php require APP_ROOT . '/includes/layouts/app_loader.php'; ?>
 <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-ink/50 backdrop-blur-sm lg:hidden"></div>
 
 <aside id="adminSidebar" class="sidebar-shell fixed inset-y-0 left-0 z-50 flex w-[264px] -translate-x-full flex-col transition-transform duration-300 lg:translate-x-0">
     <div class="flex h-[72px] shrink-0 items-center gap-2.5 border-b border-white/10 px-5">
-        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/20"><?= icon('music', 'h-5 w-5', 2) ?></span>
+        <span class="flex h-10 w-10 shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/20"><img src="<?= e(app_icon_url()) ?>" alt="" class="h-10 w-10 object-cover"></span>
         <span class="leading-tight">
             <span class="block text-[15px] font-bold tracking-tight">Concert Buddy</span>
             <span class="block text-[10px] font-medium uppercase tracking-[0.18em] text-white/45"><?= e(role_label($role)) ?> Panel</span>

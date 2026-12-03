@@ -86,7 +86,7 @@ Database: `concert_buddy` · Engine: InnoDB · Charset: `utf8mb4_unicode_ci`.
 | Tabel | Kolom penting | Keterangan |
 | --- | --- | --- |
 | `activity_logs` | `user_id`, `module`, `action`, `entity_type`, `entity_id`, `description`, `ip_address` | Audit trail |
-| `settings` | `setting_key` unik, `setting_value`, `group_name` | Konfigurasi aplikasi |
+| `settings` | `setting_key` unik, `setting_value`, `group_name` | Konfigurasi aplikasi, termasuk `app_icon` |
 | `schema_migrations` | `migration` unik, `batch`, `executed_at` | Riwayat migrasi |
 
 ## 2. Enum penting

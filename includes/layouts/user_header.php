@@ -24,12 +24,15 @@ if ($user && $user['role'] === 'user') {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="<?= e(app_icon_url()) ?>">
+    <link rel="apple-touch-icon" href="<?= e(app_icon_url()) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/flatpickr.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/select2.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
     <?= $extraHead ?? '' ?>
 </head>
 <body class="min-h-screen">
+<?php require APP_ROOT . '/includes/layouts/app_loader.php'; ?>
 <div class="flex min-h-screen flex-col">
     <header class="sticky top-0 z-30 border-b border-line/70 bg-white/85 backdrop-blur-xl">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px]">

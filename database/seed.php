@@ -159,6 +159,7 @@ try {
     $settings = [
         ['site_name', 'Concert Buddy', 'general'],
         ['site_tagline', 'Temukan konser, temukan teman, hidupkan malam.', 'general'],
+        ['app_icon', '', 'general'],
         ['contact_email', 'hello@concertbuddy.test', 'general'],
         ['contact_phone', '0812-0000-0000', 'general'],
         ['address', 'Jl. Musik No. 10, Jakarta', 'general'],

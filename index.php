@@ -34,9 +34,12 @@ $heroPoster = $heroEvent ? poster_url($heroEvent) : null;
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="<?= e(app_icon_url()) ?>">
+    <link rel="apple-touch-icon" href="<?= e(app_icon_url()) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body class="bg-surface">
+<?php require APP_ROOT . '/includes/layouts/app_loader.php'; ?>
 <header class="sticky top-0 z-30 border-b border-line/60 bg-white/80 backdrop-blur-xl">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[76px]">
         <a href="<?= e(url('index.php')) ?>"><?= logo() ?></a>

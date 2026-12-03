@@ -218,3 +218,13 @@ create_order(channel=pos) → pay_order_pos()
 - Jalankan migrasi sebelum aplikasi dipakai.
 - Build Tailwind sebelum deploy.
 - Jika OPcache tidak memvalidasi timestamp, reload Apache setelah deploy.
+
+## 17. Branding & app loader
+
+- Ikon aplikasi adalah setting `app_icon` (`settings` table). File kustom disimpan di `uploads/branding/`.
+- `app_icon_url()` mengembalikan URL ikon kustom atau fallback `assets/img/app-icon.svg`.
+- Ikon dipakai untuk favicon, `apple-touch-icon`, `logo()`, sidebar staf, dan app loader.
+- Admin upload/reset ikon dari `admin/settings.php?tab=general`; file lama dihapus saat diganti.
+- Loader `includes/layouts/app_loader.php` dirender tepat setelah `<body>` di layout publik, auth, user, dan admin.
+- Loader memakai CSS `app-loader` dan script inline; hilang setelah `DOMContentLoaded` (minimal 350 ms, fallback CSS 6 detik).
+- Loader hanya untuk navigasi halaman penuh; AJAX tetap memakai loading bar di `body.ajax-loading`.

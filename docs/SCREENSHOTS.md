@@ -16,6 +16,10 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![Home mobile](screenshots/15-home-mobile.jpg)
 
+### App loader
+
+![App loader](screenshots/18-app-loader.jpg)
+
 ### Detail event
 
 ![Detail event](screenshots/03-event-detail.jpg)
@@ -65,6 +69,10 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 ### Role & permission
 
 ![Role permission](screenshots/10-settings-permissions.jpg)
+
+### Ikon aplikasi
+
+![Ikon aplikasi](screenshots/19-app-icon-settings.jpg)
 
 ### Tampilan sidebar
 

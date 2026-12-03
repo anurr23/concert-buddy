@@ -291,6 +291,11 @@ function media(?string $path): ?string
     return is_file($full) ? url($path) : null;
 }
 
+function app_icon_url(): string
+{
+    return media((string) setting('app_icon', '')) ?: asset('img/app-icon.svg');
+}
+
 function avatar(?array $user, string $class = 'h-10 w-10'): string
 {
     $name = (string) ($user['name'] ?? 'Concert Buddy');

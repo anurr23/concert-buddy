@@ -61,6 +61,8 @@ Jika server redirect ke **path berbeda**, AJAX melakukan navigasi penuh ke URL h
 | `assets/css/input.css` | Loading bar `body.ajax-loading::before` |
 | `includes/layouts/*` | Markup header/main/footer yang di-swap |
 
+App loader (`includes/layouts/app_loader.php`) hanya tampil pada pemuatan halaman penuh. Swap AJAX tidak merender ulang loader dan tetap memakai loading bar di atas.
+
 ## 4. Alur
 
 ```text

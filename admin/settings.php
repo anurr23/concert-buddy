@@ -78,6 +78,55 @@ if (is_post()) {
             flash_success('Pengaturan berhasil disimpan.');
         }
 
+        if ($action === 'save_app_icon') {
+            $oldIcon = (string) setting('app_icon', '');
+
+            $newIcon = upload_file(
+                'app_icon',
+                'branding',
+                [
+                    'image/jpeg' => 'jpg',
+                    'image/png' => 'png',
+                    'image/webp' => 'webp',
+                ],
+                1_048_576
+            );
+
+            if (!$newIcon) {
+                throw new RuntimeException('Pilih file ikon terlebih dahulu.');
+            }
+
+            try {
+                $pdo->prepare(
+                    'INSERT INTO settings (setting_key, setting_value, group_name, updated_at) VALUES (?, ?, ?, NOW())
+                     ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), group_name = VALUES(group_name), updated_at = NOW()'
+                )->execute(['app_icon', $newIcon, 'general']);
+            } catch (Throwable $e) {
+                delete_upload($newIcon);
+                throw $e;
+            }
+
+            if ($oldIcon !== '') {
+                delete_upload($oldIcon);
+            }
+
+            log_activity('settings', 'update', 'Perbarui ikon aplikasi');
+            flash_success('Ikon aplikasi berhasil diperbarui.');
+        }
+
+        if ($action === 'reset_app_icon') {
+            $oldIcon = (string) setting('app_icon', '');
+
+            $pdo->prepare(
+                'INSERT INTO settings (setting_key, setting_value, group_name, updated_at) VALUES (?, ?, ?, NOW())
+                 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), group_name = VALUES(group_name), updated_at = NOW()'
+            )->execute(['app_icon', '', 'general']);
+
+            delete_upload($oldIcon);
+            log_activity('settings', 'update', 'Kembalikan ikon aplikasi ke default');
+            flash_success('Ikon aplikasi kembali ke default.');
+        }
+
         if ($action === 'save_permissions') {
             $roleId = (int) ($_POST['role_id'] ?? 0);
             $permissionIds = array_values(array_unique(array_map('intval', (array) ($_POST['permissions'] ?? []))));
@@ -125,6 +174,9 @@ foreach ($pdo->query('SELECT setting_key, setting_value, group_name FROM setting
     $settings[$row['setting_key']] = $row['setting_value'];
 }
 
+$customAppIcon = media((string) ($settings['app_icon'] ?? ''));
+$appIconPreview = $customAppIcon ?: asset('img/app-icon.svg');
+
 $roles = $pdo->query('SELECT * FROM roles ORDER BY FIELD(name, "admin","operator_event","kasir","petugas_gate","user")')->fetchAll();
 $permissions = $pdo->query('SELECT * FROM permissions ORDER BY module, name')->fetchAll();
 $rolePermissionRows = $pdo->query('SELECT role_id, permission_id FROM role_permissions')->fetchAll();
@@ -171,6 +223,39 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
 </div>
 
 <?php if ($tab === 'general'): ?>
+    <div class="card card-pad mt-4">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex items-start gap-4">
+                <img src="<?= e($appIconPreview) ?>" alt="Ikon aplikasi" class="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-sm ring-1 ring-line">
+                <div class="min-w-0">
+                    <h3 class="text-sm font-bold">Ikon aplikasi</h3>
+                    <p class="mt-1 max-w-md text-xs text-muted">Dipakai untuk favicon, logo, dan loader. Unggah PNG/WebP transparan minimal 128 x 128 px, maksimal 1 MB.</p>
+                    <p class="mt-1 text-[10px] font-semibold <?= $customAppIcon ? 'text-emerald-600' : 'text-muted' ?>"><?= $customAppIcon ? 'Ikon kustom aktif' : 'Menggunakan ikon default' ?></p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-end gap-2">
+                <form method="post" enctype="multipart/form-data" class="flex flex-wrap items-end gap-2">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="_action" value="save_app_icon">
+                    <input type="hidden" name="tab" value="general">
+                    <div>
+                        <label class="label" for="app-icon-file">Upload ikon baru</label>
+                        <input type="file" id="app-icon-file" name="app_icon" accept="image/jpeg,image/png,image/webp" class="input file:mr-3 file:rounded-lg file:border-0 file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-700" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-sm"><?= icon('upload', 'h-4 w-4') ?> Upload</button>
+                </form>
+                <?php if ($customAppIcon): ?>
+                    <form method="post">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="_action" value="reset_app_icon">
+                        <input type="hidden" name="tab" value="general">
+                        <button type="submit" class="btn-outline btn-sm" data-confirm="Kembalikan ikon aplikasi ke default?"><?= icon('refresh', 'h-4 w-4') ?> Reset default</button>
+                    </form>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
     <form method="post" data-ajax-action class="mt-4 space-y-4">
         <?= csrf_field() ?>
         <input type="hidden" name="_action" value="save_settings">
