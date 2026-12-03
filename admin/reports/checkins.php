@@ -102,7 +102,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Check-in</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <a href="<?= e(url('admin/transactions/checkins.php')) ?>" class="btn-outline btn-sm self-start"><?= icon('user-check', 'h-4 w-4') ?> Riwayat check-in</a>
 </div>
@@ -118,7 +118,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <?php endforeach; ?>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
     <div><label class="label text-[10px]" for="date_from">Dari</label><input id="date_from" type="date" name="date_from" value="<?= e($dateFrom) ?>" class="input"></div>
     <div><label class="label text-[10px]" for="date_to">Sampai</label><input id="date_to" type="date" name="date_to" value="<?= e($dateTo) ?>" class="input"></div>
     <div><label class="label text-[10px]" for="event">Event</label><select id="event" name="event" class="input"><option value="">Semua</option><?php foreach ($events as $event): ?><option value="<?= (int) $event['id'] ?>" <?= selected($eventId, $event['id']) ?>><?= e($event['title']) ?></option><?php endforeach; ?></select></div>

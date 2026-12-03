@@ -94,7 +94,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </div>
         <div class="absolute inset-x-0 top-0 flex items-start justify-between p-4">
             <?= status_badge($event['status']) ?>
-            <form method="post">
+            <form method="post" data-ajax-action>
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="favorite">
                 <button type="submit" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-pink shadow-sm backdrop-blur transition hover:scale-105" aria-label="Favorit">

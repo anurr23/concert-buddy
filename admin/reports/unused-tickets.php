@@ -126,7 +126,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div class="stat-card"><span class="stat-icon bg-emerald-100 text-emerald-700"><?= icon('dollar', 'h-5 w-5') ?></span><p class="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Nilai tiket</p><p class="mt-0.5 text-xl font-bold"><?= rupiah($stats['value']) ?></p></div>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
     <div class="relative lg:col-span-2">
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
         <input type="search" name="q" value="<?= e($q) ?>" class="input pl-9" placeholder="Kode tiket, nama, order...">

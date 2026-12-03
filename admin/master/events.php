@@ -296,7 +296,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     </div>
     <div class="flex flex-wrap items-center gap-2">
         <?php if (!$showForm): ?>
-            <form method="get" class="relative">
+            <form method="get" data-ajax-filter class="relative">
                 <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
                 <input type="search" name="q" value="<?= e($search) ?>" placeholder="Cari event / venue..." class="input py-2 pl-9 text-xs sm:w-56">
             </form>
@@ -313,7 +313,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         <?php endif; ?>
     </div>
 </div>
-<form id="event-filter" method="get" class="hidden"></form>
+<form id="event-filter" method="get" data-ajax-filter class="hidden"></form>
 
 <?php if ($showForm): ?>
     <?php $row = $editing ?? $old; ?>
@@ -347,14 +347,14 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <div>
                             <label class="label" for="venue_id">Venue <span class="text-pink">*</span></label>
                             <select id="venue_id" name="venue_id" class="input" required>
-                                <option value="">— Pilih venue —</option>
-                                <?php foreach ($venues as $venue): ?><option value="<?= (int) $venue['id'] ?>" <?= selected($row['venue_id'] ?? '', $venue['id']) ?>><?= e($venue['name'] . ' · ' . $venue['city']) ?></option><?php endforeach; ?>
+                                <option value="">â€” Pilih venue â€”</option>
+                                <?php foreach ($venues as $venue): ?><option value="<?= (int) $venue['id'] ?>" <?= selected($row['venue_id'] ?? '', $venue['id']) ?>><?= e($venue['name'] . ' Â· ' . $venue['city']) ?></option><?php endforeach; ?>
                             </select>
                         </div>
                         <div>
                             <label class="label" for="vendor_id">Organizer / vendor</label>
                             <select id="vendor_id" name="vendor_id" class="input">
-                                <option value="">— Tanpa vendor —</option>
+                                <option value="">â€” Tanpa vendor â€”</option>
                                 <?php foreach ($vendors as $vendor): ?><option value="<?= (int) $vendor['id'] ?>" <?= selected($row['vendor_id'] ?? '', $vendor['id']) ?>><?= e($vendor['name']) ?></option><?php endforeach; ?>
                             </select>
                         </div>
@@ -397,7 +397,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <div class="mt-3">
                         <label class="label" for="headliner_id">Headliner</label>
                         <select id="headliner_id" name="headliner_id" class="input">
-                            <option value="">— Tidak ada —</option>
+                            <option value="">â€” Tidak ada â€”</option>
                             <?php foreach ($artists as $artist): ?><option value="<?= (int) $artist['id'] ?>" <?= selected($selectedHeadliner, $artist['id']) ?>><?= e($artist['name']) ?></option><?php endforeach; ?>
                         </select>
                     </div>
@@ -434,9 +434,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                 <div class="card card-pad bg-brand-50/50">
                     <p class="flex items-center gap-2 text-xs font-bold text-brand-900"><?= icon('info', 'h-4 w-4') ?> Setelah event disimpan</p>
                     <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-brand-800/75">
-                        <li>• Tambahkan tipe tiket di menu Harga Tiket atau detail event.</li>
-                        <li>• Atur zona venue dan setlist di halaman detail event.</li>
-                        <li>• Event berstatus on_sale langsung tampil di halaman publik.</li>
+                        <li>â€¢ Tambahkan tipe tiket di menu Harga Tiket atau detail event.</li>
+                        <li>â€¢ Atur zona venue dan setlist di halaman detail event.</li>
+                        <li>â€¢ Event berstatus on_sale langsung tampil di halaman publik.</li>
                     </ul>
                 </div>
 
@@ -461,7 +461,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <td>
                         <div class="flex items-center gap-3">
                             <?php if ($poster): ?><img src="<?= e($poster) ?>" alt="" class="h-12 w-9 rounded-lg object-cover ring-1 ring-line"><?php else: ?><span class="flex h-12 w-9 items-center justify-center rounded-lg bg-brand-100 text-brand-600"><?= icon('calendar', 'h-5 w-5') ?></span><?php endif; ?>
-                            <div class="min-w-0"><p class="max-w-[240px] truncate text-xs font-bold"><?= e($event['title']) ?></p><p class="text-[10px] text-muted"><?= (int) $event['artist_count'] ?> performer · <?= e($event['vendor_name'] ?: 'Internal') ?></p></div>
+                            <div class="min-w-0"><p class="max-w-[240px] truncate text-xs font-bold"><?= e($event['title']) ?></p><p class="text-[10px] text-muted"><?= (int) $event['artist_count'] ?> performer Â· <?= e($event['vendor_name'] ?: 'Internal') ?></p></div>
                         </div>
                     </td>
                     <td><p class="text-xs font-semibold"><?= e(format_date($event['start_at'])) ?></p><p class="text-[10px] text-muted"><?= e(format_time($event['start_at'])) ?> WIB</p></td>
@@ -476,7 +476,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                             <a href="<?= e(url('admin/master/events.php?action=edit&edit=' . (int) $event['id'])) ?>" class="btn-icon inline-flex items-center justify-center rounded-lg text-brand-700 hover:bg-brand-50" title="Edit"><?= icon('edit', 'h-4 w-4') ?></a>
                             <a href="<?= e(url('user/event.php?slug=' . urlencode($event['slug']))) ?>" target="_blank" rel="noopener" class="btn-icon inline-flex items-center justify-center rounded-lg text-brand-700 hover:bg-brand-50" title="Lihat publik"><?= icon('external', 'h-4 w-4') ?></a>
                             <?php if ($isAdmin): ?>
-                                <form method="post" class="inline" onsubmit="return confirm('Hapus event ini? Tindakan tidak dapat dibatalkan.')">
+                                <form method="post" data-ajax-action class="inline" onsubmit="return confirm('Hapus event ini? Tindakan tidak dapat dibatalkan.')">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="_action" value="delete">
                                     <input type="hidden" name="id" value="<?= (int) $event['id'] ?>">

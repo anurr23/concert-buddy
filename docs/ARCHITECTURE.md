@@ -159,7 +159,16 @@ create_order(channel=pos) → pay_order_pos()
 - Polling chat memakai `api/chat.php` setiap 4 detik.
 - Komunitas: `communities`, `community_members`, `community_messages`.
 
-## 11. Asset pipeline
+## 11. AJAX sync
+
+- Filter GET memakai `data-ajax-filter`.
+- Aksi POST memakai `data-ajax-action`.
+- Handler mengambil HTML server, mengganti `<main>` + header + bottom-nav, lalu re-init widget dan inline script.
+- URL/history disinkronkan; `popstate` memuat ulang konten via AJAX.
+- Fallback ke navigasi penuh bila path berubah, request gagal, atau form multipart.
+- Detail: `docs/AJAX.md`.
+
+## 12. Asset pipeline
 
 - Tailwind CLI membaca `assets/css/input.css`, menulis `assets/css/app.css`.
 - Vendor JS/CSS disimpan lokal di `assets/vendor/`:
@@ -172,7 +181,7 @@ create_order(channel=pos) → pay_order_pos()
 - `asset()` menambahkan `?v=filemtime` untuk cache busting.
 - URL aset root-relative agar kompatibel dengan localhost dan tunnel.
 
-## 12. Keamanan
+## 13. Keamanan
 
 - PDO prepared statements; tidak ada query dari input mentah.
 - CSRF token di semua form POST.
@@ -183,14 +192,14 @@ create_order(channel=pos) → pay_order_pos()
 - Role/permission dicek di server, bukan hanya menyembunyikan menu.
 - Error browser disembunyikan saat `APP_ENV=production`.
 
-## 13. Timezone
+## 14. Timezone
 
 - `date_default_timezone_set(APP_TIMEZONE)`.
 - PDO menjalankan `SET time_zone = '+07:00'` (offset dari `APP_TIMEZONE`).
 - Seed dan migration runner melakukan hal yang sama.
 - Format tanggal Indonesia dipusatkan di helper.
 
-## 14. Catatan deployment
+## 15. Catatan deployment
 
 - Document root harus mengarah ke folder aplikasi.
 - `uploads/` harus writable.

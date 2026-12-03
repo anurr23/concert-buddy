@@ -250,7 +250,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
             <div class="card card-pad">
                 <h2 class="text-sm font-bold">Ubah nama pemegang</h2>
                 <p class="mt-1 text-[11px] text-muted">Nama ini yang akan terlihat petugas gate saat scan.</p>
-                <form method="post" class="mt-3 flex gap-2">
+                <form method="post" data-ajax-action class="mt-3 flex gap-2">
                     <?= csrf_field() ?>
                     <input type="hidden" name="_action" value="rename_holder">
                     <input type="text" name="holder_name" value="<?= e($ticket['holder_name']) ?>" class="input" maxlength="100" required>

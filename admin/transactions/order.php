@@ -104,7 +104,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div class="no-print flex flex-wrap items-center gap-2">
         <button type="button" class="btn-outline btn-sm" onclick="window.print()"><?= icon('printer', 'h-4 w-4') ?> Cetak</button>
         <?php if ($order['status'] === 'pending' && user_can('pos.use')): ?>
-            <form method="post" onsubmit="return confirm('Batalkan pesanan ini? Stok akan dikembalikan.')">
+            <form method="post" data-ajax-action onsubmit="return confirm('Batalkan pesanan ini? Stok akan dikembalikan.')">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="cancel">
                 <input type="hidden" name="reason" value="Dibatalkan staf">
@@ -112,7 +112,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             </form>
         <?php endif; ?>
         <?php if ($order['status'] === 'paid' && user_can('refunds.manage') && !$refunds): ?>
-            <form method="post" onsubmit="return confirm('Buat pengajuan refund untuk pesanan ini?')">
+            <form method="post" data-ajax-action onsubmit="return confirm('Buat pengajuan refund untuk pesanan ini?')">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="refund">
                 <input type="hidden" name="reason" value="Refund diproses admin">
@@ -202,14 +202,14 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <?php if ($payment['notes']): ?><p class="mt-1 text-[10px] text-muted"><?= nl2br(e($payment['notes'])) ?></p><?php endif; ?>
                         <?php if ($payment['status'] === 'pending' && user_can('payments.verify')): ?>
                             <div class="mt-2 flex flex-wrap gap-2">
-                                <form method="post" class="flex flex-wrap items-center gap-2">
+                                <form method="post" data-ajax-action class="flex flex-wrap items-center gap-2">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="_action" value="verify_payment">
                                     <input type="hidden" name="payment_id" value="<?= (int) $payment['id'] ?>">
                                     <input type="text" name="note" class="input py-1.5 text-[11px]" placeholder="Catatan verifikasi" value="Diverifikasi admin">
                                     <button type="submit" class="btn-primary btn-sm"><?= icon('check', 'h-4 w-4') ?> Verifikasi</button>
                                 </form>
-                                <form method="post" onsubmit="return confirm('Tolak pembayaran ini?')">
+                                <form method="post" data-ajax-action onsubmit="return confirm('Tolak pembayaran ini?')">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="_action" value="reject_payment">
                                     <input type="hidden" name="payment_id" value="<?= (int) $payment['id'] ?>">

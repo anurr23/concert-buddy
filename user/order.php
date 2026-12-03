@@ -84,7 +84,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 <?php if ($order['status'] === 'pending'): ?>
     <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
         <span class="flex items-center gap-2 font-semibold"><?= icon('clock', 'h-4 w-4') ?> Selesaikan pembayaran dalam <span data-countdown="<?= e($order['expires_at']) ?>" data-reload="1" class="tabular-nums">--:--</span></span>
-        <form method="post" class="no-print"><?= csrf_field() ?><input type="hidden" name="_action" value="cancel"><button type="submit" class="text-xs font-bold text-rose-600 hover:underline" data-confirm="Batalkan pesanan ini?">Batalkan pesanan</button></form>
+        <form method="post" data-ajax-action class="no-print"><?= csrf_field() ?><input type="hidden" name="_action" value="cancel"><button type="submit" class="text-xs font-bold text-rose-600 hover:underline" data-confirm="Batalkan pesanan ini?">Batalkan pesanan</button></form>
     </div>
 <?php elseif ($order['status'] === 'refunded'): ?>
     <div class="mt-4 rounded-2xl border border-purple-200 bg-purple-50 px-4 py-3 text-sm font-medium text-purple-800"><?= icon('refund', 'inline h-4 w-4') ?> Pesanan ini sudah direfund. Tiket terkait tidak berlaku lagi.</div>
@@ -209,7 +209,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <div><h2 class="text-lg font-bold">Ajukan refund</h2><p class="mt-1 text-xs text-muted">Order <?= e($order['order_code']) ?> · <?= rupiah($order['total']) ?></p></div>
                 <button type="button" class="rounded-lg p-2 text-muted hover:bg-brand-50" data-modal-close><?= icon('x', 'h-5 w-5') ?></button>
             </div>
-            <form method="post" class="mt-4">
+            <form method="post" data-ajax-action class="mt-4">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="refund">
                 <label class="label" for="reason">Alasan refund</label>

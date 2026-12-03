@@ -40,7 +40,7 @@ $whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
 $select = "SELECT o.*, v.name AS visitor_name, v.phone AS visitor_phone, v.email AS visitor_email,
             u.name AS cashier_name,
             (SELECT COALESCE(SUM(oi.quantity), 0) FROM order_items oi WHERE oi.order_id = o.id) AS ticket_count,
-            (SELECT GROUP_CONCAT(DISTINCT e.title SEPARATOR ' · ') FROM order_items oi JOIN event_ticket_types ett ON ett.id = oi.event_ticket_type_id JOIN events e ON e.id = ett.event_id WHERE oi.order_id = o.id) AS event_titles,
+            (SELECT GROUP_CONCAT(DISTINCT e.title SEPARATOR ' Â· ') FROM order_items oi JOIN event_ticket_types ett ON ett.id = oi.event_ticket_type_id JOIN events e ON e.id = ett.event_id WHERE oi.order_id = o.id) AS event_titles,
             (SELECT GROUP_CONCAT(DISTINCT pm.name SEPARATOR ', ') FROM payments p JOIN payment_methods pm ON pm.id = p.payment_method_id WHERE p.order_id = o.id AND p.status = 'success') AS payment_methods
      FROM orders o JOIN visitors v ON v.id = o.visitor_id LEFT JOIN users u ON u.id = o.created_by";
 
@@ -102,7 +102,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Transaksi</p>
         <h2 class="text-xl font-bold sm:text-2xl">Riwayat transaksi</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <div class="flex flex-wrap gap-2">
         <a href="<?= e(url('admin/transactions/history.php?' . http_build_query(array_merge($_GET, ['export' => 'csv'])))) ?>" class="btn-outline btn-sm"><?= icon('download', 'h-4 w-4') ?> Export CSV</a>
@@ -121,7 +121,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <?php endforeach; ?>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
     <div class="relative lg:col-span-2">
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
         <input type="search" name="q" value="<?= e($q) ?>" class="input pl-9" placeholder="Kode order, nama, HP...">
@@ -145,7 +145,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         <?php foreach ($orders as $order): ?>
             <tr>
                 <td><p class="text-xs"><?= e(format_date($order['created_at'])) ?></p><p class="text-[10px] text-muted"><?= e(format_time($order['created_at'])) ?></p></td>
-                <td><a href="<?= e(url('admin/transactions/order.php?id=' . (int) $order['id'])) ?>" class="font-mono text-[11px] font-bold text-brand-700 hover:underline"><?= e($order['order_code']) ?></a><p class="text-[10px] text-muted"><?= e(status_label($order['channel'])) ?><?= $order['cashier_name'] ? ' · ' . e($order['cashier_name']) : '' ?></p></td>
+                <td><a href="<?= e(url('admin/transactions/order.php?id=' . (int) $order['id'])) ?>" class="font-mono text-[11px] font-bold text-brand-700 hover:underline"><?= e($order['order_code']) ?></a><p class="text-[10px] text-muted"><?= e(status_label($order['channel'])) ?><?= $order['cashier_name'] ? ' Â· ' . e($order['cashier_name']) : '' ?></p></td>
                 <td><p class="text-xs font-semibold"><?= e($order['visitor_name']) ?></p><p class="text-[10px] text-muted"><?= e($order['visitor_phone'] ?: '-') ?></p></td>
                 <td><p class="max-w-[220px] truncate text-xs"><?= e($order['event_titles'] ?: '-') ?></p><p class="text-[10px] text-muted"><?= (int) $order['ticket_count'] ?> tiket</p></td>
                 <td><span class="text-[11px]"><?= e($order['payment_methods'] ?: '-') ?></span></td>

@@ -18,6 +18,7 @@ desktop.ini
 *.swp
 
 # Runtime files
+uploads/posters/*
 uploads/proofs/*.png
 uploads/proofs/*.jpg
 uploads/proofs/*.jpeg

@@ -78,7 +78,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <a href="<?= e(url('user/home.php')) ?>" class="btn-outline btn-sm self-start"><?= icon('arrow-left', 'h-4 w-4') ?> Home</a>
 </div>
 
-<form method="get" class="card mt-5 p-4 sm:p-5">
+<form method="get" data-ajax-filter class="card mt-5 p-4 sm:p-5">
     <div class="flex flex-col gap-2 sm:flex-row">
         <div class="relative flex-1">
             <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
@@ -138,7 +138,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 
 <div class="mt-6 flex items-center justify-between">
     <p class="text-xs text-muted"><span class="font-bold text-ink"><?= count($events) ?></span> konser ditemukan<?= $city !== '' ? ' di ' . e($city) : '' ?></p>
-    <?php if ($q !== ''): ?><p class="text-xs text-muted">Hasil untuk “<span class="font-semibold text-ink"><?= e($q) ?></span>”</p><?php endif; ?>
+    <?php if ($q !== ''): ?><p class="text-xs text-muted">Hasil untuk â€œ<span class="font-semibold text-ink"><?= e($q) ?></span>â€</p><?php endif; ?>
 </div>
 
 <div class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

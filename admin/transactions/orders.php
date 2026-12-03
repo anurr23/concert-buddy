@@ -55,7 +55,7 @@ $stmt = $pdo->prepare(
             (SELECT COUNT(*) FROM order_items oi WHERE oi.order_id = o.id) AS item_count,
             (SELECT COALESCE(SUM(oi.quantity), 0) FROM order_items oi WHERE oi.order_id = o.id) AS ticket_count,
             (SELECT COUNT(*) FROM tickets t WHERE t.order_id = o.id) AS issued_count,
-            (SELECT GROUP_CONCAT(DISTINCT e.title SEPARATOR ' · ') FROM order_items oi JOIN event_ticket_types ett ON ett.id = oi.event_ticket_type_id JOIN events e ON e.id = ett.event_id WHERE oi.order_id = o.id) AS event_titles,
+            (SELECT GROUP_CONCAT(DISTINCT e.title SEPARATOR ' Â· ') FROM order_items oi JOIN event_ticket_types ett ON ett.id = oi.event_ticket_type_id JOIN events e ON e.id = ett.event_id WHERE oi.order_id = o.id) AS event_titles,
             (SELECT COUNT(*) FROM payments p WHERE p.order_id = o.id AND p.status = 'pending') AS pending_payments
      FROM orders o JOIN visitors v ON v.id = o.visitor_id
      $whereSql ORDER BY o.created_at DESC
@@ -105,7 +105,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <?php endforeach; ?>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
     <div class="relative lg:col-span-2">
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
         <input type="search" name="q" value="<?= e($q) ?>" class="input pl-9" placeholder="Kode order, nama, HP, email...">
@@ -139,9 +139,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         <tbody>
         <?php foreach ($orders as $order): ?>
             <tr>
-                <td><p class="text-xs font-bold"><?= e($order['order_code']) ?></p><p class="text-[10px] text-muted"><?= e(format_datetime($order['created_at'])) ?> · <?= e(status_label($order['channel'])) ?></p></td>
+                <td><p class="text-xs font-bold"><?= e($order['order_code']) ?></p><p class="text-[10px] text-muted"><?= e(format_datetime($order['created_at'])) ?> Â· <?= e(status_label($order['channel'])) ?></p></td>
                 <td><p class="text-xs font-semibold"><?= e($order['visitor_name']) ?></p><p class="text-[10px] text-muted"><?= e($order['visitor_phone'] ?: $order['visitor_email'] ?: '-') ?></p></td>
-                <td><p class="max-w-[220px] truncate text-xs"><?= e($order['event_titles'] ?: '-') ?></p><p class="text-[10px] text-muted"><?= (int) $order['ticket_count'] ?> tiket · <?= (int) $order['issued_count'] ?> terbit</p></td>
+                <td><p class="max-w-[220px] truncate text-xs"><?= e($order['event_titles'] ?: '-') ?></p><p class="text-[10px] text-muted"><?= (int) $order['ticket_count'] ?> tiket Â· <?= (int) $order['issued_count'] ?> terbit</p></td>
                 <td><p class="text-xs font-bold"><?= rupiah($order['total']) ?></p><?php if ((float) $order['discount'] > 0): ?><p class="text-[10px] text-emerald-600">-<?= rupiah($order['discount']) ?></p><?php endif; ?></td>
                 <td>
                     <?php if ((int) $order['pending_payments'] > 0): ?><span class="badge bg-amber-100 text-amber-700">Perlu verifikasi</span>

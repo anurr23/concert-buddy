@@ -129,11 +129,11 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </div>
         <div class="flex flex-wrap gap-2">
             <?php if (!$isMember): ?>
-                <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="join"><button class="btn bg-white text-brand-800 hover:bg-brand-50"><?= icon('plus', 'h-4 w-4') ?> Gabung komunitas</button></form>
+                <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="join"><button class="btn bg-white text-brand-800 hover:bg-brand-50"><?= icon('plus', 'h-4 w-4') ?> Gabung komunitas</button></form>
             <?php else: ?>
                 <span class="badge bg-emerald-500/20 px-3 py-2 text-emerald-100 ring-1 ring-emerald-400/30"><?= icon('check', 'h-3.5 w-3.5') ?> <?= e(ucfirst((string) $membership)) ?></span>
                 <?php if ($membership !== 'owner'): ?>
-                    <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="leave"><button class="btn border border-white/25 bg-white/10 text-white hover:bg-white/20" data-confirm="Keluar dari komunitas ini?">Keluar</button></form>
+                    <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="leave"><button class="btn border border-white/25 bg-white/10 text-white hover:bg-white/20" data-confirm="Keluar dari komunitas ini?">Keluar</button></form>
                 <?php endif; ?>
             <?php endif; ?>
             <?php if ($community['event_slug']): ?>
@@ -178,7 +178,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </div>
 
         <?php if ($isMember): ?>
-            <form method="post" class="border-t border-line/70 p-3">
+            <form method="post" data-ajax-action class="border-t border-line/70 p-3">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="message">
                 <div class="flex items-end gap-2">
@@ -187,7 +187,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 </div>
             </form>
         <?php else: ?>
-            <form method="post" class="border-t border-line/70 bg-brand-50/50 p-4 text-center text-xs text-muted">
+            <form method="post" data-ajax-action class="border-t border-line/70 bg-brand-50/50 p-4 text-center text-xs text-muted">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="join">
                 <button type="submit" class="link">Gabung komunitas</button> untuk ikut berdiskusi.

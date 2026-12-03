@@ -222,7 +222,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         <div class="card card-pad">
             <h2 class="text-sm font-bold">Keamanan akun</h2>
             <p class="mt-1 text-[11px] text-muted">Login terakhir <?= e(format_datetime($user['last_login_at'])) ?></p>
-            <form method="post" class="mt-3 space-y-3">
+            <form method="post" data-ajax-action class="mt-3 space-y-3">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="password">
                 <div>
@@ -244,7 +244,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </aside>
 
     <div class="space-y-5">
-        <form method="post" class="card card-pad">
+        <form method="post" data-ajax-action class="card card-pad">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="profile">
             <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('user', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Data profil</h2></div>

@@ -78,9 +78,9 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
     <div class="flex flex-wrap gap-2">
         <?php if ($unreadCount > 0): ?>
-            <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="read_all"><button class="btn-primary btn-sm"><?= icon('check-circle', 'h-4 w-4') ?> Tandai semua dibaca</button></form>
+            <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="read_all"><button class="btn-primary btn-sm"><?= icon('check-circle', 'h-4 w-4') ?> Tandai semua dibaca</button></form>
         <?php endif; ?>
-        <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="clear_read"><button class="btn-outline btn-sm" data-confirm="Hapus semua notifikasi yang sudah dibaca?"><?= icon('trash', 'h-4 w-4') ?> Bersihkan</button></form>
+        <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="clear_read"><button class="btn-outline btn-sm" data-confirm="Hapus semua notifikasi yang sudah dibaca?"><?= icon('trash', 'h-4 w-4') ?> Bersihkan</button></form>
     </div>
 </div>
 
@@ -115,9 +115,9 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                         <a href="<?= e(url($notification['link'])) ?>" class="btn-secondary btn-sm">Buka <?= icon('arrow-right', 'h-3.5 w-3.5') ?></a>
                     <?php endif; ?>
                     <?php if ((int) $notification['is_read'] === 0): ?>
-                        <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="read"><input type="hidden" name="id" value="<?= (int) $notification['id'] ?>"><button class="btn-ghost btn-sm">Tandai dibaca</button></form>
+                        <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="read"><input type="hidden" name="id" value="<?= (int) $notification['id'] ?>"><button class="btn-ghost btn-sm">Tandai dibaca</button></form>
                     <?php endif; ?>
-                    <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="delete"><input type="hidden" name="id" value="<?= (int) $notification['id'] ?>"><button class="btn-ghost btn-sm text-rose-600">Hapus</button></form>
+                    <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="delete"><input type="hidden" name="id" value="<?= (int) $notification['id'] ?>"><button class="btn-ghost btn-sm text-rose-600">Hapus</button></form>
                 </div>
             </div>
         </div>

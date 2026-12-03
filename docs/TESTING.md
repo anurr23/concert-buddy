@@ -99,13 +99,34 @@ php database/seed.php --force
 - [x] Heading pada card gelap berwarna putih.
 - [x] Input teks/select/date memakai tema ungu.
 - [x] Flatpickr Indonesia untuk tanggal & datetime.
+- [x] Select2 untuk semua select.
 - [x] QR tampil di e-ticket.
 - [x] Barcode tampil.
 - [x] Modal QR tiket admin.
 - [x] Export CSV terbaca.
 - [x] Akses via host berbeda (simulasi tunnel) tetap memuat CSS/JS.
 
-## 5. Catatan trial
+## 5. AJAX tests
+
+- [x] Filter laporan + chart re-render.
+- [x] Filter tiket + modal QR.
+- [x] Filter status event + Select2.
+- [x] Filter POS + quantity total.
+- [x] Filter date range via Flatpickr.
+- [x] Notifikasi.
+- [x] Cart.
+- [x] Settings.
+- [x] Verifikasi pembayaran.
+- [x] Refund approve.
+- [x] Favorite.
+- [x] Friend accept.
+- [x] Community message.
+- [x] CRUD delete.
+- [x] Back/forward browser.
+- [x] Fallback redirect beda path.
+- [x] Loading bar.
+
+## 6. Catatan trial
 
 Pengujian manual terakhir dilakukan pada:
 

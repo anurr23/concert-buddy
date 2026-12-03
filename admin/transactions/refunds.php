@@ -90,7 +90,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div class="stat-card"><span class="stat-icon bg-brand-100 text-brand-700"><?= icon('shield', 'h-5 w-5') ?></span><p class="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Aturan</p><p class="mt-0.5 text-sm font-bold">Tiket belum dipakai</p><p class="mt-1 text-[11px] text-muted">Refund otomatis ditolak jika ada tiket used.</p></div>
 </div>
 
-<form method="get" class="card mt-4 flex flex-col gap-2 p-3 sm:flex-row">
+<form method="get" data-ajax-filter class="card mt-4 flex flex-col gap-2 p-3 sm:flex-row">
     <div class="relative flex-1">
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
         <input type="search" name="q" value="<?= e($q) ?>" class="input pl-9" placeholder="Kode refund, kode order, nama...">
@@ -111,16 +111,16 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <?= status_badge($refund['status']) ?>
                         <a href="<?= e(url('admin/transactions/order.php?id=' . (int) $refund['order_id'])) ?>" class="text-[11px] font-bold text-brand-700 hover:underline"><?= e($refund['order_code']) ?></a>
                     </div>
-                    <p class="mt-1 text-xs text-muted"><?= e($refund['visitor_name']) ?> · <?= e($refund['visitor_phone'] ?: '-') ?> · diajukan <?= e(format_datetime($refund['created_at'])) ?><?= $refund['requester_name'] ? ' oleh ' . e($refund['requester_name']) : '' ?></p>
+                    <p class="mt-1 text-xs text-muted"><?= e($refund['visitor_name']) ?> Â· <?= e($refund['visitor_phone'] ?: '-') ?> Â· diajukan <?= e(format_datetime($refund['created_at'])) ?><?= $refund['requester_name'] ? ' oleh ' . e($refund['requester_name']) : '' ?></p>
                     <p class="mt-2 rounded-xl bg-brand-50/60 p-3 text-[11px] leading-relaxed text-muted"><?= nl2br(e($refund['reason'])) ?></p>
-                    <p class="mt-1 text-[10px] text-muted"><?= (int) $refund['used_tickets'] ?> dari <?= (int) $refund['total_tickets'] ?> tiket sudah dipakai<?= $refund['approver_name'] ? ' · diproses ' . e($refund['approver_name']) : '' ?></p>
+                    <p class="mt-1 text-[10px] text-muted"><?= (int) $refund['used_tickets'] ?> dari <?= (int) $refund['total_tickets'] ?> tiket sudah dipakai<?= $refund['approver_name'] ? ' Â· diproses ' . e($refund['approver_name']) : '' ?></p>
                 </div>
                 <div class="shrink-0 lg:w-72">
                     <p class="text-lg font-bold text-brand-800"><?= rupiah($refund['amount']) ?></p>
                     <p class="text-[10px] text-muted">dari order <?= rupiah($refund['order_total']) ?></p>
 
                     <?php if (in_array($refund['status'], ['requested', 'approved'], true)): ?>
-                        <form method="post" class="mt-3 space-y-2">
+                        <form method="post" data-ajax-action class="mt-3 space-y-2">
                             <?= csrf_field() ?>
                             <input type="hidden" name="refund_id" value="<?= (int) $refund['id'] ?>">
                             <input type="text" name="note" class="input py-1.5 text-[11px]" placeholder="Catatan admin (opsional)">

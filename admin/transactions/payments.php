@@ -114,7 +114,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div class="stat-card"><span class="stat-icon bg-brand-100 text-brand-700"><?= icon('credit-card', 'h-5 w-5') ?></span><p class="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Metode aktif</p><p class="mt-0.5 text-xl font-bold"><?= count($methods) ?></p><p class="mt-1 text-[11px] text-muted">transfer, e-wallet, QRIS</p></div>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-5">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-5">
     <div class="relative lg:col-span-2">
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
         <input type="search" name="q" value="<?= e($q) ?>" class="input pl-9" placeholder="Kode order, referensi, nama...">
@@ -147,8 +147,8 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <?= status_badge($payment['status']) ?>
                         <span class="badge bg-brand-50 text-brand-800"><?= e($payment['method_name']) ?></span>
                     </div>
-                    <p class="mt-1 text-xs text-muted"><?= e($payment['visitor_name']) ?> · <?= e($payment['visitor_phone'] ?: $payment['visitor_email'] ?: '-') ?></p>
-                    <p class="mt-1 text-[10px] text-muted">Ref <?= e($payment['reference']) ?> · dibuat <?= e(format_datetime($payment['created_at'])) ?><?= $payment['verifier_name'] ? ' · diproses ' . e($payment['verifier_name']) : '' ?></p>
+                    <p class="mt-1 text-xs text-muted"><?= e($payment['visitor_name']) ?> Â· <?= e($payment['visitor_phone'] ?: $payment['visitor_email'] ?: '-') ?></p>
+                    <p class="mt-1 text-[10px] text-muted">Ref <?= e($payment['reference']) ?> Â· dibuat <?= e(format_datetime($payment['created_at'])) ?><?= $payment['verifier_name'] ? ' Â· diproses ' . e($payment['verifier_name']) : '' ?></p>
                     <?php if ($payment['notes']): ?><p class="mt-1 rounded-lg bg-brand-50/60 px-2 py-1 text-[10px] text-muted"><?= nl2br(e($payment['notes'])) ?></p><?php endif; ?>
                 </div>
                 <div class="text-left sm:text-right">
@@ -156,14 +156,14 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <p class="text-[10px] text-muted">dari total <?= rupiah($payment['order_total']) ?></p>
                     <?php if ($payment['status'] === 'pending'): ?>
                         <div class="mt-2 flex flex-col gap-2 sm:items-end">
-                            <form method="post" class="flex flex-wrap items-center gap-2">
+                            <form method="post" data-ajax-action class="flex flex-wrap items-center gap-2">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="_action" value="verify">
                                 <input type="hidden" name="payment_id" value="<?= (int) $payment['id'] ?>">
                                 <input type="text" name="note" value="Diverifikasi admin" class="input py-1.5 text-[11px] sm:w-44">
                                 <button type="submit" class="btn-primary btn-sm"><?= icon('check', 'h-4 w-4') ?> Verifikasi</button>
                             </form>
-                            <form method="post" onsubmit="return confirm('Tolak pembayaran ini?')">
+                            <form method="post" data-ajax-action onsubmit="return confirm('Tolak pembayaran ini?')">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="_action" value="reject">
                                 <input type="hidden" name="payment_id" value="<?= (int) $payment['id'] ?>">

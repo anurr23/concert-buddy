@@ -156,3 +156,11 @@ Operator hanya dapat membuka event yang ditugaskan.
 - Saat order reserved dibuat, sistem memastikan kursi tersedia.
 - Saat pembayaran sukses, kursi otomatis di-assign dan ditandai `sold`.
 - Refund mengembalikan kursi ke `available`.
+
+## 11. AJAX sync
+
+- Filter GET memakai `data-ajax-filter`.
+- Aksi POST tertentu memakai `data-ajax-action`.
+- Halaman diganti tanpa reload penuh; URL, back/forward, Select2, Flatpickr, QR, chart, dan modal disinkronkan.
+- Upload file, checkout, POS submit, scan kamera, auth, dan export tetap navigasi biasa.
+- Detail: `docs/AJAX.md`.

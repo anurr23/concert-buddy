@@ -152,7 +152,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     ?>
 <?php else: ?>
     <div class="mt-5 grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
-        <form method="post" class="space-y-4">
+        <form method="post" data-ajax-action class="space-y-4">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="update">
             <?php foreach ($groups as $groupId => $group): ?>
@@ -197,7 +197,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
             </div>
         </form>
 
-        <form id="clear-cart-form" method="post" class="hidden">
+        <form id="clear-cart-form" method="post" data-ajax-action class="hidden">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="clear">
         </form>
@@ -213,7 +213,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <div class="border-t border-line pt-3"><div class="flex items-end justify-between"><dt class="text-xs font-bold uppercase tracking-wide text-muted">Total</dt><dd class="text-xl font-bold text-brand-800"><?= rupiah($total) ?></dd></div></div>
             </dl>
 
-            <form method="post" class="mt-4">
+            <form method="post" data-ajax-action class="mt-4">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="promo">
                 <label class="label" for="promo_code">Kode promo</label>

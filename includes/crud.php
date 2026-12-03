@@ -208,7 +208,7 @@ function crud_run(array $config): void
             <h2 class="text-xl font-bold sm:text-2xl"><?= e($config['title']) ?></h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            <form method="get" class="relative">
+            <form method="get" data-ajax-filter class="relative">
                 <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
                 <input type="search" name="q" value="<?= e($searchTerm) ?>" placeholder="Cari..." class="input py-2 pl-9 text-xs sm:w-60">
             </form>
@@ -350,7 +350,7 @@ function crud_run(array $config): void
                                 <?php endif; ?>
                                 <a href="<?= e(url($self . '?action=edit&edit=' . (int) $row[$pk])) ?>" class="btn-icon inline-flex items-center justify-center rounded-lg text-brand-700 hover:bg-brand-50" title="Edit"><?= icon('edit', 'h-4 w-4') ?></a>
                                 <?php if (empty($config['no_delete'])): ?>
-                                    <form method="post" class="inline" onsubmit="return confirm('Hapus data ini?')">
+                                    <form method="post" data-ajax-action class="inline" onsubmit="return confirm('Hapus data ini?')">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="_action" value="delete">
                                         <input type="hidden" name="id" value="<?= (int) $row[$pk] ?>">

@@ -265,5 +265,6 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | QR scanner | `assets/js/app.js` | html5-qrcode |
 | Auto-grow textarea | `assets/js/app.js` | Chat input |
 | Chart | `assets/js/app.js` | Helper Chart.js |
+| AJAX sync | `assets/js/app.js` | Filter/aksi tanpa reload, history, re-init widget |
 | Live polling | `user/live.php` | Polling 5 detik |
 | Chat polling | `user/chat.php` | Polling 4 detik |

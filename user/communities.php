@@ -175,7 +175,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <button type="button" class="btn-primary btn-sm self-start" data-modal-open="createCommunity"><?= icon('plus', 'h-4 w-4') ?> Buat komunitas</button>
 </div>
 
-<form method="get" class="card mt-5 flex flex-col gap-2 p-3 sm:flex-row">
+<form method="get" data-ajax-filter class="card mt-5 flex flex-col gap-2 p-3 sm:flex-row">
     <div class="relative flex-1">
         <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
         <input type="search" name="q" value="<?= e($q) ?>" class="input pl-10" placeholder="Cari komunitas...">
@@ -224,7 +224,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 </div>
                 <div class="mt-2 flex items-center gap-1 text-[10px] text-muted">
                     <?= icon('map-pin', 'h-3 w-3') ?> <?= e($community['city'] ?: 'Nasional') ?>
-                    <?php if ($community['event_title']): ?><span class="mx-1">·</span><span class="truncate"><?= e($community['event_title']) ?></span><?php endif; ?>
+                    <?php if ($community['event_title']): ?><span class="mx-1">Â·</span><span class="truncate"><?= e($community['event_title']) ?></span><?php endif; ?>
                 </div>
                 <?php if ((int) $community['is_member'] === 0): ?>
                     <form method="post" class="mt-3">

@@ -171,7 +171,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
 </div>
 
 <?php if ($tab === 'general'): ?>
-    <form method="post" class="mt-4 space-y-4">
+    <form method="post" data-ajax-action class="mt-4 space-y-4">
         <?= csrf_field() ?>
         <input type="hidden" name="_action" value="save_settings">
         <input type="hidden" name="tab" value="general">
@@ -210,7 +210,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             $isAdminRole = $role['name'] === 'admin';
             $activeCount = $counts[$roleId];
             ?>
-            <form method="post" class="card overflow-hidden">
+            <form method="post" data-ajax-action class="card overflow-hidden">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="save_permissions">
                 <input type="hidden" name="role_id" value="<?= $roleId ?>">

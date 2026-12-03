@@ -411,6 +411,23 @@
   50% { transform: translateY(110px); opacity: 1; }
 }
 
+@keyframes ajaxbar {
+  0% { background-position: 0% 0; }
+  100% { background-position: -200% 0; }
+}
+
+body.ajax-loading::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 99999;
+  height: 3px;
+  background: linear-gradient(90deg, #B25FE0, #E45BAF, #B25FE0);
+  background-size: 200% 100%;
+  animation: ajaxbar 1s linear infinite;
+  pointer-events: none;
+}
+
 @media print {
   body {
     background: #fff !important;

@@ -26,9 +26,10 @@
     }
   });
 
-  // Flash messages
-  $$('[data-dismiss-flash]').forEach((button) => {
-    button.addEventListener('click', () => button.closest('.flash-item')?.remove());
+  // Flash messages (delegated so AJAX content keeps working)
+  document.addEventListener('click', (event) => {
+    const dismiss = event.target.closest('[data-dismiss-flash]');
+    if (dismiss) dismiss.closest('.flash-item')?.remove();
   });
 
   // Admin sidebar (mobile drawer)
@@ -42,11 +43,11 @@
     document.body.classList.toggle('overflow-hidden', open);
   };
 
-  $$('[data-sidebar-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const isOpen = sidebar && !sidebar.classList.contains('-translate-x-full');
-      setSidebar(!isOpen);
-    });
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-sidebar-toggle]');
+    if (!toggle) return;
+    const isOpen = sidebar && !sidebar.classList.contains('-translate-x-full');
+    setSidebar(!isOpen);
   });
 
   overlay?.addEventListener('click', () => setSidebar(false));
@@ -68,21 +69,23 @@
     document.body.classList.remove('overflow-hidden');
   };
 
-  $$('[data-modal-open]').forEach((button) => {
-    button.addEventListener('click', () => openModal(button.dataset.modalOpen));
-  });
+  document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-modal-open]');
+    if (opener) {
+      openModal(opener.dataset.modalOpen);
+      return;
+    }
 
-  $$('[data-modal-close]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const modal = button.closest('[data-modal]');
+    const closer = event.target.closest('[data-modal-close]');
+    if (closer) {
+      const modal = closer.closest('[data-modal]');
       if (modal) closeModal(modal);
-    });
-  });
+      return;
+    }
 
-  $$('[data-modal]').forEach((modal) => {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) closeModal(modal);
-    });
+    if (event.target.matches('[data-modal]')) {
+      closeModal(event.target);
+    }
   });
 
   document.addEventListener('keydown', (event) => {
@@ -93,42 +96,45 @@
     }
   });
 
-  // Confirm destructive actions
-  $$('[data-confirm]').forEach((element) => {
-    element.addEventListener('click', (event) => {
-      if (!window.confirm(element.dataset.confirm)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    });
+  // Confirm destructive actions (delegated)
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-confirm]');
+    if (target && !window.confirm(target.dataset.confirm)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
   });
 
-  // Quantity steppers
-  $$('[data-qty-step]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const input = document.getElementById(button.dataset.qtyTarget);
-      if (!input) return;
-      const step = Number(button.dataset.qtyStep) || 1;
-      const min = Number(input.min || 1);
-      const max = Number(input.max || 99);
-      const next = Math.min(max, Math.max(min, Number(input.value || 1) + step));
-      input.value = next;
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+  // Quantity steppers (delegated)
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-qty-step]');
+    if (!button) return;
+
+    const input = document.getElementById(button.dataset.qtyTarget);
+    if (!input) return;
+
+    const step = Number(button.dataset.qtyStep) || 1;
+    const min = Number(input.min || 1);
+    const max = Number(input.max || 99);
+    const next = Math.min(max, Math.max(min, Number(input.value || 1) + step));
+    input.value = next;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
   });
 
-  // Copy to clipboard
-  $$('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        const original = button.innerHTML;
-        button.innerHTML = '<span class="text-emerald-600">Tersalin!</span>';
-        setTimeout(() => { button.innerHTML = original; }, 1600);
-      } catch {
-        window.prompt('Salin manual:', button.dataset.copy);
-      }
-    });
+  // Copy to clipboard (delegated)
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      const original = button.innerHTML;
+      button.innerHTML = '<span class="text-emerald-600">Tersalin!</span>';
+      setTimeout(() => { button.innerHTML = original; }, 1600);
+    } catch {
+      window.prompt('Salin manual:', button.dataset.copy);
+    }
   });
 
   // Themed select dropdowns (Select2)
@@ -211,9 +217,24 @@
   initSelects();
 
   // Auto-submit filters
-  $$('[data-auto-submit]').forEach((input) => {
-    if (input.tagName === 'SELECT' && window.jQuery?.fn.select2) {
-      window.jQuery(input).on('select2:select select2:unselect', () => {
+  const initAutoSubmit = (scope = document) => {
+    $$('[data-auto-submit]', scope).forEach((input) => {
+      if (input.dataset.autoSubmitReady === '1') return;
+      input.dataset.autoSubmitReady = '1';
+
+      if (input.tagName === 'SELECT' && window.jQuery?.fn.select2) {
+        window.jQuery(input).on('select2:select select2:unselect', () => {
+          if (!input.form) return;
+          if (typeof input.form.requestSubmit === 'function') {
+            input.form.requestSubmit();
+          } else {
+            input.form.submit();
+          }
+        });
+        return;
+      }
+
+      input.addEventListener('change', () => {
         if (!input.form) return;
         if (typeof input.form.requestSubmit === 'function') {
           input.form.requestSubmit();
@@ -221,11 +242,10 @@
           input.form.submit();
         }
       });
-      return;
-    }
+    });
+  };
 
-    input.addEventListener('change', () => input.form?.submit());
-  });
+  initAutoSubmit();
 
   // Themed date & datetime pickers
   const initDatePickers = () => {
@@ -310,8 +330,8 @@
   $$('[data-qr]').forEach(renderQr);
 
   // Barcodes
-  $$('[data-barcode]').forEach((element) => {
-    if (!window.JsBarcode) return;
+  const renderBarcode = (element) => {
+    if (!window.JsBarcode || element.dataset.barcodeRendered === '1') return;
     try {
       window.JsBarcode(element, element.dataset.barcode, {
         format: 'CODE128',
@@ -323,28 +343,38 @@
         margin: 6,
         font: 'Poppins',
       });
+      element.dataset.barcodeRendered = '1';
     } catch (error) {
       console.warn('Barcode error', error);
     }
-  });
+  };
+
+  $$('[data-barcode]').forEach(renderBarcode);
 
   // Countdown for pending payments
-  $$('[data-countdown]').forEach((element) => {
-    const target = new Date(element.dataset.countdown.replace(' ', 'T')).getTime();
-    const tick = () => {
-      const diff = target - Date.now();
-      if (diff <= 0) {
-        element.textContent = 'Kedaluwarsa';
-        if (element.dataset.reload === '1') setTimeout(() => window.location.reload(), 1200);
-        return;
-      }
-      const minutes = Math.floor(diff / 60000);
-      const seconds = Math.floor((diff % 60000) / 1000);
-      element.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-    };
-    tick();
-    setInterval(tick, 1000);
-  });
+  const initCountdowns = (scope = document) => {
+    $$('[data-countdown]', scope).forEach((element) => {
+      if (element.dataset.countdownReady === '1') return;
+      element.dataset.countdownReady = '1';
+
+      const target = new Date(element.dataset.countdown.replace(' ', 'T')).getTime();
+      const tick = () => {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          element.textContent = 'Kedaluwarsa';
+          if (element.dataset.reload === '1') setTimeout(() => window.location.reload(), 1200);
+          return;
+        }
+        const minutes = Math.floor(diff / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        element.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    });
+  };
+
+  initCountdowns();
 
   // QR scanner
   const reader = document.getElementById('qr-reader');
@@ -374,14 +404,21 @@
   }
 
   // Auto-grow textareas
-  $$('textarea[data-auto-grow]').forEach((textarea) => {
-    const grow = () => {
-      textarea.style.height = 'auto';
-      textarea.style.height = `${Math.min(textarea.scrollHeight, 180)}px`;
-    };
-    textarea.addEventListener('input', grow);
-    grow();
-  });
+  const initAutoGrow = (scope = document) => {
+    $$('textarea[data-auto-grow]', scope).forEach((textarea) => {
+      if (textarea.dataset.autoGrowReady === '1') return;
+      textarea.dataset.autoGrowReady = '1';
+
+      const grow = () => {
+        textarea.style.height = 'auto';
+        textarea.style.height = `${Math.min(textarea.scrollHeight, 180)}px`;
+      };
+      textarea.addEventListener('input', grow);
+      grow();
+    });
+  };
+
+  initAutoGrow();
 
   // Chat scroll
   const chatBox = document.getElementById('chat-box');
@@ -401,7 +438,9 @@
   };
 
   // Fade-in observer
-  if ('IntersectionObserver' in window) {
+  const initReveal = (scope = document) => {
+    if (!('IntersectionObserver' in window)) return;
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -411,6 +450,215 @@
       });
     }, { threshold: 0.08 });
 
-    $$('[data-reveal]').forEach((el) => observer.observe(el));
-  }
+    $$('[data-reveal]', scope).forEach((el) => {
+      if (el.dataset.revealReady === '1') return;
+      el.dataset.revealReady = '1';
+      observer.observe(el);
+    });
+  };
+
+  initReveal();
+
+  // ---------------------------------------------------------------------
+  // AJAX page sync
+  // ---------------------------------------------------------------------
+  const executeInlineScripts = (doc) => {
+    doc.querySelectorAll('body script:not([src])').forEach((script) => {
+      const type = (script.getAttribute('type') || '').toLowerCase();
+      if (type && !['text/javascript', 'application/javascript', 'module'].includes(type)) return;
+
+      try {
+        new Function(script.textContent || '')();
+      } catch (error) {
+        console.error('AJAX inline script failed', error);
+      }
+    });
+  };
+
+  const refreshPageWidgets = () => {
+    initSelects();
+    initDatePickers();
+    initAutoSubmit();
+    initCountdowns();
+    initAutoGrow();
+    initReveal();
+    $$('[data-qr]').forEach(renderQr);
+    $$('[data-barcode]').forEach(renderBarcode);
+  };
+
+  const setAjaxLoading = (loading) => {
+    document.body.classList.toggle('ajax-loading', loading);
+  };
+
+  const replacePageChrome = (doc) => {
+    const nextHeader = doc.querySelector('header');
+    const currentHeader = document.querySelector('header');
+
+    if (nextHeader && currentHeader) {
+      currentHeader.replaceWith(nextHeader);
+    }
+
+    const nextBottom = doc.querySelector('.bottom-nav');
+    const currentBottom = document.querySelector('.bottom-nav');
+
+    if (nextBottom && currentBottom) {
+      currentBottom.replaceWith(nextBottom);
+    } else if (nextBottom && !currentBottom) {
+      document.body.appendChild(nextBottom);
+    }
+  };
+
+  const recreateMain = (doc, url, push = true) => {
+    const nextMain = doc.querySelector('main');
+    const currentMain = document.querySelector('main');
+
+    if (!nextMain || !currentMain) {
+      window.location.assign(url);
+      return;
+    }
+
+    if (window.jQuery?.fn?.select2) {
+      window.jQuery('select.input').each(function () {
+        if (window.jQuery(this).data('select2')) {
+          window.jQuery(this).select2('destroy');
+        }
+      });
+    }
+
+    $$('input').forEach((input) => {
+      if (input._flatpickr) input._flatpickr.destroy();
+    });
+
+    if (window.Chart) {
+      currentMain.querySelectorAll('canvas').forEach((canvas) => {
+        const chart = window.Chart.getChart(canvas);
+        if (chart) chart.destroy();
+      });
+    }
+
+    document.querySelectorAll('.flatpickr-calendar').forEach((calendar) => calendar.remove());
+
+    replacePageChrome(doc);
+    currentMain.innerHTML = nextMain.innerHTML;
+    document.title = doc.title;
+
+    if (push) {
+      window.history.pushState({ cbAjax: true }, '', url);
+    }
+
+    closeDropdowns();
+    setSidebar(false);
+    $$('[data-modal]:not(.hidden)').forEach(closeModal);
+    refreshPageWidgets();
+    executeInlineScripts(doc);
+  };
+
+  const ajaxLoad = async (url, push = true) => {
+    setAjaxLoading(true);
+
+    try {
+      const response = await fetch(url, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin',
+      });
+
+      const finalUrl = new URL(response.url || url, window.location.href);
+
+      if (!response.ok || finalUrl.pathname !== window.location.pathname) {
+        window.location.assign(finalUrl.href);
+        return;
+      }
+
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      recreateMain(doc, finalUrl.href, push);
+    } catch (error) {
+      window.location.assign(url);
+    } finally {
+      setAjaxLoading(false);
+    }
+  };
+
+  const submitAjaxForm = async (form, submitter) => {
+    const method = (form.getAttribute('method') || 'get').toLowerCase();
+    const formData = new FormData(form, submitter || undefined);
+    let url = new URL(form.getAttribute('action') || window.location.href, window.location.href).href;
+    let body = null;
+
+    if (method === 'get') {
+      const target = new URL(url);
+      target.search = new URLSearchParams(formData).toString();
+      url = target.href;
+    } else {
+      body = formData;
+    }
+
+    setAjaxLoading(true);
+
+    try {
+      const response = await fetch(url, {
+        method: method === 'post' ? 'POST' : 'GET',
+        body,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin',
+        redirect: 'follow',
+      });
+
+      const finalUrl = new URL(response.url || url, window.location.href);
+
+      if (!response.ok) {
+        window.location.assign(finalUrl.href);
+        return true;
+      }
+
+      if (finalUrl.pathname !== window.location.pathname) {
+        window.location.assign(finalUrl.href);
+        return true;
+      }
+
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      recreateMain(doc, finalUrl.href, true);
+
+      return true;
+    } catch (error) {
+      return false;
+    } finally {
+      setAjaxLoading(false);
+    }
+  };
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
+
+    if (!(form instanceof HTMLFormElement)) return;
+    if (event.defaultPrevented) return;
+    if (!form.hasAttribute('data-ajax-filter') && !form.hasAttribute('data-ajax-action')) return;
+    if (form.target && form.target !== '_self') return;
+    if (form.enctype === 'multipart/form-data') return;
+
+    event.preventDefault();
+
+    const ok = await submitAjaxForm(form, event.submitter);
+
+    if (ok) return;
+
+    const method = (form.getAttribute('method') || 'get').toLowerCase();
+
+    if (method === 'get') {
+      const formData = new FormData(form, event.submitter || undefined);
+      const target = new URL(form.getAttribute('action') || window.location.href, window.location.href);
+      target.search = new URLSearchParams(formData).toString();
+      window.location.assign(target.href);
+      return;
+    }
+
+    window.location.reload();
+  });
+
+  window.addEventListener('popstate', () => {
+    ajaxLoad(window.location.href, false);
+  });
+
+  window.cbRefreshWidgets = refreshPageWidgets;
 })();

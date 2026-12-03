@@ -71,7 +71,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Tiket per event</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode transaksi <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode transaksi <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
     </div>
 </div>
 
@@ -86,7 +86,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <?php endforeach; ?>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-5">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-5">
     <div><label class="label text-[10px]" for="date_from">Dari</label><input id="date_from" type="date" name="date_from" value="<?= e($dateFrom) ?>" class="input"></div>
     <div><label class="label text-[10px]" for="date_to">Sampai</label><input id="date_to" type="date" name="date_to" value="<?= e($dateTo) ?>" class="input"></div>
     <div><label class="label text-[10px]" for="status">Status event</label><select id="status" name="status" class="input"><option value="">Semua</option><?php foreach (['draft', 'published', 'on_sale', 'ongoing', 'completed', 'cancelled'] as $option): ?><option value="<?= e($option) ?>" <?= selected($status, $option) ?>><?= e(status_label($option)) ?></option><?php endforeach; ?></select></div>
@@ -103,7 +103,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <p class="truncate text-sm font-bold"><?= e($event['title']) ?></p>
                         <?= status_badge($event['status']) ?>
                     </div>
-                    <p class="mt-1 text-[11px] text-muted"><?= e(format_datetime($event['start_at'])) ?> · <?= e($event['venue_name']) ?>, <?= e($event['city']) ?></p>
+                    <p class="mt-1 text-[11px] text-muted"><?= e(format_datetime($event['start_at'])) ?> Â· <?= e($event['venue_name']) ?>, <?= e($event['city']) ?></p>
                     <div class="mt-3 max-w-sm">
                         <div class="flex items-center justify-between text-[10px]"><span class="font-semibold"><?= number_format((int) $event['sold'], 0, ',', '.') ?> / <?= number_format((int) $event['quota'], 0, ',', '.') ?> tiket</span><span class="text-muted"><?= $soldPercent ?>%</span></div>
                         <div class="progress-track mt-1"><div class="progress-bar" style="width:<?= $soldPercent ?>%"></div></div>

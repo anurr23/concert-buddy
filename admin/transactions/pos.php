@@ -129,11 +129,11 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     </div>
 </div>
 
-<form method="get" class="card mb-4 flex flex-col gap-2 p-3 sm:flex-row sm:items-center">
+<form method="get" data-ajax-filter class="card mb-4 flex flex-col gap-2 p-3 sm:flex-row sm:items-center">
     <label class="text-[11px] font-bold uppercase tracking-wide text-muted sm:w-28">Event aktif</label>
     <select name="event" class="input flex-1" data-auto-submit>
         <?php foreach ($events as $option): ?>
-            <option value="<?= (int) $option['id'] ?>" <?= selected($eventId, $option['id']) ?>><?= e($option['title'] . ' · ' . $option['venue_name'] . ' · ' . format_date($option['start_at'])) ?></option>
+            <option value="<?= (int) $option['id'] ?>" <?= selected($eventId, $option['id']) ?>><?= e($option['title'] . ' Â· ' . $option['venue_name'] . ' Â· ' . format_date($option['start_at'])) ?></option>
         <?php endforeach; ?>
         <?php if (!$events): ?><option value="">Belum ada event yang dijual</option><?php endif; ?>
     </select>
@@ -157,9 +157,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-pink/25 blur-2xl"></div>
                     <div class="relative flex items-start justify-between gap-3">
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-200">POS · <?= e($event['venue_name']) ?></p>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-200">POS Â· <?= e($event['venue_name']) ?></p>
                             <h3 class="mt-1 text-xl font-bold"><?= e($event['title']) ?></h3>
-                            <p class="mt-1 text-xs text-white/65"><?= e(format_datetime($event['start_at'])) ?> · <?= e($event['city']) ?></p>
+                            <p class="mt-1 text-xs text-white/65"><?= e(format_datetime($event['start_at'])) ?> Â· <?= e($event['city']) ?></p>
                         </div>
                         <span class="badge bg-white/15 text-white ring-1 ring-white/20"><?= e(status_label($event['status'])) ?></span>
                     </div>
@@ -172,7 +172,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                             <span class="hidden h-10 w-1.5 shrink-0 rounded-full sm:block" style="background:<?= e($type['color']) ?>"></span>
                             <div class="min-w-0 flex-1">
                                 <p class="text-sm font-bold"><?= e($type['name']) ?></p>
-                                <p class="text-[11px] text-muted"><?= e($type['category_name']) ?> · <?= e($type['seating_mode'] === 'reserved' ? 'Reserved seat' : 'General admission') ?> · sisa <?= $available ?> tiket</p>
+                                <p class="text-[11px] text-muted"><?= e($type['category_name']) ?> Â· <?= e($type['seating_mode'] === 'reserved' ? 'Reserved seat' : 'General admission') ?> Â· sisa <?= $available ?> tiket</p>
                                 <p class="mt-0.5 text-sm font-bold text-brand-800"><?= rupiah($type['price']) ?></p>
                             </div>
                             <div class="flex items-center gap-2">
@@ -252,7 +252,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <?php foreach ($recentOrders as $order): ?>
                         <a href="<?= e(url('admin/transactions/order.php?id=' . (int) $order['id'])) ?>" class="flex items-center gap-2 rounded-xl border border-line p-2.5 transition hover:bg-brand-50/50">
                             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700"><?= icon('receipt', 'h-4 w-4') ?></span>
-                            <div class="min-w-0 flex-1"><p class="truncate text-[11px] font-bold"><?= e($order['visitor_name']) ?></p><p class="text-[9px] text-muted"><?= e($order['order_code']) ?> · <?= (int) $order['ticket_count'] ?> tiket</p></div>
+                            <div class="min-w-0 flex-1"><p class="truncate text-[11px] font-bold"><?= e($order['visitor_name']) ?></p><p class="text-[9px] text-muted"><?= e($order['order_code']) ?> Â· <?= (int) $order['ticket_count'] ?> tiket</p></div>
                             <span class="text-[10px] font-bold"><?= rupiah($order['total']) ?></span>
                         </a>
                     <?php endforeach; ?>

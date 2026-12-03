@@ -26,6 +26,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 - **Sosial** — teman, komunitas, chat polling, notifikasi, favorit.
 - **Laporan lengkap** — penjualan, pendapatan, kategori, event, pembayaran, refund, check-in, tiket belum dipakai, audit aktivitas.
 - **Pengaturan** — identitas situs, aturan transaksi, matrix role & permission.
+- **AJAX sync** — filter dan aksi utama tanpa reload penuh, dengan fallback aman.
 
 ## 🖼️ Screenshot
 
@@ -202,6 +203,7 @@ uploads/               poster, avatar, bukti pembayaran
 | [INSTALLATION](docs/INSTALLATION.md) | Instalasi lokal, Docker, Apache, tunnel, troubleshooting |
 | [FEATURES](docs/FEATURES.md) | Detail fitur per role dan aturan bisnis |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Arsitektur, request lifecycle, transaksi, keamanan |
+| [AJAX](docs/AJAX.md) | Sync filter/aksi tanpa reload, history, fallback |
 | [FUNCTIONS](docs/FUNCTIONS.md) | Referensi seluruh function PHP & komponen JS |
 | [DATABASE](docs/DATABASE.md) | Tabel, enum, relasi, rumus stok |
 | [DFD](docs/dfd.md) | Data Flow Diagram |

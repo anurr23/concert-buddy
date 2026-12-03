@@ -116,7 +116,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <div>
         <p class="section-eyebrow">Concert buddies</p>
         <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Teman nonton</h1>
-        <p class="mt-1 text-sm text-muted"><?= count($friends) ?> teman · <?= count($incoming) ?> permintaan baru. Cari buddy dengan selera musik yang sama.</p>
+        <p class="mt-1 text-sm text-muted"><?= count($friends) ?> teman Â· <?= count($incoming) ?> permintaan baru. Cari buddy dengan selera musik yang sama.</p>
     </div>
     <div class="flex gap-2">
         <a href="<?= e(url('user/chat.php')) ?>" class="btn-outline btn-sm"><?= icon('chat', 'h-4 w-4') ?> Buka chat</a>
@@ -137,12 +137,12 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <?= avatar($request, 'h-12 w-12') ?>
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold"><?= e($request['name']) ?></p>
-                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> · <?= e($request['city'] ?: 'Kota belum diisi') ?></p>
+                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> Â· <?= e($request['city'] ?: 'Kota belum diisi') ?></p>
                     <p class="mt-1 text-[10px] text-muted">Meminta berteman <?= e(format_datetime($request['created_at'])) ?></p>
                 </div>
                 <div class="flex gap-2">
-                    <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="accept"><input type="hidden" name="user_id" value="<?= (int) $request['id'] ?>"><button class="btn-primary btn-sm"><?= icon('check', 'h-4 w-4') ?> Terima</button></form>
-                    <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="reject"><input type="hidden" name="user_id" value="<?= (int) $request['id'] ?>"><button class="btn-ghost btn-sm text-rose-600">Tolak</button></form>
+                    <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="accept"><input type="hidden" name="user_id" value="<?= (int) $request['id'] ?>"><button class="btn-primary btn-sm"><?= icon('check', 'h-4 w-4') ?> Terima</button></form>
+                    <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="reject"><input type="hidden" name="user_id" value="<?= (int) $request['id'] ?>"><button class="btn-ghost btn-sm text-rose-600">Tolak</button></form>
                 </div>
             </div>
         <?php endforeach; ?>
@@ -157,7 +157,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <?= avatar($request, 'h-11 w-11') ?>
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold"><?= e($request['name']) ?></p>
-                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> · dikirim <?= e(format_datetime($request['created_at'])) ?></p>
+                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> Â· dikirim <?= e(format_datetime($request['created_at'])) ?></p>
                 </div>
                 <span class="badge bg-amber-100 text-amber-700">Menunggu</span>
             </div>
@@ -168,7 +168,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
 <?php elseif ($tab === 'discover'): ?>
     <div class="mt-5">
-        <form method="get" class="card flex flex-col gap-2 p-3 sm:flex-row">
+        <form method="get" data-ajax-filter class="card flex flex-col gap-2 p-3 sm:flex-row">
             <input type="hidden" name="tab" value="discover">
             <div class="relative flex-1">
                 <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><?= icon('search', 'h-4 w-4') ?></span>
@@ -184,7 +184,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                         <?= avatar($person, 'h-12 w-12') ?>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-bold"><?= e($person['name']) ?></p>
-                            <p class="truncate text-[11px] text-muted">@<?= e($person['username']) ?> · <?= e($person['city'] ?: 'Indonesia') ?></p>
+                            <p class="truncate text-[11px] text-muted">@<?= e($person['username']) ?> Â· <?= e($person['city'] ?: 'Indonesia') ?></p>
                         </div>
                     </div>
                     <p class="mt-3 line-clamp-2 min-h-[32px] text-[11px] leading-relaxed text-muted"><?= e($person['bio'] ?: 'Siap cari teman nonton konser baru.') ?></p>
@@ -196,7 +196,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                         <?php elseif ($person['relation'] === 'blocked'): ?>
                             <span class="badge flex-1 justify-center bg-rose-100 py-2 text-rose-700">Diblokir</span>
                         <?php else: ?>
-                            <form method="post" class="flex-1"><?= csrf_field() ?><input type="hidden" name="_action" value="request"><input type="hidden" name="user_id" value="<?= (int) $person['id'] ?>"><button class="btn-primary btn-sm w-full"><?= icon('user-plus', 'h-4 w-4') ?> Tambah teman</button></form>
+                            <form method="post" data-ajax-action class="flex-1"><?= csrf_field() ?><input type="hidden" name="_action" value="request"><input type="hidden" name="user_id" value="<?= (int) $person['id'] ?>"><button class="btn-primary btn-sm w-full"><?= icon('user-plus', 'h-4 w-4') ?> Tambah teman</button></form>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -212,14 +212,14 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                     <?= avatar($friend, 'h-12 w-12') ?>
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-sm font-bold"><?= e($friend['name']) ?></p>
-                        <p class="truncate text-[11px] text-muted">@<?= e($friend['username']) ?> · <?= e($friend['city'] ?: 'Indonesia') ?></p>
+                        <p class="truncate text-[11px] text-muted">@<?= e($friend['username']) ?> Â· <?= e($friend['city'] ?: 'Indonesia') ?></p>
                         <p class="mt-1 text-[10px] text-brand-600"><?= (int) $friend['ticket_count'] ?> tiket aktif</p>
                     </div>
                 </div>
                 <p class="mt-3 line-clamp-2 min-h-[32px] text-[11px] leading-relaxed text-muted"><?= e($friend['bio'] ?: 'Teman nonton kamu di Concert Buddy.') ?></p>
                 <div class="mt-3 flex gap-1.5">
                     <a href="<?= e(url('user/chat.php?with=' . (int) $friend['id'])) ?>" class="btn-primary btn-sm flex-1"><?= icon('chat', 'h-4 w-4') ?> Chat</a>
-                    <form method="post"><?= csrf_field() ?><input type="hidden" name="_action" value="remove"><input type="hidden" name="user_id" value="<?= (int) $friend['id'] ?>"><button class="btn-ghost btn-sm text-rose-600" data-confirm="Hapus pertemanan dengan <?= e($friend['name']) ?>?"><?= icon('trash', 'h-4 w-4') ?></button></form>
+                    <form method="post" data-ajax-action><?= csrf_field() ?><input type="hidden" name="_action" value="remove"><input type="hidden" name="user_id" value="<?= (int) $friend['id'] ?>"><button class="btn-ghost btn-sm text-rose-600" data-confirm="Hapus pertemanan dengan <?= e($friend['name']) ?>?"><?= icon('trash', 'h-4 w-4') ?></button></form>
                 </div>
             </div>
         <?php endforeach; ?>

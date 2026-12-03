@@ -87,7 +87,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Pembayaran</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <a href="<?= e(url('admin/transactions/payments.php')) ?>" class="btn-outline btn-sm self-start"><?= icon('credit-card', 'h-4 w-4') ?> Antrean verifikasi</a>
 </div>
@@ -95,15 +95,15 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
 <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
     <?php foreach ([
         ['receipt', 'Total pembayaran', number_format((int) $stats['total'], 0, ',', '.'), 'bg-brand-100 text-brand-700'],
-        ['check-circle', 'Sukses', number_format((int) $stats['success_count'], 0, ',', '.') . ' · ' . rupiah($successAmount), 'bg-emerald-100 text-emerald-700'],
-        ['clock', 'Menunggu', number_format((int) $stats['pending_count'], 0, ',', '.') . ' · ' . rupiah($pendingAmount), 'bg-amber-100 text-amber-700'],
+        ['check-circle', 'Sukses', number_format((int) $stats['success_count'], 0, ',', '.') . ' Â· ' . rupiah($successAmount), 'bg-emerald-100 text-emerald-700'],
+        ['clock', 'Menunggu', number_format((int) $stats['pending_count'], 0, ',', '.') . ' Â· ' . rupiah($pendingAmount), 'bg-amber-100 text-amber-700'],
         ['x-circle', 'Gagal', number_format((int) $stats['failed_count'], 0, ',', '.'), 'bg-rose-100 text-rose-700'],
     ] as $stat): ?>
         <div class="stat-card"><span class="stat-icon <?= e($stat[3]) ?>"><?= icon($stat[0], 'h-5 w-5') ?></span><p class="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-muted"><?= e($stat[1]) ?></p><p class="mt-0.5 text-lg font-bold"><?= e($stat[2]) ?></p></div>
     <?php endforeach; ?>
 </div>
 
-<form method="get" class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
+<form method="get" data-ajax-filter class="card mt-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-6">
     <div><label class="label text-[10px]" for="date_from">Dari</label><input id="date_from" type="date" name="date_from" value="<?= e($dateFrom) ?>" class="input"></div>
     <div><label class="label text-[10px]" for="date_to">Sampai</label><input id="date_to" type="date" name="date_to" value="<?= e($dateTo) ?>" class="input"></div>
     <div><label class="label text-[10px]" for="method">Metode</label><select id="method" name="method" class="input"><option value="">Semua</option><?php foreach ($allMethods as $method): ?><option value="<?= (int) $method['id'] ?>" <?= selected($methodId, $method['id']) ?>><?= e($method['name']) ?></option><?php endforeach; ?></select></div>

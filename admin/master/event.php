@@ -256,7 +256,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         <p class="mt-0.5 text-xs text-muted"><?= e(format_datetime($event['start_at'])) ?> · <?= e($event['venue_name']) ?>, <?= e($event['city']) ?></p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-        <form method="post" class="flex items-center gap-1.5">
+        <form method="post" data-ajax-action class="flex items-center gap-1.5">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="update_status">
             <select name="status" class="input py-2 text-xs">
@@ -369,7 +369,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <p class="truncate text-sm font-bold"><?= e($item['name']) ?> <?= (int) $item['is_headliner'] === 1 ? '<span class="badge bg-pink/10 text-pink">Headliner</span>' : '' ?></p>
                         <p class="text-[11px] text-muted"><?= e($item['genre'] ?: 'Performer') ?> · urutan <?= (int) $item['performance_order'] ?></p>
                     </div>
-                    <form method="post">
+                    <form method="post" data-ajax-action>
                         <?= csrf_field() ?>
                         <input type="hidden" name="_action" value="remove_artist">
                         <input type="hidden" name="artist_id" value="<?= (int) $item['artist_id'] ?>">
@@ -380,7 +380,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             <?php if (!$lineup): ?><div class="empty-state"><p class="text-sm font-bold">Lineup masih kosong</p><p class="mt-1 text-xs text-muted">Tambahkan performer dari panel kanan.</p></div><?php endif; ?>
         </div>
 
-        <form method="post" class="card card-pad">
+        <form method="post" data-ajax-action class="card card-pad">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="add_artist">
             <h3 class="text-sm font-bold">Tambah performer</h3>
@@ -427,7 +427,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                             <p class="truncate text-xs font-bold"><?= e($zone['name']) ?> <span class="badge bg-brand-50 text-brand-800"><?= e(ucfirst($zone['zone_type'])) ?></span></p>
                             <p class="text-[10px] text-muted"><?= (int) $zone['seat_count'] ?> kursi · <?= (int) $zone['seat_available'] ?> tersedia · posisi <?= (float) $zone['x_percent'] ?>%,<?= (float) $zone['y_percent'] ?>%</p>
                         </div>
-                        <form method="post">
+                        <form method="post" data-ajax-action>
                             <?= csrf_field() ?>
                             <input type="hidden" name="_action" value="delete_zone">
                             <input type="hidden" name="zone_id" value="<?= (int) $zone['id'] ?>">
@@ -438,7 +438,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             </div>
         </div>
 
-        <form method="post" class="card card-pad">
+        <form method="post" data-ajax-action class="card card-pad">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="save_zone">
             <input type="hidden" name="zone_id" value="0">
@@ -471,7 +471,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <div class="flex items-center gap-3 px-4 py-3">
                         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-[11px] font-bold text-brand-700"><?= $index + 1 ?></span>
                         <div class="min-w-0 flex-1"><p class="truncate text-xs font-bold"><?= e($song['title']) ?></p><p class="truncate text-[10px] text-muted"><?= e($song['artist'] ?: 'Performer') ?> · <?= gmdate('i:s', (int) $song['duration_seconds']) ?></p></div>
-                        <form method="post">
+                        <form method="post" data-ajax-action>
                             <?= csrf_field() ?>
                             <input type="hidden" name="_action" value="delete_song">
                             <input type="hidden" name="song_id" value="<?= (int) $song['id'] ?>">
@@ -483,7 +483,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             </div>
         </div>
 
-        <form method="post" class="card card-pad">
+        <form method="post" data-ajax-action class="card card-pad">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="add_song">
             <h3 class="text-sm font-bold">Tambah lagu</h3>
@@ -503,7 +503,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <?= avatar($member, 'h-10 w-10') ?>
                     <div class="min-w-0 flex-1"><p class="truncate text-xs font-bold"><?= e($member['name']) ?></p><p class="truncate text-[10px] text-muted"><?= e($member['email']) ?> · <?= e($member['role_label']) ?></p></div>
                     <?php if ($isAdmin): ?>
-                        <form method="post">
+                        <form method="post" data-ajax-action>
                             <?= csrf_field() ?>
                             <input type="hidden" name="_action" value="remove_staff">
                             <input type="hidden" name="user_id" value="<?= (int) $member['user_id'] ?>">
@@ -516,7 +516,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         </div>
 
         <?php if ($isAdmin): ?>
-            <form method="post" class="card card-pad">
+            <form method="post" data-ajax-action class="card card-pad">
                 <?= csrf_field() ?>
                 <input type="hidden" name="_action" value="add_staff">
                 <h3 class="text-sm font-bold">Tugaskan staf</h3>
