@@ -172,7 +172,8 @@ Operator hanya dapat membuka event yang ditugaskan.
 
 - Hanya role dengan sidebar admin (`admin`, `kasir`, `petugas_gate`, `operator_event`) yang dapat membuka `admin/appearance.php`.
 - Grup menu sidebar bisa **collapse/expand**. Grup yang berisi menu aktif otomatis terbuka.
-- Status grup yang dibuka manual disimpan di localStorage `cb_sidebar_groups_v1_<userId>`, terpisah dari tema.
+- Header grup tampil sebagai baris tombol dengan chevron; grup aktif memakai highlight dan titik pink saat ditutup manual.
+- Status grup buka/tutup manual hanya berlaku di halaman aktif; reload mengembalikan sidebar ke kondisi hanya grup aktif yang terbuka.
 - Grup aktif yang ditutup manual akan terbuka lagi saat halaman dimuat ulang; saat ditutup, titik pink pada header grup menandai lokasi menu aktif.
 - Di mobile, drawer sidebar memakai perilaku collapse yang sama.
 - Mode: **solid** atau **gradasi**.

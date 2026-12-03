@@ -26,7 +26,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 - **Sosial** — teman, komunitas dengan cover + tab mobile Diskusi/Info, chat polling, notifikasi, favorit.
 - **Laporan lengkap** — penjualan, pendapatan, kategori, event, pembayaran, refund, check-in, tiket belum dipakai, audit aktivitas.
 - **Pengaturan** — identitas situs, ikon aplikasi (favicon/logo/loader), aturan transaksi, matrix role & permission.
-- **Tema sidebar per akun** — solid atau gradasi, warna bebas, kontras otomatis, disimpan di localStorage + tombol reset. Grup menu collapsible dengan grup aktif otomatis terbuka.
+- **Tema sidebar per akun** — solid atau gradasi, warna bebas, kontras otomatis, disimpan di localStorage + tombol reset. Grup menu collapsible dengan header tombol, grup aktif otomatis terbuka.
 - **AJAX sync** — filter dan aksi utama tanpa reload penuh, dengan fallback aman.
 
 ## 🖼️ Screenshot

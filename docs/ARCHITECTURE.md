@@ -180,8 +180,7 @@ create_order(channel=pos) → pay_order_pos()
 - Halaman `admin/appearance.php` khusus staf; role `user` ditolak/redirect.
 - Tombol **Reset default** menghapus localStorage.
 - Preset termasuk `#713BB0` + `#DC5576`.
-- Grup sidebar collapse/expand; state grup manual disimpan di localStorage `cb_sidebar_groups_v1_<userId>`.
-- Grup yang memuat menu aktif selalu dibuka saat halaman dimuat; state ini tidak masuk database.
+- Grup sidebar collapse/expand; hanya grup dengan menu aktif yang auto-open. State buka/tutup manual berlaku di halaman aktif dan reset setelah reload.
 
 ## 13. Asset pipeline
 

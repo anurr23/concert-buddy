@@ -154,10 +154,11 @@ php database/seed.php --force
 - [x] Preferensi hanya mengubah browser/akun tersebut.
 - [x] Grup sidebar collapse/expand.
 - [x] Grup dengan menu aktif otomatis terbuka.
-- [x] Grup yang dibuka manual tetap terbuka setelah navigasi/reload.
+- [x] Grup yang dibuka manual tetap terbuka selama berada di halaman yang sama.
+- [x] Reload mengembalikan sidebar ke kondisi hanya grup aktif yang terbuka.
 - [x] Grup aktif yang ditutup manual terbuka lagi saat reload.
 - [x] Titik pink tampil di header grup saat grup aktif ditutup manual.
-- [x] State grup memakai localStorage `cb_sidebar_groups_v1_<userId>`.
+- [x] Grup non-aktif default tertutup, termasuk Master dan Transaksi.
 - [x] Collapse berfungsi di drawer mobile.
 - [x] Tema tetap aktif setelah navigasi/AJAX.
 - [x] Tombol reset menghapus localStorage.

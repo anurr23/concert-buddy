@@ -94,8 +94,6 @@
     apply: applySidebarTheme,
   };
 
-  const SIDEBAR_GROUPS_BASE_KEY = 'cb_sidebar_groups_v1';
-
   const initSidebarGroups = () => {
     const nav = $('[data-sidebar-groups]');
     if (!nav) return;
@@ -103,23 +101,15 @@
     const groups = $$('[data-sidebar-group]', nav);
     if (!groups.length) return;
 
-    const storageKey = `${SIDEBAR_GROUPS_BASE_KEY}_${Number(nav.dataset.userId) || 'guest'}`;
-    const keys = new Set(groups.map((group) => group.dataset.groupKey).filter(Boolean));
-    const manualOpen = new Set();
-
-    try {
-      const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      if (Array.isArray(stored)) {
-        stored.forEach((key) => {
-          if (keys.has(key)) manualOpen.add(key);
-        });
-      }
-    } catch (error) {}
-
     const active = groups.find((group) => group.dataset.active === 'true');
     const activeKey = active?.dataset.groupKey || null;
-    const openGroups = new Set(manualOpen);
-    if (activeKey) openGroups.add(activeKey);
+    const openGroups = new Set(activeKey ? [activeKey] : []);
+
+    try {
+      Object.keys(localStorage)
+        .filter((key) => key.startsWith('cb_sidebar_groups_v1_'))
+        .forEach((key) => localStorage.removeItem(key));
+    } catch (error) {}
 
     const apply = () => {
       groups.forEach((group) => {
@@ -130,12 +120,6 @@
         if (panel) panel.classList.toggle('hidden', !isOpen);
         if (toggle) toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
-    };
-
-    const persist = () => {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(Array.from(manualOpen)));
-      } catch (error) {}
     };
 
     apply();
@@ -150,43 +134,30 @@
 
         if (openGroups.has(key)) {
           openGroups.delete(key);
-          manualOpen.delete(key);
         } else {
           openGroups.add(key);
-          manualOpen.add(key);
         }
 
         apply();
-        persist();
       });
     });
 
     window.cbSidebarGroups = {
-      key: storageKey,
       open: (key) => {
-        if (!keys.has(key)) return;
         openGroups.add(key);
-        manualOpen.add(key);
         apply();
-        persist();
       },
       close: (key) => {
         openGroups.delete(key);
-        manualOpen.delete(key);
         apply();
-        persist();
       },
       toggle: (key) => {
-        if (!keys.has(key)) return;
         if (openGroups.has(key)) {
           openGroups.delete(key);
-          manualOpen.delete(key);
         } else {
           openGroups.add(key);
-          manualOpen.add(key);
         }
         apply();
-        persist();
       },
     };
   };

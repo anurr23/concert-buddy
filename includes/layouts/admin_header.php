@@ -67,7 +67,7 @@ $homeUrl = home_for_role($role);
         </span>
     </div>
 
-    <nav class="no-scrollbar flex-1 overflow-y-auto px-3 pb-4" data-sidebar-groups data-user-id="<?= (int) $user['id'] ?>">
+    <nav class="no-scrollbar flex-1 overflow-y-auto px-3 pb-4" data-sidebar-groups>
         <?php foreach ($navGroups as $groupIndex => $group): ?>
             <?php
             $groupKey = str_slug($group['label']) ?: 'group-' . $groupIndex;
@@ -88,7 +88,7 @@ $homeUrl = home_for_role($role);
                     <span><?= e($group['label']) ?></span>
                     <span class="flex items-center gap-2">
                         <span class="sidebar-group-active-dot" aria-hidden="true"></span>
-                        <?= icon('chevron-down', 'sidebar-group-chevron h-3.5 w-3.5 shrink-0') ?>
+                        <span class="sidebar-group-chevron-wrap"><?= icon('chevron-down', 'sidebar-group-chevron h-3.5 w-3.5 shrink-0') ?></span>
                     </span>
                 </button>
                 <div id="<?= e($panelId) ?>" class="sidebar-group-panel space-y-0.5 <?= $groupActive ? '' : 'hidden' ?>" data-sidebar-group-panel>
