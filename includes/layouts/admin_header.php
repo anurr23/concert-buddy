@@ -8,7 +8,6 @@ $currentPath = $_SERVER['SCRIPT_NAME'] ?? '';
 $notifCount = unread_notification_count((int) $user['id']);
 $role = $user['role'];
 $homeUrl = home_for_role($role);
-$sidebar = sidebar_theme(sidebar_preferences($user));
 ?>
 <!doctype html>
 <html lang="id">
@@ -23,12 +22,40 @@ $sidebar = sidebar_theme(sidebar_preferences($user));
     <link rel="stylesheet" href="<?= e(asset('vendor/flatpickr.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/select2.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+    <script>
+    window.cbSidebarUserId = <?= (int) $user['id'] ?>;
+    (function () {
+      try {
+        var theme = JSON.parse(localStorage.getItem('cb_sidebar_theme_v1_' + (window.cbSidebarUserId || 'guest')) || 'null');
+        if (!theme || ['solid', 'gradient'].indexOf(theme.mode) === -1) return;
+        if (!/^#[0-9A-Fa-f]{6}$/.test(theme.start || '') || !/^#[0-9A-Fa-f]{6}$/.test(theme.end || '')) return;
+        var lum = function (hex) {
+          var values = (hex.replace('#', '').match(/.{2}/g) || ['00', '00', '00']).map(function (part) {
+            var value = parseInt(part, 16) / 255;
+            return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+        };
+        var light = (lum(theme.start) + lum(theme.end)) / 2 > 0.48;
+        var bg = theme.mode === 'solid' ? theme.start : 'linear-gradient(160deg, ' + theme.start + ' 0%, ' + theme.end + ' 100%)';
+        var root = document.documentElement.style;
+        root.setProperty('--sidebar-bg', bg);
+        root.setProperty('--sidebar-fg', light ? '#2E1F4A' : '#FFFFFF');
+        root.setProperty('--sidebar-link', light ? 'rgba(46,31,74,.68)' : 'rgba(255,255,255,.68)');
+        root.setProperty('--sidebar-muted', light ? 'rgba(46,31,74,.50)' : 'rgba(255,255,255,.45)');
+        root.setProperty('--sidebar-surface', light ? 'rgba(46,31,74,.06)' : 'rgba(255,255,255,.10)');
+        root.setProperty('--sidebar-hover', light ? 'rgba(46,31,74,.08)' : 'rgba(255,255,255,.10)');
+        root.setProperty('--sidebar-active', light ? 'rgba(46,31,74,.14)' : 'rgba(255,255,255,.15)');
+        root.setProperty('--sidebar-border', light ? 'rgba(46,31,74,.12)' : 'rgba(255,255,255,.10)');
+      } catch (error) {}
+    })();
+    </script>
     <?= $extraHead ?? '' ?>
 </head>
 <body class="min-h-screen bg-[#F7F4FB]">
 <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-ink/50 backdrop-blur-sm lg:hidden"></div>
 
-<aside id="adminSidebar" class="sidebar-shell fixed inset-y-0 left-0 z-50 flex w-[264px] -translate-x-full flex-col transition-transform duration-300 lg:translate-x-0" style="<?= e($sidebar['style']) ?>">
+<aside id="adminSidebar" class="sidebar-shell fixed inset-y-0 left-0 z-50 flex w-[264px] -translate-x-full flex-col transition-transform duration-300 lg:translate-x-0">
     <div class="flex h-[72px] shrink-0 items-center gap-2.5 border-b border-white/10 px-5">
         <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/20"><?= icon('music', 'h-5 w-5', 2) ?></span>
         <span class="leading-tight">

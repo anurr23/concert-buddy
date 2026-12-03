@@ -40,11 +40,4 @@ class UserModel extends Model
     {
         return (int) $this->scalar('SELECT COUNT(*) FROM community_members WHERE user_id = ?', [$userId]);
     }
-
-    public function updateSidebarTheme(int $userId, string $style, string $start, string $end): void
-    {
-        $this->db->prepare(
-            'UPDATE users SET sidebar_style = ?, sidebar_color_start = ?, sidebar_color_end = ?, updated_at = NOW() WHERE id = ?'
-        )->execute([$style, $start, $end, $userId]);
-    }
 }

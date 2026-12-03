@@ -138,8 +138,11 @@ php database/seed.php --force
 - [x] Warna custom via color picker + input hex.
 - [x] Text otomatis gelap pada sidebar terang.
 - [x] Text otomatis putih pada sidebar gelap.
-- [x] Preferensi hanya mengubah akun sendiri.
+- [x] Preferensi hanya mengubah browser/akun tersebut.
 - [x] Tema tetap aktif setelah navigasi/AJAX.
+- [x] Tombol reset menghapus localStorage.
+- [x] Clear cache/localStorage mengembalikan default.
+- [x] Tidak ada perubahan database untuk tema.
 
 ## 7. Catatan trial
 

@@ -4,6 +4,96 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
+  const SIDEBAR_THEME_BASE_KEY = 'cb_sidebar_theme_v1';
+  const SIDEBAR_THEME_DEFAULT = { mode: 'gradient', start: '#5B2A8C', end: '#2E1F4A' };
+  const sidebarThemeKey = () => `${SIDEBAR_THEME_BASE_KEY}_${Number(window.cbSidebarUserId) || 'guest'}`;
+  const sidebarHex = (value) => /^#[0-9A-Fa-f]{6}$/.test(value || '') ? value.toUpperCase() : null;
+
+  const sidebarLuminance = (hex) => {
+    const values = (hex.replace('#', '').match(/.{2}/g) || ['00', '00', '00']).map((part) => {
+      const value = parseInt(part, 16) / 255;
+      return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+  };
+
+  const normalizeSidebarTheme = (theme) => {
+    if (!theme || !['solid', 'gradient'].includes(theme.mode)) return null;
+    const start = sidebarHex(theme.start);
+    const end = sidebarHex(theme.end);
+    return start && end ? { mode: theme.mode, start, end } : null;
+  };
+
+  const readSidebarTheme = () => {
+    try {
+      return normalizeSidebarTheme(JSON.parse(localStorage.getItem(sidebarThemeKey()) || 'null'));
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const sidebarThemeVariables = (theme) => {
+    const light = (sidebarLuminance(theme.start) + sidebarLuminance(theme.end)) / 2 > 0.48;
+    return {
+      '--sidebar-bg': theme.mode === 'solid'
+        ? theme.start
+        : `linear-gradient(160deg, ${theme.start} 0%, ${theme.end} 100%)`,
+      '--sidebar-fg': light ? '#2E1F4A' : '#FFFFFF',
+      '--sidebar-link': light ? 'rgba(46,31,74,.68)' : 'rgba(255,255,255,.68)',
+      '--sidebar-muted': light ? 'rgba(46,31,74,.50)' : 'rgba(255,255,255,.45)',
+      '--sidebar-surface': light ? 'rgba(46,31,74,.06)' : 'rgba(255,255,255,.10)',
+      '--sidebar-hover': light ? 'rgba(46,31,74,.08)' : 'rgba(255,255,255,.10)',
+      '--sidebar-active': light ? 'rgba(46,31,74,.14)' : 'rgba(255,255,255,.15)',
+      '--sidebar-border': light ? 'rgba(46,31,74,.12)' : 'rgba(255,255,255,.10)',
+    };
+  };
+
+  const applySidebarTheme = (theme, target = document.getElementById('adminSidebar')) => {
+    if (!target) return;
+    const normalized = normalizeSidebarTheme(theme) || SIDEBAR_THEME_DEFAULT;
+    const variables = sidebarThemeVariables(normalized);
+
+    Object.entries(variables).forEach(([name, value]) => target.style.setProperty(name, value));
+    target.style.background = 'var(--sidebar-bg)';
+    target.style.color = variables['--sidebar-fg'];
+  };
+
+  const applyRootSidebarTheme = (theme) => {
+    const normalized = normalizeSidebarTheme(theme) || SIDEBAR_THEME_DEFAULT;
+    const variables = sidebarThemeVariables(normalized);
+
+    Object.entries(variables).forEach(([name, value]) => document.documentElement.style.setProperty(name, value));
+  };
+
+  const saveSidebarTheme = (theme) => {
+    const normalized = normalizeSidebarTheme(theme);
+    if (!normalized) return null;
+    localStorage.setItem(sidebarThemeKey(), JSON.stringify(normalized));
+    applyRootSidebarTheme(normalized);
+    applySidebarTheme(normalized);
+    return normalized;
+  };
+
+  const resetSidebarTheme = () => {
+    localStorage.removeItem(sidebarThemeKey());
+    applyRootSidebarTheme(SIDEBAR_THEME_DEFAULT);
+    applySidebarTheme(SIDEBAR_THEME_DEFAULT);
+  };
+
+  const storedSidebarTheme = readSidebarTheme();
+  if (storedSidebarTheme) applySidebarTheme(storedSidebarTheme);
+
+  window.cbSidebarTheme = {
+    key: sidebarThemeKey(),
+    defaults: SIDEBAR_THEME_DEFAULT,
+    read: readSidebarTheme,
+    save: saveSidebarTheme,
+    reset: resetSidebarTheme,
+    normalize: normalizeSidebarTheme,
+    variables: sidebarThemeVariables,
+    apply: applySidebarTheme,
+  };
+
   const closeDropdowns = () => {
     $$('[data-dropdown-menu]').forEach((el) => el.classList.add('hidden'));
   };

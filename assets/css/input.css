@@ -210,7 +210,7 @@
   }
 
   .sidebar-shell {
-    background: var(--sidebar-bg, linear-gradient(160deg, #2E1F4A 0%, #4B2475 55%, #5B2A8C 100%));
+    background: var(--sidebar-bg, linear-gradient(160deg, #5B2A8C 0%, #2E1F4A 100%));
     color: var(--sidebar-fg, #ffffff);
   }
 

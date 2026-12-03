@@ -45,7 +45,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `role_label(string $role): string` | Label role. |
 | `sidebar_hex_color(string $value, string $fallback): string` | Validasi warna hex 6 digit. |
 | `sidebar_hex_luminance(string $hex): float` | Hitung luminansi warna untuk kontras teks. |
-| `sidebar_preferences(?array $user = null): array` | Preferensi sidebar user + default. |
+| `sidebar_default_preferences(): array` | Default tema sidebar (`#5B2A8C → #2E1F4A`). |
 | `sidebar_theme(array $prefs): array` | CSS variables, background, dan mode kontras sidebar. |
 | `initials(string $name): string` | Inisial maksimal dua huruf untuk avatar fallback. |
 | `event_date_short(?string $value): string` | Format `20 DES` untuk card. |
@@ -200,7 +200,6 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `OrderModel` | `find`, `items`, `tickets` | Order + item + tiket. |
 | `TicketModel` | `findByCode`, `forUser`, `nextForUser` | E-ticket dan daftar tiket user. |
 | `UserModel` | `findActive`, `friendIds`, `friends`, `communityCount` | User aktif + sosial. |
-| `UserModel` | `updateSidebarTheme` | Simpan mode + dua warna sidebar user. |
 | `PaymentMethodModel` | `active`, `activeCash`, `activeNonCash` | Metode pembayaran. |
 
 ## 9. `includes/crud.php`
@@ -265,6 +264,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Password toggle | `assets/js/app.js` | Tampilkan password |
 | Flatpickr | `assets/js/app.js` | Datepicker Indonesia + tema |
 | Select2 | `assets/js/app.js` | Semua `select.input` menjadi dropdown bertema + locale Indonesia |
+| Sidebar theme | `assets/js/app.js` | `window.cbSidebarTheme`: baca/simpan/reset localStorage, kontras otomatis |
 | QR | `assets/js/app.js` | Generate QR via qrcodejs |
 | Barcode | `assets/js/app.js` | JsBarcode CODE128 |
 | Countdown | `assets/js/app.js` | Hitung mundur pembayaran |

@@ -171,6 +171,8 @@ Operator hanya dapat membuka event yang ditugaskan.
 - Mode: **solid** atau **gradasi**.
 - Dua warna hex dapat dipilih bebas; tersedia preset cepat termasuk `#713BB0` → `#DC5576` (violet-pink), solid `#713BB0`, dan solid `#DC5576`.
 - Warna teks, ikon, hover, active, border, dan surface dihitung otomatis dari luminansi warna.
-- Preferensi disimpan per user di kolom `sidebar_style`, `sidebar_color_start`, `sidebar_color_end`.
+- Preferensi disimpan **hanya di localStorage** browser (`cb_sidebar_theme_v1_<userId>`), bukan database.
+- Tombol **Reset default** menghapus preferensi dan mengembalikan gradient default.
+- Clear cache/localStorage juga mengembalikan tema default.
 - Perubahan hanya berlaku untuk akun tersebut, bukan global.
 - User biasa diarahkan keluar dari halaman ini.

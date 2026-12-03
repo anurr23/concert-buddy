@@ -170,12 +170,15 @@ create_order(channel=pos) → pay_order_pos()
 
 ## 12. Tema sidebar
 
-- Preferensi per user di `users.sidebar_style`, `sidebar_color_start`, `sidebar_color_end`.
-- `sidebar_theme()` menghasilkan CSS variables (`--sidebar-bg`, `--sidebar-fg`, `--sidebar-link`, `--sidebar-hover`, `--sidebar-active`, `--sidebar-border`, `--sidebar-surface`).
+- Tema **tidak disimpan di database**. Preferensi disimpan di `localStorage` key `cb_sidebar_theme_v1_<userId>`.
+- `sidebar_theme()` hanya menyediakan default server-side (`#5B2A8C → #2E1F4A`).
+- `window.cbSidebarTheme` menyediakan `read`, `save`, `reset`, `normalize`, `variables`, dan `apply`.
+- Script kecil di `<head>` `admin_header.php` membaca localStorage sebelum sidebar dirender untuk mencegah flash.
 - Solid: satu warna. Gradasi: dua warna 160°.
 - Kontras teks otomatis: luminansi rata-rata > 0.48 memakai teks gelap `#2E1F4A`; selain itu putih.
 - Halaman `admin/appearance.php` khusus staf; role `user` ditolak/redirect.
-- Tersedia preset termasuk `#713BB0` + `#DC5576`.
+- Tombol **Reset default** menghapus localStorage.
+- Preset termasuk `#713BB0` + `#DC5576`.
 
 ## 13. Asset pipeline
 

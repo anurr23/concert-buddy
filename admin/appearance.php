@@ -8,33 +8,7 @@ if (!is_staff()) {
 }
 
 $user = current_user();
-$userId = (int) $user['id'];
-
-if (is_post()) {
-    csrf_verify();
-
-    $style = (string) ($_POST['sidebar_style'] ?? 'gradient');
-    $start = strtoupper(trim((string) ($_POST['sidebar_color_start'] ?? '')));
-    $end = strtoupper(trim((string) ($_POST['sidebar_color_end'] ?? '')));
-
-    if (!in_array($style, ['solid', 'gradient'], true)) {
-        flash_error('Mode sidebar tidak valid.');
-        redirect('admin/appearance.php');
-    }
-
-    if (!preg_match('/^#[0-9A-F]{6}$/', $start) || !preg_match('/^#[0-9A-F]{6}$/', $end)) {
-        flash_error('Warna sidebar harus memakai format hex, contoh #5B2A8C.');
-        redirect('admin/appearance.php');
-    }
-
-    (new UserModel())->updateSidebarTheme($userId, $style, $start, $end);
-    log_activity('appearance', 'update', 'Memperbarui warna sidebar', 'user', $userId);
-    flash_success('Tampilan sidebar berhasil disimpan.');
-
-    redirect('admin/appearance.php');
-}
-
-$prefs = sidebar_preferences($user);
+$prefs = sidebar_default_preferences();
 $theme = sidebar_theme($prefs);
 
 $presets = [
@@ -57,12 +31,11 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
 <div class="mb-5">
     <p class="section-eyebrow">Tampilan</p>
     <h2 class="text-xl font-bold sm:text-2xl">Tampilan sidebar</h2>
-    <p class="mt-0.5 text-xs text-muted">Warna ini hanya berlaku untuk akun kamu, bukan global.</p>
+    <p class="mt-0.5 text-xs text-muted">Disimpan di localStorage browser ini. Tidak masuk database.</p>
 </div>
 
 <div class="grid gap-4 xl:grid-cols-[1fr_360px] xl:items-start">
-    <form method="post" class="card card-pad">
-        <?= csrf_field() ?>
+    <form class="card card-pad" data-sidebar-form>
         <div>
             <h3 class="text-sm font-bold">Warna sidebar</h3>
             <p class="mt-1 text-xs text-muted">Pilih solid atau gradasi. Warna teks menyesuaikan otomatis.</p>
@@ -110,16 +83,18 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             </div>
         </div>
 
-        <div class="mt-5 flex flex-wrap gap-2">
-            <button type="submit" class="btn-primary"><?= icon('save', 'h-4 w-4') ?> Simpan tampilan</button>
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+            <button type="button" class="btn-primary" data-sidebar-save><?= icon('save', 'h-4 w-4') ?> Simpan tampilan</button>
+            <button type="button" class="btn-outline" data-sidebar-reset><?= icon('refresh', 'h-4 w-4') ?> Reset default</button>
             <a href="<?= e(url('admin/dashboard.php')) ?>" class="btn-ghost">Batal</a>
+            <p class="basis-full text-[11px] font-semibold text-muted" data-sidebar-status aria-live="polite"></p>
         </div>
     </form>
 
     <aside class="card overflow-hidden xl:sticky xl:top-24">
         <div class="border-b border-line/70 bg-brand-50/50 px-4 py-3">
             <p class="text-sm font-bold">Preview</p>
-            <p class="text-[11px] text-muted">Tampilan sidebar kamu</p>
+            <p class="text-[11px] text-muted">Perubahan langsung terlihat</p>
         </div>
         <div class="p-4">
             <div class="sidebar-shell overflow-hidden rounded-2xl p-3 shadow-lift" style="<?= e($theme['style']) ?>" data-sidebar-preview>
@@ -156,43 +131,47 @@ $extraScripts = <<<'HTML'
   const styleInputs = document.querySelectorAll('input[name="sidebar_style"]');
   const start = document.getElementById('sidebar_color_start');
   const end = document.getElementById('sidebar_color_end');
-  if (!preview || !start || !end) return;
+  const status = document.querySelector('[data-sidebar-status]');
+  const saveButton = document.querySelector('[data-sidebar-save]');
+  const resetButton = document.querySelector('[data-sidebar-reset]');
+  const api = window.cbSidebarTheme;
 
-  const lum = (hex) => {
-    const parts = hex.replace('#', '').match(/.{2}/g) || ['00', '00', '00'];
-    const values = parts.map((part) => {
-      const value = parseInt(part, 16) / 255;
-      return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
-  };
+  if (!preview || !start || !end || !api) return;
 
-  const mode = () => document.querySelector('input[name="sidebar_style"]:checked')?.value || 'gradient';
-
-  const apply = () => {
-    if (!/^#[0-9A-Fa-f]{6}$/.test(start.value) || !/^#[0-9A-Fa-f]{6}$/.test(end.value)) return;
-    const light = (lum(start.value) + lum(end.value)) / 2 > 0.48;
-    const bg = mode() === 'solid' ? start.value : `linear-gradient(160deg, ${start.value} 0%, ${end.value} 100%)`;
-    preview.style.setProperty('--sidebar-bg', bg);
-    preview.style.setProperty('--sidebar-fg', light ? '#2E1F4A' : '#FFFFFF');
-    preview.style.setProperty('--sidebar-link', light ? 'rgba(46,31,74,.68)' : 'rgba(255,255,255,.68)');
-    preview.style.setProperty('--sidebar-muted', light ? 'rgba(46,31,74,.50)' : 'rgba(255,255,255,.45)');
-    preview.style.setProperty('--sidebar-surface', light ? 'rgba(46,31,74,.06)' : 'rgba(255,255,255,.10)');
-    preview.style.setProperty('--sidebar-hover', light ? 'rgba(46,31,74,.08)' : 'rgba(255,255,255,.10)');
-    preview.style.setProperty('--sidebar-active', light ? 'rgba(46,31,74,.14)' : 'rgba(255,255,255,.15)');
-    preview.style.setProperty('--sidebar-border', light ? 'rgba(46,31,74,.12)' : 'rgba(255,255,255,.10)');
-    preview.style.background = 'var(--sidebar-bg)';
-    preview.style.color = light ? '#2E1F4A' : '#FFFFFF';
-  };
+  const currentTheme = () => ({
+    mode: document.querySelector('input[name="sidebar_style"]:checked')?.value || 'gradient',
+    start: start.value.toUpperCase(),
+    end: end.value.toUpperCase(),
+  });
 
   const syncText = (input) => {
     const text = document.querySelector(`[data-color-text="${input.id}"]`);
     if (text) text.value = input.value.toUpperCase();
   };
 
+  const apply = (theme = currentTheme()) => {
+    const normalized = api.normalize(theme);
+    if (!normalized) return;
+    api.apply(normalized, preview);
+    api.apply(normalized);
+  };
+
+  const setControls = (theme) => {
+    const normalized = api.normalize(theme) || api.defaults;
+    start.value = normalized.start;
+    end.value = normalized.end;
+    styleInputs.forEach((input) => input.checked = input.value === normalized.mode);
+    syncText(start);
+    syncText(end);
+  };
+
+  const initial = api.read() || api.defaults;
+  setControls(initial);
+  apply(initial);
+
   start.addEventListener('input', () => { syncText(start); apply(); });
   end.addEventListener('input', () => { syncText(end); apply(); });
-  styleInputs.forEach((input) => input.addEventListener('change', apply));
+  styleInputs.forEach((input) => input.addEventListener('change', () => apply()));
 
   document.querySelectorAll('[data-preset]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -215,7 +194,23 @@ $extraScripts = <<<'HTML'
     });
   });
 
-  apply();
+  saveButton?.addEventListener('click', () => {
+    const saved = api.save(currentTheme());
+    if (!saved) {
+      if (status) status.textContent = 'Warna tidak valid. Gunakan format hex 6 digit.';
+      return;
+    }
+
+    apply(saved);
+    if (status) status.textContent = 'Tampilan disimpan di localStorage browser ini.';
+  });
+
+  resetButton?.addEventListener('click', () => {
+    api.reset();
+    setControls(api.defaults);
+    apply(api.defaults);
+    if (status) status.textContent = 'Tampilan dikembalikan ke default.';
+  });
 })();
 </script>
 HTML;

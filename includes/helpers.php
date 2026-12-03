@@ -220,14 +220,12 @@ function sidebar_hex_luminance(string $hex): float
     return 0.2126 * ($channels[0] ?? 0) + 0.7152 * ($channels[1] ?? 0) + 0.0722 * ($channels[2] ?? 0);
 }
 
-function sidebar_preferences(?array $user = null): array
+function sidebar_default_preferences(): array
 {
-    $style = (string) ($user['sidebar_style'] ?? 'gradient');
-
     return [
-        'style' => in_array($style, ['solid', 'gradient'], true) ? $style : 'gradient',
-        'start' => sidebar_hex_color((string) ($user['sidebar_color_start'] ?? ''), '#5B2A8C'),
-        'end' => sidebar_hex_color((string) ($user['sidebar_color_end'] ?? ''), '#2E1F4A'),
+        'style' => 'gradient',
+        'start' => '#5B2A8C',
+        'end' => '#2E1F4A',
     ];
 }
 
