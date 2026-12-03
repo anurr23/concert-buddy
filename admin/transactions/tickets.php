@@ -113,9 +113,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         <tbody>
         <?php foreach ($tickets as $ticket): ?>
             <tr>
-                <td><p class="font-mono text-xs font-bold tracking-wide"><?= e($ticket['ticket_code']) ?></p><p class="text-[10px] text-muted"><?= e($ticket['order_code']) ?> Â· <?= e(format_datetime($ticket['issued_at'])) ?></p></td>
+                <td><p class="font-mono text-xs font-bold tracking-wide"><?= e($ticket['ticket_code']) ?></p><p class="text-[10px] text-muted"><?= e($ticket['order_code']) ?> · <?= e(format_datetime($ticket['issued_at'])) ?></p></td>
                 <td><p class="text-xs font-semibold"><?= e($ticket['holder_name']) ?></p><p class="text-[10px] text-muted"><?= e($ticket['visitor_phone'] ?: '-') ?></p></td>
-                <td><p class="max-w-[220px] truncate text-xs"><?= e($ticket['event_title']) ?></p><p class="text-[10px] text-muted"><?= e($ticket['type_name']) ?> Â· <?= e(format_date($ticket['start_at'])) ?></p></td>
+                <td><p class="max-w-[220px] truncate text-xs"><?= e($ticket['event_title']) ?></p><p class="text-[10px] text-muted"><?= e($ticket['type_name']) ?> · <?= e(format_date($ticket['start_at'])) ?></p></td>
                 <td><span class="text-[11px]"><?= $ticket['seat_number'] ? e(($ticket['zone_name'] ? $ticket['zone_name'] . ' ' : '') . $ticket['row_label'] . '-' . $ticket['seat_number']) : '<span class="text-muted">General</span>' ?></span></td>
                 <td><?= status_badge($ticket['status']) ?></td>
                 <td><p class="text-[10px] text-muted"><?= $ticket['checked_in_at'] ? e(format_datetime($ticket['checked_in_at'])) : '-' ?></p><?php if ($ticket['gate_name']): ?><p class="text-[9px] text-muted"><?= e($ticket['gate_name']) ?></p><?php endif; ?></td>
@@ -142,7 +142,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                 <div data-qr="<?= e($ticket['qr_token']) ?>" data-size="200"></div>
             </div>
             <p class="mt-3 font-mono text-sm font-bold tracking-wider"><?= e($ticket['ticket_code']) ?></p>
-            <p class="mt-1 text-[10px] text-muted"><?= e($ticket['type_name']) ?> Â· <?= $ticket['seat_number'] ? e($ticket['row_label'] . '-' . $ticket['seat_number']) : 'General admission' ?></p>
+            <p class="mt-1 text-[10px] text-muted"><?= e($ticket['type_name']) ?> · <?= $ticket['seat_number'] ? e($ticket['row_label'] . '-' . $ticket['seat_number']) : 'General admission' ?></p>
             <div class="mt-3 flex items-center justify-center gap-2"><?= status_badge($ticket['status']) ?><span class="badge bg-brand-50 text-brand-800"><?= e($ticket['category_name']) ?></span></div>
             <p class="mt-3 text-[10px] leading-relaxed text-muted">QR hanya berlaku satu kali. Jangan bagikan ke publik.</p>
         </div>

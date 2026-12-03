@@ -138,7 +138,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 
 <div class="mt-6 flex items-center justify-between">
     <p class="text-xs text-muted"><span class="font-bold text-ink"><?= count($events) ?></span> konser ditemukan<?= $city !== '' ? ' di ' . e($city) : '' ?></p>
-    <?php if ($q !== ''): ?><p class="text-xs text-muted">Hasil untuk â€œ<span class="font-semibold text-ink"><?= e($q) ?></span>â€</p><?php endif; ?>
+    <?php if ($q !== ''): ?><p class="text-xs text-muted">Hasil untuk “<span class="font-semibold text-ink"><?= e($q) ?></span>”</p><?php endif; ?>
 </div>
 
 <div class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

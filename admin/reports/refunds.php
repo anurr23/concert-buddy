@@ -81,7 +81,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Refund</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <a href="<?= e(url('admin/transactions/refunds.php')) ?>" class="btn-outline btn-sm self-start"><?= icon('refund', 'h-4 w-4') ?> Kelola refund</a>
 </div>
@@ -89,8 +89,8 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
 <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
     <?php foreach ([
         ['refund', 'Total pengajuan', number_format((int) $stats['total'], 0, ',', '.'), 'bg-brand-100 text-brand-700'],
-        ['check-circle', 'Diproses', number_format((int) $stats['processed_count'], 0, ',', '.') . ' Â· ' . rupiah($stats['processed_amount']), 'bg-emerald-100 text-emerald-700'],
-        ['clock', 'Menunggu', number_format((int) $stats['requested_count'], 0, ',', '.') . ' Â· ' . rupiah($stats['pending_amount']), 'bg-amber-100 text-amber-700'],
+        ['check-circle', 'Diproses', number_format((int) $stats['processed_count'], 0, ',', '.') . ' · ' . rupiah($stats['processed_amount']), 'bg-emerald-100 text-emerald-700'],
+        ['clock', 'Menunggu', number_format((int) $stats['requested_count'], 0, ',', '.') . ' · ' . rupiah($stats['pending_amount']), 'bg-amber-100 text-amber-700'],
         ['x-circle', 'Ditolak', number_format((int) $stats['rejected_count'], 0, ',', '.'), 'bg-rose-100 text-rose-700'],
     ] as $stat): ?>
         <div class="stat-card"><span class="stat-icon <?= e($stat[3]) ?>"><?= icon($stat[0], 'h-5 w-5') ?></span><p class="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-muted"><?= e($stat[1]) ?></p><p class="mt-0.5 text-lg font-bold"><?= e($stat[2]) ?></p></div>

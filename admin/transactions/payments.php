@@ -147,8 +147,8 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <?= status_badge($payment['status']) ?>
                         <span class="badge bg-brand-50 text-brand-800"><?= e($payment['method_name']) ?></span>
                     </div>
-                    <p class="mt-1 text-xs text-muted"><?= e($payment['visitor_name']) ?> Â· <?= e($payment['visitor_phone'] ?: $payment['visitor_email'] ?: '-') ?></p>
-                    <p class="mt-1 text-[10px] text-muted">Ref <?= e($payment['reference']) ?> Â· dibuat <?= e(format_datetime($payment['created_at'])) ?><?= $payment['verifier_name'] ? ' Â· diproses ' . e($payment['verifier_name']) : '' ?></p>
+                    <p class="mt-1 text-xs text-muted"><?= e($payment['visitor_name']) ?> · <?= e($payment['visitor_phone'] ?: $payment['visitor_email'] ?: '-') ?></p>
+                    <p class="mt-1 text-[10px] text-muted">Ref <?= e($payment['reference']) ?> · dibuat <?= e(format_datetime($payment['created_at'])) ?><?= $payment['verifier_name'] ? ' · diproses ' . e($payment['verifier_name']) : '' ?></p>
                     <?php if ($payment['notes']): ?><p class="mt-1 rounded-lg bg-brand-50/60 px-2 py-1 text-[10px] text-muted"><?= nl2br(e($payment['notes'])) ?></p><?php endif; ?>
                 </div>
                 <div class="text-left sm:text-right">

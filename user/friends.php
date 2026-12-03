@@ -116,7 +116,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <div>
         <p class="section-eyebrow">Concert buddies</p>
         <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Teman nonton</h1>
-        <p class="mt-1 text-sm text-muted"><?= count($friends) ?> teman Â· <?= count($incoming) ?> permintaan baru. Cari buddy dengan selera musik yang sama.</p>
+        <p class="mt-1 text-sm text-muted"><?= count($friends) ?> teman · <?= count($incoming) ?> permintaan baru. Cari buddy dengan selera musik yang sama.</p>
     </div>
     <div class="flex gap-2">
         <a href="<?= e(url('user/chat.php')) ?>" class="btn-outline btn-sm"><?= icon('chat', 'h-4 w-4') ?> Buka chat</a>
@@ -137,7 +137,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <?= avatar($request, 'h-12 w-12') ?>
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold"><?= e($request['name']) ?></p>
-                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> Â· <?= e($request['city'] ?: 'Kota belum diisi') ?></p>
+                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> · <?= e($request['city'] ?: 'Kota belum diisi') ?></p>
                     <p class="mt-1 text-[10px] text-muted">Meminta berteman <?= e(format_datetime($request['created_at'])) ?></p>
                 </div>
                 <div class="flex gap-2">
@@ -157,7 +157,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <?= avatar($request, 'h-11 w-11') ?>
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold"><?= e($request['name']) ?></p>
-                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> Â· dikirim <?= e(format_datetime($request['created_at'])) ?></p>
+                    <p class="text-[11px] text-muted">@<?= e($request['username']) ?> · dikirim <?= e(format_datetime($request['created_at'])) ?></p>
                 </div>
                 <span class="badge bg-amber-100 text-amber-700">Menunggu</span>
             </div>
@@ -184,7 +184,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                         <?= avatar($person, 'h-12 w-12') ?>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-bold"><?= e($person['name']) ?></p>
-                            <p class="truncate text-[11px] text-muted">@<?= e($person['username']) ?> Â· <?= e($person['city'] ?: 'Indonesia') ?></p>
+                            <p class="truncate text-[11px] text-muted">@<?= e($person['username']) ?> · <?= e($person['city'] ?: 'Indonesia') ?></p>
                         </div>
                     </div>
                     <p class="mt-3 line-clamp-2 min-h-[32px] text-[11px] leading-relaxed text-muted"><?= e($person['bio'] ?: 'Siap cari teman nonton konser baru.') ?></p>
@@ -212,7 +212,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                     <?= avatar($friend, 'h-12 w-12') ?>
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-sm font-bold"><?= e($friend['name']) ?></p>
-                        <p class="truncate text-[11px] text-muted">@<?= e($friend['username']) ?> Â· <?= e($friend['city'] ?: 'Indonesia') ?></p>
+                        <p class="truncate text-[11px] text-muted">@<?= e($friend['username']) ?> · <?= e($friend['city'] ?: 'Indonesia') ?></p>
                         <p class="mt-1 text-[10px] text-brand-600"><?= (int) $friend['ticket_count'] ?> tiket aktif</p>
                     </div>
                 </div>

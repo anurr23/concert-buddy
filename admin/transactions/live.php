@@ -182,7 +182,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <label class="text-[11px] font-bold uppercase tracking-wide text-muted sm:w-28">Event</label>
     <select name="event" class="input flex-1" data-auto-submit>
         <?php foreach ($events as $option): ?>
-            <option value="<?= (int) $option['id'] ?>" <?= selected($eventId, $option['id']) ?>><?= e($option['title'] . ' Â· ' . $option['venue_name'] . ' Â· ' . format_date($option['start_at'])) ?></option>
+            <option value="<?= (int) $option['id'] ?>" <?= selected($eventId, $option['id']) ?>><?= e($option['title'] . ' · ' . $option['venue_name'] . ' · ' . format_date($option['start_at'])) ?></option>
         <?php endforeach; ?>
         <?php if (!$events): ?><option value="">Belum ada event aktif</option><?php endif; ?>
     </select>
@@ -205,8 +205,8 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                     <?= e($event['venue_name']) ?>, <?= e($event['city']) ?>
                 </p>
                 <h3 class="mt-2 text-2xl font-bold sm:text-3xl"><?= e($event['title']) ?></h3>
-                <p class="mt-1 text-xs text-white/65"><?= e(format_datetime($event['start_at'])) ?> Â· <?= e(status_label($event['status'])) ?></p>
-                <?php if ($event['live_message']): ?><p class="mt-2 rounded-xl bg-white/10 px-3 py-1.5 text-[11px] ring-1 ring-white/15">â€œ<?= e($event['live_message']) ?>â€</p><?php endif; ?>
+                <p class="mt-1 text-xs text-white/65"><?= e(format_datetime($event['start_at'])) ?> · <?= e(status_label($event['status'])) ?></p>
+                <?php if ($event['live_message']): ?><p class="mt-2 rounded-xl bg-white/10 px-3 py-1.5 text-[11px] ring-1 ring-white/15">“<?= e($event['live_message']) ?>”</p><?php endif; ?>
             </div>
             <form method="post" data-ajax-action class="shrink-0">
                 <?= csrf_field() ?>
@@ -243,9 +243,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                 <div>
                     <label class="label" for="current_setlist_id">Lagu yang sedang tampil</label>
                     <select id="current_setlist_id" name="current_setlist_id" class="input">
-                        <option value="">â€” Tidak ada / jeda â€”</option>
+                        <option value="">— Tidak ada / jeda —</option>
                         <?php foreach ($setlist as $song): ?>
-                            <option value="<?= (int) $song['id'] ?>" <?= selected($event['current_setlist_id'], $song['id']) ?>><?= e($song['title']) ?><?= $song['artist'] ? ' Â· ' . e($song['artist']) : '' ?></option>
+                            <option value="<?= (int) $song['id'] ?>" <?= selected($event['current_setlist_id'], $song['id']) ?>><?= e($song['title']) ?><?= $song['artist'] ? ' · ' . e($song['artist']) : '' ?></option>
                         <?php endforeach; ?>
                     </select>
                     <?php if (!$setlist): ?><p class="hint">Setlist belum diisi. <a class="link" href="<?= e(url('admin/master/event.php?event=' . $eventId . '&tab=setlist')) ?>">Tambah lagu</a>.</p><?php endif; ?>
@@ -302,7 +302,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                                 <?= icon($request['request_type'] === 'encore' ? 'repeat' : ($request['request_type'] === 'glowstick' ? 'sparkles' : 'music'), 'h-3.5 w-3.5') ?>
                             </span>
                             <div class="min-w-0 flex-1">
-                                <p class="truncate text-[11px] font-semibold"><?= e($request['user_name']) ?> <span class="font-normal text-muted">Â· <?= e($request['request_type']) ?></span></p>
+                                <p class="truncate text-[11px] font-semibold"><?= e($request['user_name']) ?> <span class="font-normal text-muted">· <?= e($request['request_type']) ?></span></p>
                                 <p class="truncate text-[10px] text-muted"><?= e($request['payload'] ?: 'Tanpa pesan') ?></p>
                             </div>
                             <span class="shrink-0 text-[9px] text-muted"><?= e(date('H:i', strtotime($request['created_at']))) ?></span>
@@ -315,9 +315,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
             <div class="card card-pad bg-brand-50/60">
                 <p class="flex items-center gap-2 text-xs font-bold text-brand-900"><?= icon('info', 'h-4 w-4') ?> Cara kerja live sync</p>
                 <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-brand-800/75">
-                    <li>â€¢ Penonton membuka halaman Live Concert dan menerima pembaruan tiap beberapa detik.</li>
-                    <li>â€¢ Perubahan setlist, volume, vibe, dan glowstick tersimpan di event_live_state.</li>
-                    <li>â€¢ Hentikan live setelah konser selesai agar polling berhenti.</li>
+                    <li>• Penonton membuka halaman Live Concert dan menerima pembaruan tiap beberapa detik.</li>
+                    <li>• Perubahan setlist, volume, vibe, dan glowstick tersimpan di event_live_state.</li>
+                    <li>• Hentikan live setelah konser selesai agar polling berhenti.</li>
                 </ul>
             </div>
         </div>

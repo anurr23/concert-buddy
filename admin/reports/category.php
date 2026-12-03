@@ -78,7 +78,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Tiket per kategori</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
     </div>
 </div>
 
@@ -102,7 +102,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
                         <span class="h-9 w-1.5 rounded-full" style="background:<?= e($category['color']) ?>"></span>
-                        <div><p class="text-sm font-bold"><?= e($category['name']) ?></p><p class="text-[10px] text-muted"><?= e($category['code']) ?> Â· <?= (int) $category['types'] ?> tipe tiket Â· <?= (int) $category['orders'] ?> order</p></div>
+                        <div><p class="text-sm font-bold"><?= e($category['name']) ?></p><p class="text-[10px] text-muted"><?= e($category['code']) ?> · <?= (int) $category['types'] ?> tipe tiket · <?= (int) $category['orders'] ?> order</p></div>
                     </div>
                     <div class="text-right"><p class="text-sm font-bold"><?= number_format((int) $category['qty'], 0, ',', '.') ?></p><p class="text-[10px] text-muted"><?= $percent ?>%</p></div>
                 </div>

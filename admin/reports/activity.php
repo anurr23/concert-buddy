@@ -75,7 +75,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Aktivitas user</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
     </div>
 </div>
 

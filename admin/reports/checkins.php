@@ -102,7 +102,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Check-in</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <a href="<?= e(url('admin/transactions/checkins.php')) ?>" class="btn-outline btn-sm self-start"><?= icon('user-check', 'h-4 w-4') ?> Riwayat check-in</a>
 </div>

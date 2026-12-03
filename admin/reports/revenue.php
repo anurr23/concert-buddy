@@ -86,7 +86,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Pendapatan</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <a href="<?= e(url('admin/reports/sales.php?' . http_build_query(['date_from' => $dateFrom, 'date_to' => $dateTo]))) ?>" class="btn-outline btn-sm self-start"><?= icon('bar-chart', 'h-4 w-4') ?> Laporan penjualan</a>
 </div>
@@ -122,7 +122,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                 <div>
                     <div class="flex items-center justify-between text-xs"><span class="font-semibold"><?= e($label) ?></span><span class="font-bold"><?= rupiah($row['revenue']) ?></span></div>
                     <div class="progress-track mt-1.5"><div class="progress-bar" style="width:<?= $percent ?>%"></div></div>
-                    <p class="mt-1 text-[10px] text-muted"><?= (int) $row['orders'] ?> order Â· <?= (int) $row['tickets'] ?> tiket Â· <?= $percent ?>%</p>
+                    <p class="mt-1 text-[10px] text-muted"><?= (int) $row['orders'] ?> order · <?= (int) $row['tickets'] ?> tiket · <?= $percent ?>%</p>
                 </div>
             <?php endforeach; ?>
         </div>

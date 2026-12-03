@@ -99,7 +99,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
     <div>
         <p class="section-eyebrow">Laporan</p>
         <h2 class="text-xl font-bold sm:text-2xl">Penjualan tiket</h2>
-        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> â€” <?= e(format_date($dateTo)) ?>.</p>
+        <p class="mt-0.5 text-xs text-muted">Periode <?= e(format_date($dateFrom)) ?> — <?= e(format_date($dateTo)) ?>.</p>
     </div>
     <a href="<?= e(url('admin/transactions/history.php?' . http_build_query(['date_from' => $dateFrom, 'date_to' => $dateTo, 'channel' => $channel]))) ?>" class="btn-outline btn-sm self-start"><?= icon('history', 'h-4 w-4') ?> Riwayat transaksi</a>
 </div>
@@ -136,7 +136,7 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
         <tbody>
         <?php foreach ($rows as $row): ?>
             <tr>
-                <td><p class="max-w-[220px] truncate text-xs font-bold"><?= e($row['title']) ?></p><p class="text-[10px] text-muted"><?= e(format_date($row['start_at'])) ?> Â· <?= e($row['venue_name']) ?></p></td>
+                <td><p class="max-w-[220px] truncate text-xs font-bold"><?= e($row['title']) ?></p><p class="text-[10px] text-muted"><?= e(format_date($row['start_at'])) ?> · <?= e($row['venue_name']) ?></p></td>
                 <td><p class="text-xs font-semibold"><?= e($row['type_name']) ?></p><p class="text-[10px] text-muted"><?= rupiah($row['price']) ?></p></td>
                 <td><span class="inline-flex items-center gap-1.5 text-xs"><span class="h-2.5 w-2.5 rounded-full" style="background:<?= e($row['color']) ?>"></span><?= e($row['category_name']) ?></span></td>
                 <td><span class="text-xs font-bold"><?= number_format((int) $row['qty'], 0, ',', '.') ?></span></td>

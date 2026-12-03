@@ -111,9 +111,9 @@ require APP_ROOT . '/includes/layouts/admin_header.php';
                         <?= status_badge($refund['status']) ?>
                         <a href="<?= e(url('admin/transactions/order.php?id=' . (int) $refund['order_id'])) ?>" class="text-[11px] font-bold text-brand-700 hover:underline"><?= e($refund['order_code']) ?></a>
                     </div>
-                    <p class="mt-1 text-xs text-muted"><?= e($refund['visitor_name']) ?> Â· <?= e($refund['visitor_phone'] ?: '-') ?> Â· diajukan <?= e(format_datetime($refund['created_at'])) ?><?= $refund['requester_name'] ? ' oleh ' . e($refund['requester_name']) : '' ?></p>
+                    <p class="mt-1 text-xs text-muted"><?= e($refund['visitor_name']) ?> · <?= e($refund['visitor_phone'] ?: '-') ?> · diajukan <?= e(format_datetime($refund['created_at'])) ?><?= $refund['requester_name'] ? ' oleh ' . e($refund['requester_name']) : '' ?></p>
                     <p class="mt-2 rounded-xl bg-brand-50/60 p-3 text-[11px] leading-relaxed text-muted"><?= nl2br(e($refund['reason'])) ?></p>
-                    <p class="mt-1 text-[10px] text-muted"><?= (int) $refund['used_tickets'] ?> dari <?= (int) $refund['total_tickets'] ?> tiket sudah dipakai<?= $refund['approver_name'] ? ' Â· diproses ' . e($refund['approver_name']) : '' ?></p>
+                    <p class="mt-1 text-[10px] text-muted"><?= (int) $refund['used_tickets'] ?> dari <?= (int) $refund['total_tickets'] ?> tiket sudah dipakai<?= $refund['approver_name'] ? ' · diproses ' . e($refund['approver_name']) : '' ?></p>
                 </div>
                 <div class="shrink-0 lg:w-72">
                     <p class="text-lg font-bold text-brand-800"><?= rupiah($refund['amount']) ?></p>
