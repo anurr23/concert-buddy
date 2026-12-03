@@ -18,12 +18,14 @@ Admin selalu lolos `user_can()` tanpa membaca tabel permission. Operator dibatas
 
 | Fitur | Halaman | Keterangan |
 | --- | --- | --- |
-| Landing page | `index.php` | Hero, pencarian event, event unggulan, fitur, alur pembelian, CTA |
+| Landing page | `index.php` | Hero dengan animasi sorot lampu canvas, pencarian event, event unggulan, fitur, alur pembelian, CTA |
 | Katalog event | `user/search.php` | Cari berdasarkan kata kunci, kategori, tanggal, rentang harga, sorting |
 | Detail event | `user/event.php` | Poster, lineup, venue, harga, kategori, venue map, favorit, tambah ke keranjang |
 | Login | `auth/login.php` | Email/username + password, remember me, akun demo |
 | Registrasi | `auth/register.php` | Nama, username, email, telepon, kota, password |
 | Logout | `auth/logout.php` | Menghapus sesi + audit log |
+
+Landing page memakai canvas 2D di belakang hero: empat sorot lampu panggung yang bergerak pelan, partikel debu naik, dan haze ungu di dasar. Canvas hanya aktif selama hero terlihat, berhenti saat tab tersembunyi, dan menampilkan satu frame statis bila `prefers-reduced-motion: reduce`. Tanpa JavaScript, `bg-mesh` tetap menjadi latar.
 
 ## 3. User
 

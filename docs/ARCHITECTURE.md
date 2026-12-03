@@ -194,6 +194,7 @@ create_order(channel=pos) → pay_order_pos()
   - jQuery + Select2 + locale Indonesia
 - `asset()` menambahkan `?v=filemtime` untuk cache busting.
 - URL aset root-relative agar kompatibel dengan localhost dan tunnel.
+- `assets/js/landing.js` hanya dimuat di `index.php`: canvas 2D sorot lampu + partikel debu, berhenti saat hero offscreen atau tab tersembunyi, dan hormati `prefers-reduced-motion`.
 
 ## 14. Keamanan
 

@@ -62,6 +62,8 @@ $heroPoster = $heroEvent ? poster_url($heroEvent) : null;
 <main>
     <section class="relative overflow-hidden">
         <div class="absolute inset-0 bg-mesh"></div>
+        <canvas id="stageCanvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface/45 via-surface/15 to-surface/65"></div>
         <div class="relative mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:pb-24 lg:pt-20">
             <div class="animate-fade-up">
                 <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-[11px] font-bold text-brand-700 shadow-sm">
@@ -232,5 +234,6 @@ $heroPoster = $heroEvent ? poster_url($heroEvent) : null;
     </div>
 </footer>
 <script src="<?= e(asset('js/app.js')) ?>"></script>
+<script src="<?= e(asset('js/landing.js')) ?>"></script>
 </body>
 </html>

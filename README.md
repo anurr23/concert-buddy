@@ -28,6 +28,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 - **Pengaturan** — identitas situs, ikon aplikasi (favicon/logo/loader), aturan transaksi, matrix role & permission.
 - **Tema sidebar per akun** — solid atau gradasi, warna bebas, kontras otomatis, disimpan di localStorage + tombol reset. Grup menu collapsible dengan header tombol, grup aktif otomatis terbuka.
 - **AJAX sync** — filter dan aksi utama tanpa reload penuh, dengan fallback aman.
+- **Landing hero hidup** — sorot lampu panggung dan partikel debu canvas 2D, ringan, berhenti saat tidak terlihat, dan hormati `prefers-reduced-motion`.
 
 ## 🖼️ Screenshot
 

@@ -8,6 +8,7 @@ Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 
 # JavaScript syntax
 node --check assets/js/app.js
+node --check assets/js/landing.js
 
 # Tailwind build
 npm run build
@@ -18,6 +19,15 @@ php database/seed.php --force
 ```
 
 ## 2. Smoke test per role
+
+### Publik
+
+- [x] Landing hero menampilkan sorot lampu dan partikel debu di belakang konten.
+- [x] Teks hero, form pencarian, dan kartu event tetap terbaca di atas canvas.
+- [x] Animasi berhenti saat hero keluar viewport dan saat tab disembunyikan.
+- [x] `prefers-reduced-motion: reduce` menampilkan satu frame statis tanpa animasi.
+- [x] Tanpa JavaScript, latar `bg-mesh` tetap tampil.
+- [x] Mobile 360px/440px: tidak ada horizontal overflow.
 
 ### Admin
 
