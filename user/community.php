@@ -143,7 +143,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
 </section>
 
-<div class="mt-5 grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
     <div id="messages" class="card overflow-hidden">
         <div class="flex items-center justify-between border-b border-line/70 bg-brand-50/50 px-4 py-3">
             <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('message', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Diskusi komunitas</h2></div>

@@ -118,7 +118,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-pink/25 blur-3xl"></div>
         <div class="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-brand-500/30 blur-3xl"></div>
 
-        <div class="relative grid gap-8 lg:grid-cols-[1fr_260px] lg:items-center">
+        <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-[1fr_260px] lg:items-center">
             <div>
                 <p class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-200">
                     <?= icon('radio', 'h-4 w-4') ?> Sedang diputar
@@ -164,7 +164,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </div>
     </section>
 
-    <div class="mt-5 grid gap-5 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+    <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr] lg:items-start">
         <section class="card overflow-hidden">
             <div class="flex items-center justify-between border-b border-line/70 bg-brand-50/50 px-4 py-3">
                 <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('list', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Setlist</h2></div>

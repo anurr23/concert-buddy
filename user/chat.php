@@ -98,7 +98,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <a href="<?= e(url('user/friends.php?tab=discover')) ?>" class="btn-outline btn-sm self-start"><?= icon('user-plus', 'h-4 w-4') ?> Tambah teman</a>
 </div>
 
-<div class="mt-5 grid gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
     <aside class="card overflow-hidden <?= $withId > 0 ? 'hidden lg:block' : '' ?>">
         <div class="border-b border-line/70 bg-brand-50/50 px-4 py-3">
             <p class="text-xs font-bold text-ink">Percakapan</p>

@@ -102,7 +102,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 
     <details class="mt-3 rounded-xl bg-brand-50/50 px-3 py-2" <?= ($category !== '' || $date !== '' || $minPrice > 0 || $maxPrice > 0) ? 'open' : '' ?>>
         <summary class="flex cursor-pointer items-center gap-2 text-xs font-bold text-brand-800"><?= icon('filter', 'h-3.5 w-3.5') ?> Filter lanjutan</summary>
-        <div class="mt-3 grid gap-3 sm:grid-cols-4">
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
             <div>
                 <label class="label" for="category">Kategori</label>
                 <select id="category" name="category" class="input input-sm">

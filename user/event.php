@@ -83,7 +83,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </a>
 <?php endif; ?>
 
-<section class="mt-4 grid gap-6 lg:grid-cols-[380px_1fr] lg:items-start">
+<section class="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[380px_1fr] lg:items-start">
     <div class="relative overflow-hidden rounded-3xl bg-brand-deep shadow-lift lg:sticky lg:top-24">
         <div class="aspect-[4/5]">
             <?php if ($poster): ?>

@@ -114,7 +114,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <a href="<?= e(url('user/cart.php')) ?>" class="btn-outline btn-sm self-start"><?= icon('arrow-left', 'h-4 w-4') ?> Kembali ke keranjang</a>
 </div>
 
-<form method="post" class="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+<form method="post" class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-start">
     <?= csrf_field() ?>
     <div class="space-y-4">
         <div class="card card-pad">

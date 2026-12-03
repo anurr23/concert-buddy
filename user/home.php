@@ -71,7 +71,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 <?php endif; ?>
 
 <?php if ($nextTicket): ?>
-    <section class="mt-5 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+    <section class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div class="card overflow-hidden">
             <div class="flex items-center justify-between gap-3 border-b border-line/70 bg-brand-50/60 px-5 py-3">
                 <p class="flex items-center gap-2 text-xs font-bold text-brand-800"><?= icon('ticket', 'h-4 w-4') ?> Tiket berikutnya</p>
@@ -115,8 +115,8 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
 </section>
 
-<section class="mt-9 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-    <div>
+<section class="mt-9 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr]">
+    <div class="min-w-0">
         <div class="flex items-end justify-between gap-3">
             <div>
                 <p class="section-eyebrow">Jadwal terdekat</p>
@@ -146,7 +146,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </div>
     </div>
 
-    <div class="space-y-4">
+    <div class="min-w-0 space-y-4">
         <div class="card card-pad">
             <div class="flex items-center justify-between">
                 <p class="text-sm font-bold">Kota populer</p>

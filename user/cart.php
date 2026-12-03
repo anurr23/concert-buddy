@@ -151,7 +151,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     require APP_ROOT . '/includes/partials/empty.php';
     ?>
 <?php else: ?>
-    <div class="mt-5 grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+    <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
         <form method="post" data-ajax-action class="space-y-4">
             <?= csrf_field() ?>
             <input type="hidden" name="_action" value="update">

@@ -105,7 +105,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
 </div>
 
-<div class="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-start">
     <div class="space-y-4">
         <?php if ($pendingPayment && !$retry): ?>
             <div class="card card-pad">

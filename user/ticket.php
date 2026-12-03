@@ -130,7 +130,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
 <?php endif; ?>
 
-<div class="mt-5 grid gap-5 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
     <div class="ticket-stub">
         <div class="relative overflow-hidden p-6 text-white sm:p-7" style="background: linear-gradient(150deg, <?= e($ticket['color']) ?> 0%, #2E1F4A 92%);">
             <?php if ($poster): ?>

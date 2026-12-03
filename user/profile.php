@@ -178,7 +178,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     </div>
 <?php endif; ?>
 
-<div class="mt-5 grid gap-5 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
     <aside class="space-y-4">
         <div class="card overflow-hidden">
             <div class="relative h-28 bg-brand-deep">

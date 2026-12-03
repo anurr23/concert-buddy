@@ -12,6 +12,10 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![User home](screenshots/02-user-home.jpg)
 
+### Home mobile
+
+![Home mobile](screenshots/15-home-mobile.jpg)
+
 ### Detail event
 
 ![Detail event](screenshots/03-event-detail.jpg)

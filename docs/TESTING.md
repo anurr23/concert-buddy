@@ -105,6 +105,8 @@ php database/seed.php --force
 - [x] Modal QR tiket admin.
 - [x] Export CSV terbaca.
 - [x] Akses via host berbeda (simulasi tunnel) tetap memuat CSS/JS.
+- [x] Mobile 360px & 440px: tidak ada horizontal overflow.
+- [x] Home mobile: header, hero, live card, trending, jadwal, bottom nav rapi.
 
 ## 5. AJAX tests
 

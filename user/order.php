@@ -92,7 +92,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <div class="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"><?= icon('x-circle', 'inline h-4 w-4') ?> Pesanan dibatalkan. Stok tiket sudah dikembalikan.</div>
 <?php endif; ?>
 
-<div class="mt-5 grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
     <div class="space-y-4">
         <div class="card card-pad">
             <h2 class="text-sm font-bold">Tiket dalam pesanan</h2>
