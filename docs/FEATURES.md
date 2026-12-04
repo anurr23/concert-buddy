@@ -50,7 +50,7 @@ Landing page memakai canvas 2D di belakang hero: empat sorot lampu panggung yang
 
 ### Venue map 3D
 
-`user/map.php` menampilkan peta zona 2D sebagai default. Tombol **3D** muncul hanya bila browser mendukung WebGL. Mode 3D memakai Three.js lokal (`assets/vendor/three.module.min.js`) dan merender:
+`user/map.php` menampilkan peta zona 2D sebagai default. Kontrol **Tampilan peta** (2D / 3D) berada tepat di bawah judul halaman dan tetap terlihat di kedua mode. Tombol **3D** aktif bila browser mendukung WebGL; bila tidak, tombol tampil nonaktif dengan catatan agar hardware acceleration diaktifkan. Mode 3D memakai Three.js lokal (`assets/vendor/three.module.min.js`) dan merender:
 
 - lantai venue + grid,
 - zona sebagai balok dengan tinggi berbeda menurut `zone_type` (stage paling tinggi),

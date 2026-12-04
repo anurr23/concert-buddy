@@ -91,7 +91,8 @@ php database/seed.php --force
 - [x] Mobile 360px/440px: kartu dan hero cover tidak overflow.
 - [x] Friend request: terima.
 - [x] Live concert: lihat state + request encore.
-- [x] Venue map 2D default tampil; tombol 3D muncul hanya saat WebGL tersedia.
+- [x] Venue map 2D default tampil; kontrol Tampilan peta 2D/3D terlihat di bawah judul.
+- [x] Bila WebGL tidak tersedia, tombol 3D nonaktif dan catatan "butuh WebGL" tampil.
 - [x] Venue map 3D: zona, label, dan kursi berwarna sesuai status tampil; drag/zoom/pinch/keyboard/reset kamera bekerja.
 - [x] Klik zona atau label 3D membuka accordion kursi yang sama dengan 2D.
 - [x] Toggle 2D/3D bolak-balik tanpa error; mobile 360px/440px tanpa overflow, label penting tetap terbaca.

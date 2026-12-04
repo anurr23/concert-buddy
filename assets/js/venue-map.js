@@ -10,12 +10,26 @@
   if (!root || !dataNode || !panel2d || !panel3d) return;
 
   const toggle3d = document.querySelector('[data-map-3d-toggle]');
+  const note3d = document.querySelector('[data-map-3d-note]');
   const loading = root.querySelector('[data-venue-loading]');
   const errorBox = root.querySelector('[data-venue-error]');
   const labelsRoot = root.querySelector('[data-venue-labels]');
   const canvasHost = root.querySelector('[data-venue-canvas]');
   const resetButton = root.querySelector('[data-venue-reset]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const disable3d = (message) => {
+    if (toggle3d) {
+      toggle3d.classList.remove('hidden');
+      toggle3d.disabled = true;
+      toggle3d.classList.add('opacity-50', 'cursor-not-allowed');
+      toggle3d.setAttribute('title', message);
+    }
+    if (note3d) {
+      note3d.textContent = message;
+      note3d.classList.remove('hidden');
+    }
+  };
 
   const supportsWebGL = () => {
     try {
@@ -27,7 +41,7 @@
   };
 
   if (!supportsWebGL()) {
-    toggle3d?.remove();
+    disable3d('Mode 3D butuh WebGL. Aktifkan hardware acceleration di browser.');
     return;
   }
 
@@ -35,12 +49,12 @@
   try {
     data = JSON.parse(dataNode.textContent || '{}');
   } catch (error) {
-    toggle3d?.remove();
+    disable3d('Data peta 3D tidak valid.');
     return;
   }
 
   if (!Array.isArray(data.zones) || !data.zones.length) {
-    toggle3d?.remove();
+    disable3d('Peta 3D belum tersedia untuk event ini.');
     return;
   }
 

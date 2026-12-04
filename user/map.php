@@ -62,18 +62,21 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Venue map</h1>
         <p class="mt-1 text-sm text-muted"><?= e($event['title']) ?> · <?= e($event['venue_name']) ?>, <?= e($event['city']) ?></p>
     </div>
-    <div class="flex flex-wrap items-center gap-2 self-start">
-        <div class="inline-flex rounded-xl border border-line bg-white p-0.5" role="group" aria-label="Mode tampilan peta">
-            <button type="button" class="map-mode-btn" data-map-mode="2d" aria-pressed="true">2D</button>
-            <button type="button" class="map-mode-btn hidden" data-map-mode="3d" data-map-3d-toggle aria-pressed="false">3D</button>
-        </div>
-        <?php if ($event['map_url']): ?>
-            <a href="<?= e($event['map_url']) ?>" target="_blank" rel="noopener" class="btn-outline btn-sm"><?= icon('map-pin', 'h-4 w-4') ?> Buka Google Maps</a>
-        <?php endif; ?>
-    </div>
+    <?php if ($event['map_url']): ?>
+        <a href="<?= e($event['map_url']) ?>" target="_blank" rel="noopener" class="btn-outline btn-sm self-start"><?= icon('map-pin', 'h-4 w-4') ?> Buka Google Maps</a>
+    <?php endif; ?>
 </div>
 
-<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+<div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+    <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Tampilan peta</span>
+    <div class="inline-flex rounded-xl border border-line bg-white p-0.5" role="group" aria-label="Mode tampilan peta">
+        <button type="button" class="map-mode-btn" data-map-mode="2d" aria-pressed="true">2D</button>
+        <button type="button" class="map-mode-btn hidden" data-map-mode="3d" data-map-3d-toggle aria-pressed="false">3D</button>
+    </div>
+    <span class="hidden text-[10px] font-semibold text-rose-600" data-map-3d-note>Mode 3D butuh WebGL. Aktifkan hardware acceleration di browser.</span>
+</div>
+
+<div class="mt-3 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
     <section class="card overflow-hidden" data-map-2d>
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-brand-50/50 px-4 py-3">
             <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('venue', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Peta area</h2></div>
