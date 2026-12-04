@@ -130,14 +130,16 @@ $heroPoster = $heroEvent ? poster_url($heroEvent) : null;
 
     <div class="border-y border-line/70 bg-white/60">
         <div class="mx-auto flex max-w-7xl items-center gap-6 overflow-hidden px-4 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-muted sm:px-6">
-            <span class="shrink-0 text-brand-700">Lineup minggu ini</span>
-            <div class="flex min-w-max animate-marquee items-center gap-8">
-                <?php foreach (['Hindia', 'Bernadya', 'Tulus', 'Nadin Amizah', 'Feast', 'Sheila On 7', 'Raisa', 'Pamungkas'] as $artistName): ?>
-                    <span class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-pink"></span><?= e($artistName) ?></span>
-                <?php endforeach; ?>
-                <?php foreach (['Hindia', 'Bernadya', 'Tulus', 'Nadin Amizah', 'Feast', 'Sheila On 7', 'Raisa', 'Pamungkas'] as $artistName): ?>
-                    <span class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-pink"></span><?= e($artistName) ?></span>
-                <?php endforeach; ?>
+            <span class="relative z-10 shrink-0 text-brand-700">Lineup minggu ini</span>
+            <div class="relative flex-1 overflow-hidden">
+                <div class="flex min-w-max animate-marquee items-center gap-8">
+                    <?php foreach (['Hindia', 'Bernadya', 'Tulus', 'Nadin Amizah', 'Feast', 'Sheila On 7', 'Raisa', 'Pamungkas'] as $artistName): ?>
+                        <span class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-pink"></span><?= e($artistName) ?></span>
+                    <?php endforeach; ?>
+                    <?php foreach (['Hindia', 'Bernadya', 'Tulus', 'Nadin Amizah', 'Feast', 'Sheila On 7', 'Raisa', 'Pamungkas'] as $artistName): ?>
+                        <span class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-pink"></span><?= e($artistName) ?></span>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
     </div>

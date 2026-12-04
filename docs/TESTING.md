@@ -23,6 +23,7 @@ php database/seed.php --force
 ### Publik
 
 - [x] Landing hero menampilkan sorot lampu, bokeh, dan gelombang lampu penonton di belakang konten.
+- [x] Strip lineup: marquee terpotong di container sendiri, tidak menabrak label "Lineup minggu ini" di semua lebar.
 - [x] Pulse 124 BPM membuat beam, haze, dan lampu penonton berdenyut.
 - [x] Teks hero, form pencarian, dan kartu event tetap terbaca di atas canvas.
 - [x] Animasi berhenti saat hero keluar viewport dan saat tab disembunyikan.
