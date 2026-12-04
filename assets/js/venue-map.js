@@ -16,7 +16,7 @@
   const errorBox = root.querySelector('[data-venue-error]');
   const labelsRoot = root.querySelector('[data-venue-labels]');
   const canvasHost = root.querySelector('[data-venue-canvas]');
-  const resetButton = root.querySelector('[data-venue-reset]');
+  const resetButton = panel3d.querySelector('[data-venue-reset]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const showFallback = () => {
