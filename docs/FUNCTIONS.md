@@ -240,7 +240,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `user/community.php` | Diskusi + anggota |
 | `user/chat.php` | Chat + polling |
 | `user/live.php` | Live sync + request |
-| `user/map.php` | Venue map 2D + mode 3D Three.js + kursi |
+| `user/map.php` | Venue map 3D Three.js + fallback 2D + kursi |
 | `user/notifications.php` | Notifikasi |
 | `api/chat.php` | JSON chat |
 | `api/live.php` | JSON live state |
@@ -275,6 +275,6 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Chart | `assets/js/app.js` | Helper Chart.js |
 | AJAX sync | `assets/js/app.js` | Filter/aksi tanpa reload, history, re-init widget |
 | Landing hero | `assets/js/landing.js` | Canvas 2D sorot lampu + bokeh + gelombang lampu penonton, pulse 124 BPM, pause saat offscreen, hormati reduced motion |
-| Venue map 3D | `assets/js/venue-map.js` | Three.js lokal via `import()`, zona extruded, kursi `InstancedMesh`, label HTML, orbit/zoom/pinch/reset, render on-demand, fallback 2D tanpa WebGL |
+| Venue map 3D | `assets/js/venue-map.js` | Three.js lokal via `import()`, zona extruded, kursi `InstancedMesh`, label HTML, orbit/zoom/pinch/reset, render on-demand, 2D fallback bila WebGL/pemuatan gagal |
 | Live polling | `user/live.php` | Polling 5 detik |
 | Chat polling | `user/chat.php` | Polling 4 detik |

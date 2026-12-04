@@ -67,16 +67,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
     <?php endif; ?>
 </div>
 
-<div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-    <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Tampilan peta</span>
-    <div class="inline-flex rounded-xl border border-line bg-white p-0.5" role="group" aria-label="Mode tampilan peta">
-        <button type="button" class="map-mode-btn" data-map-mode="2d" aria-pressed="true">2D</button>
-        <button type="button" class="map-mode-btn hidden" data-map-mode="3d" data-map-3d-toggle aria-pressed="false">3D</button>
-    </div>
-    <span class="hidden text-[10px] font-semibold text-rose-600" data-map-3d-note>Mode 3D butuh WebGL. Aktifkan hardware acceleration di browser.</span>
-</div>
-
-<div class="mt-3 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
     <section class="card overflow-hidden" data-map-2d>
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-brand-50/50 px-4 py-3">
             <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('venue', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Peta area</h2></div>
@@ -114,6 +105,7 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                     <div class="absolute inset-0 flex items-center justify-center text-sm text-white/60">Peta venue belum tersedia.</div>
                 <?php endif; ?>
             </div>
+            <p class="mt-3 hidden rounded-xl bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-700" data-map-fallback-note>Tampilan 3D tidak tersedia di browser ini. Menampilkan peta 2D.</p>
             <p class="mt-3 flex items-center gap-1.5 text-[11px] text-muted"><?= icon('info', 'h-3.5 w-3.5') ?> Ketuk area pada peta untuk melihat detail dan ketersediaan kursi.</p>
         </div>
     </section>

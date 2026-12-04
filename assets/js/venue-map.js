@@ -5,12 +5,10 @@
   const dataNode = document.querySelector('[data-venue-data]');
   const panel2d = document.querySelector('[data-map-2d]');
   const panel3d = document.querySelector('[data-map-3d]');
-  const modeButtons = Array.from(document.querySelectorAll('[data-map-mode]'));
 
   if (!root || !dataNode || !panel2d || !panel3d) return;
 
-  const toggle3d = document.querySelector('[data-map-3d-toggle]');
-  const note3d = document.querySelector('[data-map-3d-note]');
+  const fallbackNote = document.querySelector('[data-map-fallback-note]');
   const loading = root.querySelector('[data-venue-loading]');
   const errorBox = root.querySelector('[data-venue-error]');
   const labelsRoot = root.querySelector('[data-venue-labels]');
@@ -18,17 +16,10 @@
   const resetButton = root.querySelector('[data-venue-reset]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const disable3d = (message) => {
-    if (toggle3d) {
-      toggle3d.classList.remove('hidden');
-      toggle3d.disabled = true;
-      toggle3d.classList.add('opacity-50', 'cursor-not-allowed');
-      toggle3d.setAttribute('title', message);
-    }
-    if (note3d) {
-      note3d.textContent = message;
-      note3d.classList.remove('hidden');
-    }
+  const showFallback = () => {
+    panel3d.classList.add('hidden');
+    panel2d.classList.remove('hidden');
+    fallbackNote?.classList.remove('hidden');
   };
 
   const supportsWebGL = () => {
@@ -41,7 +32,7 @@
   };
 
   if (!supportsWebGL()) {
-    disable3d('Mode 3D butuh WebGL. Aktifkan hardware acceleration di browser.');
+    showFallback();
     return;
   }
 
@@ -49,12 +40,12 @@
   try {
     data = JSON.parse(dataNode.textContent || '{}');
   } catch (error) {
-    disable3d('Data peta 3D tidak valid.');
+    showFallback();
     return;
   }
 
   if (!Array.isArray(data.zones) || !data.zones.length) {
-    disable3d('Peta 3D belum tersedia untuk event ini.');
+    showFallback();
     return;
   }
 
@@ -91,12 +82,6 @@
   let active = false;
   let initialized = false;
   let frame = null;
-
-  const setModeButtons = (mode) => {
-    modeButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', button.dataset.mapMode === mode ? 'true' : 'false');
-    });
-  };
 
   const requestRender = () => {
     if (!initialized || !active || frame !== null) return;
@@ -476,41 +461,25 @@
     }
   };
 
-  const setMode = async (mode) => {
-    if (mode === '3d') {
-      panel3d.classList.remove('hidden');
-      panel2d.classList.add('hidden');
+  const activate3d = async () => {
+    panel3d.classList.remove('hidden');
+    panel2d.classList.add('hidden');
 
-      const ready = await init();
-      if (!ready) {
-        panel3d.classList.add('hidden');
-        panel2d.classList.remove('hidden');
-        setModeButtons('2d');
-        return;
-      }
-
-      active = true;
-      setModeButtons('3d');
-      resize();
-      requestRender();
-      canvas.focus({ preventScroll: true });
+    const ready = await init();
+    if (!ready) {
+      showFallback();
       return;
     }
 
-    active = false;
-    panel3d.classList.add('hidden');
-    panel2d.classList.remove('hidden');
-    setModeButtons('2d');
+    active = true;
+    resize();
+    requestRender();
   };
-
-  modeButtons.forEach((button) => {
-    button.addEventListener('click', () => setMode(button.dataset.mapMode));
-  });
-
-  toggle3d?.classList.remove('hidden');
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(resize).observe(root);
   }
   window.addEventListener('resize', resize);
+
+  activate3d();
 })();

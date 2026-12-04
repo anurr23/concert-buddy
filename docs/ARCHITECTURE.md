@@ -196,7 +196,7 @@ create_order(channel=pos) → pay_order_pos()
 - `asset()` menambahkan `?v=filemtime` untuk cache busting.
 - URL aset root-relative agar kompatibel dengan localhost dan tunnel.
 - `assets/js/landing.js` hanya dimuat di `index.php`: canvas 2D sorot lampu + partikel + bokeh + gelombang lampu penonton dengan pulse 124 BPM, berhenti saat hero offscreen atau tab tersembunyi, dan hormati `prefers-reduced-motion`.
-- `assets/js/venue-map.js` hanya dimuat di `user/map.php`: memuat Three.js secara dinamis via `import()`, membangun scene dari payload JSON zona/kursi, mengatur kamera orbit kustom, dan merender on-demand. Tampilan 2D tetap default dan tombol 3D disembunyikan bila WebGL tidak tersedia.
+- `assets/js/venue-map.js` hanya dimuat di `user/map.php`: memuat Three.js secara dinamis via `import()`, membangun scene dari payload JSON zona/kursi, mengatur kamera orbit kustom, dan merender on-demand. Peta 3D langsung aktif; peta 2D hanya menjadi fallback bila WebGL tidak tersedia atau pemuatan gagal.
 
 ## 14. Keamanan
 
