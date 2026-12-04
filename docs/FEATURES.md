@@ -25,7 +25,7 @@ Admin selalu lolos `user_can()` tanpa membaca tabel permission. Operator dibatas
 | Registrasi | `auth/register.php` | Nama, username, email, telepon, kota, password |
 | Logout | `auth/logout.php` | Menghapus sesi + audit log |
 
-Landing page memakai canvas 2D di belakang hero: empat sorot lampu panggung yang bergerak pelan, partikel debu naik, dan haze ungu di dasar. Canvas hanya aktif selama hero terlihat, berhenti saat tab tersembunyi, dan menampilkan satu frame statis bila `prefers-reduced-motion: reduce`. Tanpa JavaScript, `bg-mesh` tetap menjadi latar.
+Landing page memakai canvas 2D di belakang hero: empat sorot lampu panggung yang menyapu lebar, partikel debu naik, bokeh besar melayang, dan gelombang lampu penonton di dasar hero. Semua berdenyut mengikuti pulse 124 BPM. Canvas hanya aktif selama hero terlihat, berhenti saat tab tersembunyi, dan menampilkan satu frame statis bila `prefers-reduced-motion: reduce`. Tanpa JavaScript, `bg-mesh` tetap menjadi latar.
 
 ## 3. User
 

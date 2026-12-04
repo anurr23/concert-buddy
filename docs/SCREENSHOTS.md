@@ -6,7 +6,7 @@ Screenshot diambil dari data demo bawaan (`seed.php --force`).
 
 ![Landing page](screenshots/01-landing.jpg)
 
-Hero memakai canvas 2D: sorot lampu panggung bergerak pelan, partikel debu, dan haze ungu. Animasi berhenti saat hero keluar viewport atau tab disembunyikan, dan tampil statis bila pengguna memilih `prefers-reduced-motion`.
+Hero memakai canvas 2D: sorot lampu panggung menyapu lebar, partikel debu, bokeh, dan gelombang lampu penonton, semua berdenyut mengikuti pulse 124 BPM. Animasi berhenti saat hero keluar viewport atau tab disembunyikan, dan tampil statis bila pengguna memilih `prefers-reduced-motion`.
 
 ## User
 

@@ -22,7 +22,8 @@ php database/seed.php --force
 
 ### Publik
 
-- [x] Landing hero menampilkan sorot lampu dan partikel debu di belakang konten.
+- [x] Landing hero menampilkan sorot lampu, bokeh, dan gelombang lampu penonton di belakang konten.
+- [x] Pulse 124 BPM membuat beam, haze, dan lampu penonton berdenyut.
 - [x] Teks hero, form pencarian, dan kartu event tetap terbaca di atas canvas.
 - [x] Animasi berhenti saat hero keluar viewport dan saat tab disembunyikan.
 - [x] `prefers-reduced-motion: reduce` menampilkan satu frame statis tanpa animasi.

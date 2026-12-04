@@ -274,6 +274,6 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Auto-grow textarea | `assets/js/app.js` | Chat input |
 | Chart | `assets/js/app.js` | Helper Chart.js |
 | AJAX sync | `assets/js/app.js` | Filter/aksi tanpa reload, history, re-init widget |
-| Landing hero | `assets/js/landing.js` | Canvas 2D sorot lampu + partikel debu, pause saat offscreen, hormati reduced motion |
+| Landing hero | `assets/js/landing.js` | Canvas 2D sorot lampu + bokeh + gelombang lampu penonton, pulse 124 BPM, pause saat offscreen, hormati reduced motion |
 | Live polling | `user/live.php` | Polling 5 detik |
 | Chat polling | `user/chat.php` | Polling 4 detik |
