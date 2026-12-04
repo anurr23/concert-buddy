@@ -28,29 +28,7 @@ foreach ($seatRows as $seat) {
 
 $meetupZones = array_values(array_filter($zones, fn ($zone) => $zone['zone_type'] === 'meetup'));
 
-$seatStatus = ['available' => 0, 'held' => 1, 'sold' => 2, 'blocked' => 3];
-$seatPayload = [];
-foreach ($seatRows as $seat) {
-    $seatPayload[(int) $seat['zone_id']][] = [
-        (string) $seat['row_label'],
-        (string) $seat['seat_number'],
-        $seatStatus[$seat['status']] ?? 0,
-    ];
-}
-
-$venue3d = [
-    'zones' => array_map(static fn (array $zone): array => [
-        'id' => (int) $zone['id'],
-        'name' => $zone['name'],
-        'type' => $zone['zone_type'],
-        'color' => $zone['color'],
-        'x' => (float) $zone['x_percent'],
-        'y' => (float) $zone['y_percent'],
-        'w' => (float) $zone['width_percent'],
-        'h' => (float) $zone['height_percent'],
-    ], $zones),
-    'seats' => (object) $seatPayload,
-];
+$venue3d = venue_3d_payload($zones, $seatRows);
 
 $pageTitle = 'Venue Map';
 $active = 'tickets';

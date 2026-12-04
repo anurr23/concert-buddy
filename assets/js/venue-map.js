@@ -1,12 +1,15 @@
 (() => {
   'use strict';
 
+  const initVenueMap = () => {
   const root = document.querySelector('[data-venue-3d]');
   const dataNode = document.querySelector('[data-venue-data]');
   const panel2d = document.querySelector('[data-map-2d]');
   const panel3d = document.querySelector('[data-map-3d]');
 
   if (!root || !dataNode || !panel2d || !panel3d) return;
+  if (root.dataset.venueReady === '1') return;
+  root.dataset.venueReady = '1';
 
   const fallbackNote = document.querySelector('[data-map-fallback-note]');
   const loading = root.querySelector('[data-venue-loading]');
@@ -482,4 +485,8 @@
   window.addEventListener('resize', resize);
 
   activate3d();
+  };
+
+  window.cbVenueMap = initVenueMap;
+  initVenueMap();
 })();

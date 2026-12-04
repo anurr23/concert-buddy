@@ -40,6 +40,14 @@ Hero memakai canvas 2D: sorot lampu panggung menyapu lebar, partikel debu, bokeh
 
 Peta zona dirender dengan Three.js lokal dan langsung tampil sebagai view utama. Zona menjadi balok dengan tinggi berbeda, kursi reserved tampil sebagai blok warna sesuai status, dan label HTML mengikuti posisi zona. Bila WebGL tidak tersedia, peta 2D otomatis dipakai sebagai fallback.
 
+Preview venue map pada detail event juga memakai renderer yang sama:
+
+![Preview venue map 3D di detail event](screenshots/24-event-venue-preview-3d.jpg)
+
+Preview peta di editor zona admin juga 3D; form koordinat persen tetap menjadi cara mengedit:
+
+![Preview venue map 3D di editor zona admin](screenshots/25-admin-venue-preview-3d.jpg)
+
 ### Chat
 
 ![Chat](screenshots/13-chat.jpg)

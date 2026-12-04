@@ -92,9 +92,11 @@ php database/seed.php --force
 - [x] Friend request: terima.
 - [x] Live concert: lihat state + request encore.
 - [x] Venue map langsung menampilkan peta 3D; tidak ada toggle 2D/3D.
-- [x] Bila WebGL tidak tersedia atau pemuatan gagal, peta 2D tampil dengan catatan fallback.
+- [x] Preview venue map di `user/event.php` dan `admin/master/event.php?tab=zones` juga tampil 3D dengan kontrol kamera + reset.
+- [x] Bila WebGL tidak tersedia atau pemuatan gagal, peta 2D tampil dengan catatan fallback di semua lokasi.
 - [x] Venue map 3D: zona, label, dan kursi berwarna sesuai status tampil; drag/zoom/pinch/keyboard/reset kamera bekerja.
-- [x] Klik zona atau label 3D membuka accordion kursi.
+- [x] Klik zona atau label 3D membuka accordion kursi (bila accordion tersedia).
+- [x] Setelah aksi AJAX yang mengganti `<main>` (favorit, simpan zona), peta 3D ter-init ulang lewat `window.cbVenueMap()`.
 - [x] Mobile 360px/440px tanpa overflow, label penting tetap terbaca.
 - [x] Venue map, favorit, notifikasi, profil.
 

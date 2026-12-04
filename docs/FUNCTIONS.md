@@ -184,6 +184,7 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | `friendship_status(int $viewerId, int $targetId): ?array` | Relasi pertemanan dua arah. |
 | `friend_ids(int $userId): array` | ID teman accepted. |
 | `events_query(string $where = '', array $params = [], string $order = 'e.start_at ASC', int $limit = 50): array` | Query event + venue + harga min/max + sold/quota + lineup. |
+| `venue_3d_payload(array $zones, array $seatRows = []): array` | Payload JSON peta 3D dari zona persen + kursi reserved; dipakai `user/map.php`, `user/event.php`, dan `admin/master/event.php`. |
 | `admin_nav(): array` | Menu admin sesuai role. |
 
 ## 8. `models/`
@@ -275,6 +276,6 @@ Dokumen ini mendata seluruh function PHP yang dipakai aplikasi. Halaman (control
 | Chart | `assets/js/app.js` | Helper Chart.js |
 | AJAX sync | `assets/js/app.js` | Filter/aksi tanpa reload, history, re-init widget |
 | Landing hero | `assets/js/landing.js` | Canvas 2D sorot lampu + bokeh + gelombang lampu penonton, pulse 124 BPM, pause saat offscreen, hormati reduced motion |
-| Venue map 3D | `assets/js/venue-map.js` | Three.js lokal via `import()`, zona extruded, kursi `InstancedMesh`, label HTML, orbit/zoom/pinch/reset, render on-demand, 2D fallback bila WebGL/pemuatan gagal |
+| Venue map 3D | `assets/js/venue-map.js` | Three.js lokal via `import()`, zona extruded, kursi `InstancedMesh`, label HTML, orbit/zoom/pinch/reset, render on-demand, 2D fallback bila WebGL/pemuatan gagal; dipakai di `user/map.php`, `user/event.php`, dan `admin/master/event.php?tab=zones` |
 | Live polling | `user/live.php` | Polling 5 detik |
 | Chat polling | `user/chat.php` | Polling 4 detik |

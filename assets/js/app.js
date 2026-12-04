@@ -644,6 +644,7 @@
     initReveal();
     $$('[data-qr]').forEach(renderQr);
     $$('[data-barcode]').forEach(renderBarcode);
+    if (typeof window.cbVenueMap === 'function') window.cbVenueMap();
   };
 
   const setAjaxLoading = (loading) => {

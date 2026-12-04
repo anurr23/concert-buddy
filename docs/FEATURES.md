@@ -20,7 +20,7 @@ Admin selalu lolos `user_can()` tanpa membaca tabel permission. Operator dibatas
 | --- | --- | --- |
 | Landing page | `index.php` | Hero dengan animasi sorot lampu canvas, pencarian event, event unggulan, fitur, alur pembelian, CTA |
 | Katalog event | `user/search.php` | Cari berdasarkan kata kunci, kategori, tanggal, rentang harga, sorting |
-| Detail event | `user/event.php` | Poster, lineup, venue, harga, kategori, venue map, favorit, tambah ke keranjang |
+| Detail event | `user/event.php` | Poster, lineup, venue, harga, kategori, preview venue map 3D, favorit, tambah ke keranjang |
 | Login | `auth/login.php` | Email/username + password, remember me, akun demo |
 | Registrasi | `auth/register.php` | Nama, username, email, telepon, kota, password |
 | Logout | `auth/logout.php` | Menghapus sesi + audit log |
@@ -58,6 +58,14 @@ Landing page memakai canvas 2D di belakang hero: empat sorot lampu panggung yang
 - label zona HTML yang diproyeksikan ke layar, di-clamp agar tidak keluar peta, dan diberi collision avoidance.
 
 Kamera bisa diputar dengan drag, di-zoom dengan scroll/pinch, digeser dengan tombol panah saat canvas fokus, dan dikembalikan lewat **Reset kamera**. Klik zona atau label membuka accordion kursi yang sama. Render hanya berjalan saat ada perubahan kamera/ukuran/selection (on-demand), bukan animasi terus-menerus. Bila WebGL tidak tersedia, pemuatan Three.js gagal, atau data zona kosong, halaman otomatis menampilkan peta 2D dengan catatan bahwa tampilan 3D tidak tersedia.
+
+Payload 3D dibangun oleh helper bersama `venue_3d_payload()` sehingga semua preview venue map memakai renderer yang sama:
+
+- `user/map.php` — peta utama + accordion kursi.
+- `user/event.php` — preview venue map pada detail event, langsung 3D dengan tombol **Reset kamera**.
+- `admin/master/event.php?tab=zones` — preview peta pada editor zona, langsung 3D; form koordinat persen tetap menjadi cara mengedit zona.
+
+Preview di `user/event.php` dan admin memakai fallback 2D yang sama. Setelah aksi AJAX (misalnya favorit atau simpan zona) yang mengganti `<main>`, `window.cbVenueMap()` dipanggil ulang oleh `assets/js/app.js` agar peta 3D ter-init kembali dengan data terbaru.
 
 ### Aturan pembelian online
 

@@ -60,6 +60,9 @@ if (is_post()) {
 $artists = $eventModel->lineup((int) $event['id']);
 $types = event_ticket_types((int) $event['id']);
 $zones = $eventModel->zones((int) $event['id']);
+$seatRows = $eventModel->seatRows((int) $event['id']);
+$venue3d = venue_3d_payload($zones, $seatRows);
+$venueJson = json_encode($venue3d, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 $isFavorite = $eventModel->isFavorite($userId, (int) $event['id']);
 $live = $eventModel->liveState((int) $event['id']);
 
@@ -214,18 +217,36 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         </div>
 
         <?php if ($zones): ?>
+            <script type="application/json" data-venue-data><?= $venueJson ?></script>
             <div class="mt-6 card card-pad">
                 <div class="flex items-center justify-between">
                     <div><p class="section-eyebrow">Venue map</p><h2 class="text-base font-bold">Lihat area & titik kumpul</h2></div>
                     <a href="<?= e(url('user/map.php?event=' . (int) $event['id'])) ?>" class="text-xs font-bold text-brand-700 hover:underline">Perbesar</a>
                 </div>
-                <div class="relative mt-3 aspect-[16/9] overflow-hidden rounded-2xl bg-[#241536] bg-grid">
-                    <?php foreach ($zones as $zone): ?>
-                        <div class="absolute flex items-center justify-center overflow-hidden rounded-lg border border-white/20 p-1 text-center text-[7px] font-bold text-white sm:text-[9px]"
-                             style="left: <?= (float) $zone['x_percent'] ?>%; top: <?= (float) $zone['y_percent'] ?>%; width: <?= (float) $zone['width_percent'] ?>%; height: <?= (float) $zone['height_percent'] ?>%; background: <?= e($zone['color']) ?>CC;">
-                            <?= e($zone['name']) ?>
-                        </div>
-                    <?php endforeach; ?>
+                <div class="mt-3" data-map-2d>
+                    <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#241536] bg-grid">
+                        <?php foreach ($zones as $zone): ?>
+                            <div class="absolute flex items-center justify-center overflow-hidden rounded-lg border border-white/20 p-1 text-center text-[7px] font-bold text-white sm:text-[9px]"
+                                 style="left: <?= (float) $zone['x_percent'] ?>%; top: <?= (float) $zone['y_percent'] ?>%; width: <?= (float) $zone['width_percent'] ?>%; height: <?= (float) $zone['height_percent'] ?>%; background: <?= e($zone['color']) ?>CC;">
+                                <?= e($zone['name']) ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="mt-2 hidden rounded-xl bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-700" data-map-fallback-note>Tampilan 3D tidak tersedia di browser ini. Menampilkan peta 2D.</p>
+                </div>
+                <div class="mt-3 hidden" data-map-3d>
+                    <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#140b24] ring-1 ring-brand-900/10"
+                         data-venue-3d
+                         data-three-url="<?= e(asset('vendor/three.module.min.js')) ?>">
+                        <div class="absolute inset-0" data-venue-canvas></div>
+                        <div class="pointer-events-none absolute inset-0 z-10" data-venue-labels></div>
+                        <div class="absolute inset-0 z-20 grid place-items-center bg-[#140b24]/80 px-4 text-center text-xs font-semibold text-white/80" data-venue-loading>Memuat peta 3D...</div>
+                        <div class="absolute inset-0 z-20 place-items-center bg-[#140b24]/90 px-4 text-center text-xs font-semibold text-white/80" style="display: none;" data-venue-error>Peta 3D tidak dapat dimuat. Gunakan tampilan 2D.</div>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between gap-2">
+                        <p class="text-[10px] text-muted">Seret untuk memutar, scroll atau pinch untuk zoom.</p>
+                        <button type="button" class="btn-outline btn-sm shrink-0" data-venue-reset><?= icon('refresh', 'h-3.5 w-3.5') ?> Reset kamera</button>
+                    </div>
                 </div>
                 <div class="mt-3 flex flex-wrap gap-3 text-[10px] text-muted">
                     <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-pink"></span> Meetup point</span>
@@ -259,7 +280,9 @@ if ($related):
 </section>
 <?php endif; ?>
 <?php
-$extraScripts = <<<'HTML'
+$venueScript = e(asset('js/venue-map.js'));
+$venueMarkup = $zones ? '<script src="' . $venueScript . '"></script>' : '';
+$extraScripts = <<<HTML
 <script>
 document.querySelectorAll('[data-share-event]').forEach((button) => {
   button.addEventListener('click', async () => {
@@ -271,6 +294,7 @@ document.querySelectorAll('[data-share-event]').forEach((button) => {
   });
 });
 </script>
+{$venueMarkup}
 HTML;
 require APP_ROOT . '/includes/layouts/user_footer.php';
 ?>

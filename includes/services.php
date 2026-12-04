@@ -957,6 +957,39 @@ function events_query(string $where = '', array $params = [], string $order = 'e
     return $stmt->fetchAll();
 }
 
+/**
+ * Build the JSON payload consumed by assets/js/venue-map.js from percent-based
+ * zones and reserved seats. Shared by the public venue map, the event preview,
+ * and the admin zone preview so all venue maps render identically.
+ */
+function venue_3d_payload(array $zones, array $seatRows = []): array
+{
+    $seatStatus = ['available' => 0, 'held' => 1, 'sold' => 2, 'blocked' => 3];
+    $seatPayload = [];
+
+    foreach ($seatRows as $seat) {
+        $seatPayload[(int) $seat['zone_id']][] = [
+            (string) $seat['row_label'],
+            (string) $seat['seat_number'],
+            $seatStatus[$seat['status']] ?? 0,
+        ];
+    }
+
+    return [
+        'zones' => array_map(static fn (array $zone): array => [
+            'id' => (int) $zone['id'],
+            'name' => $zone['name'],
+            'type' => $zone['zone_type'],
+            'color' => $zone['color'] ?: '#9B51D0',
+            'x' => (float) $zone['x_percent'],
+            'y' => (float) $zone['y_percent'],
+            'w' => (float) $zone['width_percent'],
+            'h' => (float) $zone['height_percent'],
+        ], $zones),
+        'seats' => (object) $seatPayload,
+    ];
+}
+
 function admin_nav(): array
 {
     $role = user_role();
