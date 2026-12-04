@@ -27,6 +27,31 @@ foreach ($seatRows as $seat) {
 }
 
 $meetupZones = array_values(array_filter($zones, fn ($zone) => $zone['zone_type'] === 'meetup'));
+
+$seatStatus = ['available' => 0, 'held' => 1, 'sold' => 2, 'blocked' => 3];
+$seatPayload = [];
+foreach ($seatRows as $seat) {
+    $seatPayload[(int) $seat['zone_id']][] = [
+        (string) $seat['row_label'],
+        (string) $seat['seat_number'],
+        $seatStatus[$seat['status']] ?? 0,
+    ];
+}
+
+$venue3d = [
+    'zones' => array_map(static fn (array $zone): array => [
+        'id' => (int) $zone['id'],
+        'name' => $zone['name'],
+        'type' => $zone['zone_type'],
+        'color' => $zone['color'],
+        'x' => (float) $zone['x_percent'],
+        'y' => (float) $zone['y_percent'],
+        'w' => (float) $zone['width_percent'],
+        'h' => (float) $zone['height_percent'],
+    ], $zones),
+    'seats' => (object) $seatPayload,
+];
+
 $pageTitle = 'Venue Map';
 $active = 'tickets';
 require APP_ROOT . '/includes/layouts/user_header.php';
@@ -37,13 +62,19 @@ require APP_ROOT . '/includes/layouts/user_header.php';
         <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Venue map</h1>
         <p class="mt-1 text-sm text-muted"><?= e($event['title']) ?> · <?= e($event['venue_name']) ?>, <?= e($event['city']) ?></p>
     </div>
-    <?php if ($event['map_url']): ?>
-        <a href="<?= e($event['map_url']) ?>" target="_blank" rel="noopener" class="btn-outline btn-sm self-start"><?= icon('map-pin', 'h-4 w-4') ?> Buka Google Maps</a>
-    <?php endif; ?>
+    <div class="flex flex-wrap items-center gap-2 self-start">
+        <div class="inline-flex rounded-xl border border-line bg-white p-0.5" role="group" aria-label="Mode tampilan peta">
+            <button type="button" class="map-mode-btn" data-map-mode="2d" aria-pressed="true">2D</button>
+            <button type="button" class="map-mode-btn hidden" data-map-mode="3d" data-map-3d-toggle aria-pressed="false">3D</button>
+        </div>
+        <?php if ($event['map_url']): ?>
+            <a href="<?= e($event['map_url']) ?>" target="_blank" rel="noopener" class="btn-outline btn-sm"><?= icon('map-pin', 'h-4 w-4') ?> Buka Google Maps</a>
+        <?php endif; ?>
+    </div>
 </div>
 
 <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
-    <section class="card overflow-hidden">
+    <section class="card overflow-hidden" data-map-2d>
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-brand-50/50 px-4 py-3">
             <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('venue', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Peta area</h2></div>
             <div class="flex flex-wrap gap-2 text-[9px] font-semibold text-muted">
@@ -81,6 +112,24 @@ require APP_ROOT . '/includes/layouts/user_header.php';
                 <?php endif; ?>
             </div>
             <p class="mt-3 flex items-center gap-1.5 text-[11px] text-muted"><?= icon('info', 'h-3.5 w-3.5') ?> Ketuk area pada peta untuk melihat detail dan ketersediaan kursi.</p>
+        </div>
+    </section>
+
+    <section class="card hidden overflow-hidden" data-map-3d>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-brand-50/50 px-4 py-3">
+            <div class="flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><?= icon('venue', 'h-4 w-4') ?></span><h2 class="text-sm font-bold">Peta 3D</h2></div>
+            <button type="button" class="btn-outline btn-sm" data-venue-reset><?= icon('refresh', 'h-3.5 w-3.5') ?> Reset kamera</button>
+        </div>
+        <div class="p-4">
+            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#140b24] ring-1 ring-brand-900/10"
+                 data-venue-3d
+                 data-three-url="<?= e(asset('vendor/three.module.min.js')) ?>">
+                <div class="absolute inset-0" data-venue-canvas></div>
+                <div class="pointer-events-none absolute inset-0 z-10" data-venue-labels></div>
+                <div class="absolute inset-0 z-20 grid place-items-center bg-[#140b24]/80 px-4 text-center text-xs font-semibold text-white/80" data-venue-loading>Memuat peta 3D...</div>
+                <div class="absolute inset-0 z-20 place-items-center bg-[#140b24]/90 px-4 text-center text-xs font-semibold text-white/80" style="display: none;" data-venue-error>Peta 3D tidak dapat dimuat. Gunakan tampilan 2D.</div>
+            </div>
+            <p class="mt-3 flex items-center gap-1.5 text-[11px] text-muted"><?= icon('info', 'h-3.5 w-3.5') ?> Seret untuk memutar, scroll atau pinch untuk zoom. Ketuk area untuk melihat kursi.</p>
         </div>
     </section>
 
@@ -173,7 +222,10 @@ require APP_ROOT . '/includes/layouts/user_header.php';
 <?php endif; ?>
 
 <?php
-$extraScripts = <<<'HTML'
+$venueJson = json_encode($venue3d, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+$venueScript = e(asset('js/venue-map.js'));
+$extraScripts = <<<HTML
+<script type="application/json" data-venue-data>{$venueJson}</script>
 <script>
 document.querySelectorAll('[data-zone-toggle]').forEach((button) => {
   button.addEventListener('click', () => {
@@ -192,6 +244,7 @@ document.querySelectorAll('[data-zone-target]').forEach((button) => {
   });
 });
 </script>
+<script src="{$venueScript}"></script>
 HTML;
 require APP_ROOT . '/includes/layouts/user_footer.php';
 ?>

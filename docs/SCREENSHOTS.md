@@ -34,6 +34,12 @@ Hero memakai canvas 2D: sorot lampu panggung menyapu lebar, partikel debu, bokeh
 
 ![E-ticket](screenshots/12-eticket.jpg)
 
+### Venue map 3D
+
+![Venue map 3D](screenshots/23-venue-map-3d.jpg)
+
+Peta zona dirender dengan Three.js lokal. Zona menjadi balok dengan tinggi berbeda, kursi reserved tampil sebagai blok warna sesuai status, dan label HTML mengikuti posisi zona. Tampilan 2D tetap menjadi default.
+
 ### Chat
 
 ![Chat](screenshots/13-chat.jpg)

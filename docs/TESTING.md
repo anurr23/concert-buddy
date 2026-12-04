@@ -9,6 +9,7 @@ Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 # JavaScript syntax
 node --check assets/js/app.js
 node --check assets/js/landing.js
+node --check assets/js/venue-map.js
 
 # Tailwind build
 npm run build
@@ -90,6 +91,10 @@ php database/seed.php --force
 - [x] Mobile 360px/440px: kartu dan hero cover tidak overflow.
 - [x] Friend request: terima.
 - [x] Live concert: lihat state + request encore.
+- [x] Venue map 2D default tampil; tombol 3D muncul hanya saat WebGL tersedia.
+- [x] Venue map 3D: zona, label, dan kursi berwarna sesuai status tampil; drag/zoom/pinch/keyboard/reset kamera bekerja.
+- [x] Klik zona atau label 3D membuka accordion kursi yang sama dengan 2D.
+- [x] Toggle 2D/3D bolak-balik tanpa error; mobile 360px/440px tanpa overflow, label penting tetap terbaca.
 - [x] Venue map, favorit, notifikasi, profil.
 
 ## 3. Business rule tests

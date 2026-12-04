@@ -84,6 +84,26 @@
     @apply h-10 w-10 shrink-0 p-0;
   }
 
+  .map-mode-btn {
+    @apply rounded-lg px-3 py-1.5 text-xs font-bold text-muted transition;
+  }
+
+  .map-mode-btn:hover:not([aria-pressed="true"]) {
+    @apply text-brand-700;
+  }
+
+  .map-mode-btn[aria-pressed="true"] {
+    @apply bg-brand-gradient text-white shadow-sm;
+  }
+
+  .venue-3d-label {
+    @apply pointer-events-auto absolute left-0 top-0 cursor-pointer whitespace-nowrap rounded-full border border-white/20 bg-ink/75 px-1.5 py-0.5 text-[8px] font-bold text-white shadow-sm backdrop-blur transition sm:px-2 sm:text-[9px];
+  }
+
+  .venue-3d-label[data-active="true"] {
+    @apply border-pink/60 bg-pink;
+  }
+
   .card {
     @apply rounded-2xl border border-line/80 bg-white shadow-card;
   }

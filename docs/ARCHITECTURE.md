@@ -192,9 +192,11 @@ create_order(channel=pos) → pay_order_pos()
   - JsBarcode
   - Flatpickr + locale Indonesia
   - jQuery + Select2 + locale Indonesia
+  - Three.js `0.160.0` (`three.module.min.js`) untuk venue map 3D
 - `asset()` menambahkan `?v=filemtime` untuk cache busting.
 - URL aset root-relative agar kompatibel dengan localhost dan tunnel.
 - `assets/js/landing.js` hanya dimuat di `index.php`: canvas 2D sorot lampu + partikel + bokeh + gelombang lampu penonton dengan pulse 124 BPM, berhenti saat hero offscreen atau tab tersembunyi, dan hormati `prefers-reduced-motion`.
+- `assets/js/venue-map.js` hanya dimuat di `user/map.php`: memuat Three.js secara dinamis via `import()`, membangun scene dari payload JSON zona/kursi, mengatur kamera orbit kustom, dan merender on-demand. Tampilan 2D tetap default dan tombol 3D disembunyikan bila WebGL tidak tersedia.
 
 ## 14. Keamanan
 

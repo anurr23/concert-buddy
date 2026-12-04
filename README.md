@@ -21,7 +21,7 @@ Dibangun dengan **PHP native + MySQL PDO + Tailwind CSS**, tanpa framework PHP. 
 - **E-ticket** — QR unik per tiket, barcode, status valid/used/refunded, share ke teman.
 - **Gate & check-in** — scan kamera/manual, anti double-scan, audit semua percobaan.
 - **Refund** — pengajuan user, persetujuan admin, stok & kursi kembali.
-- **Venue map** — zona stage/gate/meetup/fasilitas + reserved seat.
+- **Venue map** — zona stage/gate/meetup/fasilitas + reserved seat, dengan tampilan 2D dan mode 3D Three.js yang bisa diputar.
 - **Live concert** — setlist aktif, volume, vibe, glowstick, pesan operator, request penonton.
 - **Sosial** — teman, komunitas dengan cover + tab mobile Diskusi/Info, chat polling, notifikasi, favorit.
 - **Laporan lengkap** — penjualan, pendapatan, kategori, event, pembayaran, refund, check-in, tiket belum dipakai, audit aktivitas.

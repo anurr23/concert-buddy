@@ -45,8 +45,19 @@ Landing page memakai canvas 2D di belakang hero: empat sorot lampu panggung yang
 | Detail komunitas | `user/community.php` | Cover, diskusi, tab mobile Diskusi/Info, anggota, event terkait, kelola cover owner, keluar komunitas |
 | Chat | `user/chat.php` | Percakapan dengan teman, polling 4 detik, kirim tiket |
 | Live concert | `user/live.php` | Lagu aktif, progress, setlist, request encore/glowstick/lagu, glowstick sync |
-| Venue map | `user/map.php` | Zona venue, stage, gate, meetup point, ketersediaan kursi |
+| Venue map | `user/map.php` | Zona venue, stage, gate, meetup point, ketersediaan kursi, toggle tampilan 2D/3D Three.js |
 | Notifikasi | `user/notifications.php` | Filter semua/belum dibaca, tandai dibaca, hapus |
+
+### Venue map 3D
+
+`user/map.php` menampilkan peta zona 2D sebagai default. Tombol **3D** muncul hanya bila browser mendukung WebGL. Mode 3D memakai Three.js lokal (`assets/vendor/three.module.min.js`) dan merender:
+
+- lantai venue + grid,
+- zona sebagai balok dengan tinggi berbeda menurut `zone_type` (stage paling tinggi),
+- kursi reserved sebagai `InstancedMesh` berwarna sesuai status (tersedia/ditahan/terjual/diblokir),
+- label zona HTML yang diproyeksikan ke layar, di-clamp agar tidak keluar peta, dan diberi collision avoidance.
+
+Kamera bisa diputar dengan drag, di-zoom dengan scroll/pinch, digeser dengan tombol panah saat canvas fokus, dan dikembalikan lewat **Reset kamera**. Klik zona atau label membuka accordion kursi yang sama dengan tampilan 2D. Render hanya berjalan saat ada perubahan kamera/ukuran/selection (on-demand), bukan animasi terus-menerus. Bila WebGL tidak tersedia atau data zona kosong, tombol 3D dihapus dan peta 2D tetap dipakai.
 
 ### Aturan pembelian online
 
